@@ -1,0 +1,12 @@
+# Simulink 빌드 찌꺼기 — 열면 다시 생긴다
+slprj/
+*.slxc
+*.autosave
+*.asv
+
+# Python
+__pycache__/
+*.pyc
+
+# 주행할 때마다 생기는 로그 플롯 (보고서에 쓸 것은 이름을 바꿔 남기거나 이 줄을 지운다)
+img/run_*.png

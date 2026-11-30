@@ -1,0 +1,266 @@
+function build_tp_auto()
+%BUILD_TP_AUTO  자율 종합임무 모델 둘을 만든다 — 수동 조종 모델에서 ManualPad 와 GCS 만 바꿈
+%
+%     TP_auto_offline.slx   가제보 없이. 인지는 FakePercep (월드 좌표로 흉내)
+%     TP_auto_vrx.slx       가제보 + WSL 인지 노드 (tp_auto_percep.py 의 /tp/* 토픽)
+%
+%   최상위 — 왼쪽에서 오른쪽
+%     Perception → Mission (Stateflow 차트 하나) → Guidance → Control → Allocation → Thrusters/MotionModel
+%     Navigation (그대로) · GCS (TP_auto_gcs) · Logging (그대로, log_tp 열이 늘어남)
+%   상자 사이는 Goto/From 태그로 잇는다 (Guidance → Control → Allocation 만 포트)
+%
+%   원본은 이 폴더의 base/TP_auto_base_{offline,vrx}.slx (수동 조종 모델을 복사해 둔 것) — **읽기만** 함
+
+here = fileparts(mfilename('fullpath'));
+src  = fullfile(here, 'base');
+addpath(here);
+evalin('base', 'TP_auto_setup');
+load_system('ros2lib');
+
+for kind = {'offline', 'vrx'}
+    a = ['TP_auto_base_' kind{1}];
+    m = ['TP_auto_'   kind{1}];
+    if bdIsLoaded(a)
+        if strcmp(get_param(a, 'Dirty'), 'on')
+            error('build_tp_auto:dirty', '%s 가 열려 있고 저장되지 않은 변경이 있음. 저장하거나 닫고 다시 실행', a);
+        end
+        close_system(a, 0);
+    end
+    if bdIsLoaded(m), close_system(m, 0); end
+    load_system(fullfile(src, [a '.slx']));
+    save_system(a, fullfile(here, [m '.slx']));
+    build_one(m, strcmp(kind{1}, 'vrx'));
+    save_system(m);
+    close_system(m, 0);
+    fprintf('  %s.slx 생성\n', m);
+end
+end
+
+% =====================================================================
+function build_one(m, is_vrx)
+set_param(m, 'PostLoadFcn', ...
+    'addpath(fileparts(get_param(bdroot,''FileName'')));', ...
+    'InitFcn', sprintf('TP_auto_init(''%s'');', m), ...
+    'StopFcn', sprintf('TP_auto_stop(''%s'');', m), ...
+    'StopTime', '900');
+
+lh = get_param([m '/ManualPad'], 'LineHandles');
+delete_line(lh.Outport(ishandle(lh.Outport)));
+delete_block([m '/ManualPad']);
+delete_block([m '/GCS']);
+
+set_param([m '/Allocation/gain'], 'Value', '[1;1;1]');      % 들어오는 값이 이미 힘 [N]
+old = {'surge','sway','turn'};  new = {'X_req','Y_req','N_req'};
+for k = 1:3, set_param([m '/Allocation/' old{k}], 'Name', new{k}); end
+
+addPerception(m, [-760 140 -620 320], is_vrx);
+addMission(m,    [-560 140 -420 320]);
+addGuidance(m,   [-360 140 -220 320]);
+addControl(m,    [-160 140  -20 320]);
+addGcs(m,        [-560 460 -420 640]);
+for k = 1:4, add_line(m, sprintf('Guidance/%d', k), sprintf('Control/%d', k), 'autorouting', 'on'); end
+for k = 1:3, add_line(m, sprintf('Control/%d', k), sprintf('Allocation/%d', k), 'autorouting', 'on'); end
+
+nt = find_system(m, 'SearchDepth', 1, 'FindAll', 'on', 'Type', 'annotation');
+txt = ['텀프로젝트 — 자율 종합임무 (TP_auto)' newline newline ...
+       'Perception → Mission(Stateflow) → Guidance → Control → Allocation → 추진기 셋' newline ...
+       'Mission 의 차트 하나가 출발선부터 종료 게이트까지 전 구간을 돌린다. 끝나면 모델이 선다.' newline ...
+       '먼저 TP_auto_setup 을 한 번 실행해 둔다 (값을 고쳤으면 다시 한 번). Run 은 setup 을 다시 돌리지 않는다.'];
+if is_vrx
+    txt = [txt newline 'Run 전에 WSL 에서 ~/TP_auto/run_all.sh (가제보 + 인지 노드).'];
+end
+if ~isempty(nt)
+    set_param(nt(1), 'Text', txt);
+    set_param(nt(1), 'Position', [-760 -90 -200 -10]);
+end
+end
+
+% =====================================================================
+% Perception — 카메라·라이다 → 베이별 표식 투표 · 정면 부표 색 · 72 방향 거리
+% =====================================================================
+function addPerception(m, pos, is_vrx)
+ss = newSub(m, 'Perception', pos);
+if is_vrx
+    tp = {'Pl','/tp/placard'; 'By','/tp/buoy'; 'Rg','/tp/ranges'};
+    for k = 1:3
+        y = 40 + (k-1)*140;
+        add_block('ros2lib/Subscribe', [ss '/Sub' tp{k,1}], 'Position', [40 y 170 y+60]);
+        set_param([ss '/Sub' tp{k,1}], 'topicSource', 'Specify your own', 'topic', tp{k,2}, ...
+                  'messageType', 'std_msgs/Float64MultiArray', 'sampleTime', 'Ts_tp');
+        add_block('simulink/Signal Routing/Bus Selector', [ss '/Sel' tp{k,1}], 'Position', [230 y+20 260 y+60]);
+        set_param([ss '/Sel' tp{k,1}], 'OutputSignals', 'data');
+        add_line(ss, ['Sub' tp{k,1} '/2'], ['Sel' tp{k,1} '/1'], 'autorouting', 'on');
+    end
+    addFcn(ss, 'Unpack', [340 40 500 440], [ ...
+'function [pl, pl_new, by, by_new, rg, rg_age] = Unpack(pn, pd, bn, bd, rn, rd, Ts)' newline ...
+'%#codegen' newline ...
+'% /tp/* 토픽 (Float64MultiArray) 에서 쓸 칸만 꺼낸다. rg_age = 라이다 값이 들어온 뒤 지난 시간 [s]' newline ...
+'persistent age' newline ...
+'if isempty(age), age = 1e3; end' newline ...
+'pl = zeros(19, 1);  by = zeros(3, 1);  rg = 40*ones(72, 1);' newline ...
+'m = min(19, numel(pd));  pl(1:m) = pd(1:m);' newline ...
+'m = min(3, numel(bd));   by(1:m) = bd(1:m);' newline ...
+'m = min(72, numel(rd));  rg(1:m) = rd(1:m);' newline ...
+'pl_new = double(pn);  by_new = double(bn);' newline ...
+'if rn, age = 0; else, age = age + Ts; end' newline ...
+'rg_age = age;']);
+    add_block('simulink/Sources/Constant', [ss '/Ts'], 'Value', 'Ts_tp', 'Position', [230 470 290 500]);
+    w = {'SubPl/1','SelPl/1','SubBy/1','SelBy/1','SubRg/1','SelRg/1','Ts/1'};   % IsNew · data 순
+    for k = 1:7, add_line(ss, w{k}, sprintf('Unpack/%d', k), 'autorouting', 'on'); end
+    src = 'Unpack';
+else
+    fr(ss, {'x_n','y_n','psi','valid'}, 40, 40);
+    addFcn(ss, 'FakePercep', [300 40 460 300], fileread(which('TP_auto_FakePercep.m')));
+    for k = 1:4, add_line(ss, sprintf('Fr%d/1', k), sprintf('FakePercep/%d', k), 'autorouting', 'on'); end
+    addFcn(ss, 'Unpack', [560 40 700 440], [ ...
+'function [pl, pl_new, by, by_new, rg, rg_age] = Unpack(p, b, r)' newline ...
+'%#codegen' newline ...
+'% 오프라인 — 매 스텝 새 값이 들어온 것으로 둔다' newline ...
+'pl = p;  by = b;  rg = r;  pl_new = 1;  by_new = 1;  rg_age = 0;']);
+    for k = 1:3, add_line(ss, sprintf('FakePercep/%d', k), sprintf('Unpack/%d', k), 'autorouting', 'on'); end
+    src = 'Unpack';
+end
+%  융합 (공용)
+n0 = numel(find_system(ss, 'SearchDepth', 1, 'BlockType', 'From'));
+fr(ss, {'x_n','y_n','psi'}, 760, 40, n0);
+add_block('simulink/Sources/Constant', [ss '/prmF'], 'Value', 'prm_f', 'Position', [760 520 840 550]);
+addFcn(ss, 'Fuse', [900 40 1080 560], fileread(which('TP_auto_PercepFuse.m')));
+for k = 1:3, add_line(ss, sprintf('Fr%d/1', n0 + k), sprintf('Fuse/%d', k), 'autorouting', 'on'); end
+for k = 1:6, add_line(ss, sprintf('%s/%d', src, k), sprintf('Fuse/%d', k + 3), 'autorouting', 'on'); end
+add_line(ss, 'prmF/1', 'Fuse/10', 'autorouting', 'on');
+go(ss, 'Fuse', {'bay_col','bay_shp','bay_n','buoy_col','rg'}, 1180);
+Simulink.BlockDiagram.arrangeSystem(ss);
+end
+
+% =====================================================================
+% Mission — Stateflow 차트 하나 (build_tp_auto_chart.m)
+% =====================================================================
+function addMission(m, pos)
+ss = newSub(m, 'Mission', pos);
+build_tp_auto_chart(ss);
+ins = {'x_n','y_n','psi','u','v','valid','bay_col','bay_shp','bay_n','buoy_col'};
+fr(ss, ins, 40, 40);
+for k = 1:numel(ins), add_line(ss, sprintf('Fr%d/1', k), sprintf('MissionFSM/%d', k), 'autorouting', 'on'); end
+outs = {'sf_mode','gmode','p0','p1','psi_h','spd','oc','odir','turns','dock_e','sf_done','bcol'};
+go(ss, 'MissionFSM', outs, 700);
+add_block('simulink/Sinks/Stop Simulation', [ss '/Stop'], 'Position', [900 600 930 630]);
+add_line(ss, 'MissionFSM/11', 'Stop/1', 'autorouting', 'on');
+Simulink.BlockDiagram.arrangeSystem(ss);
+end
+
+% =====================================================================
+% Guidance — 차트가 정한 gmode · 목표 → psi_cmd · u_cmd · v_cmd
+% =====================================================================
+function addGuidance(m, pos)
+ss = newSub(m, 'Guidance', pos);
+ins = {'gmode','p0','p1','psi_h','spd','oc','odir','x_n','y_n','psi','rg'};
+fr(ss, ins, 40, 40);
+add_block('simulink/Sources/Constant', [ss '/prmG'], 'Value', 'prm_g', 'Position', [40 900 120 930]);
+addFcn(ss, 'Guide', [300 40 480 760], fileread(which('TP_auto_Guidance.m')));
+for k = 1:numel(ins), add_line(ss, sprintf('Fr%d/1', k), sprintf('Guide/%d', k), 'autorouting', 'on'); end
+add_line(ss, 'prmG/1', sprintf('Guide/%d', numel(ins) + 1), 'autorouting', 'on');
+po = {'ctl_mode',6; 'psi_cmd',1; 'u_cmd',2; 'v_cmd',3};
+for k = 1:4
+    add_block('simulink/Sinks/Out1', [ss '/' po{k,1}], 'Port', num2str(k), ...
+              'Position', [800 40+(k-1)*60 830 54+(k-1)*60]);
+    add_line(ss, sprintf('Guide/%d', po{k,2}), [po{k,1} '/1'], 'autorouting', 'on');
+end
+go(ss, 'Guide', {'psi_cmd','u_cmd','v_cmd','x_cmd','y_cmd','ctl_mode','oa'}, 650);
+Simulink.BlockDiagram.arrangeSystem(ss);
+end
+
+% =====================================================================
+% Control — 지령 → 요구 힘 X · Y · N
+% =====================================================================
+function addControl(m, pos)
+ss = newSub(m, 'Control', pos);
+ins = {'mode','psi_cmd','u_cmd','v_cmd'};
+for k = 1:4
+    add_block('simulink/Sources/In1', [ss '/' ins{k}], 'Port', num2str(k), ...
+              'Position', [40 40+(k-1)*50 70 54+(k-1)*50]);
+end
+fr(ss, {'psi','u','v','r','valid'}, 40, 260);
+add_block('simulink/Sources/Constant', [ss '/gain'], 'Value', 'ctl_gain', 'Position', [40 520 140 550]);
+add_block('simulink/Sources/Constant', [ss '/lim'],  'Value', 'ctl_lim',  'Position', [40 580 140 610]);
+addFcn(ss, 'InnerLoop', [260 40 460 620], fileread(which('TP_auto_InnerLoop.m')));
+for k = 1:4, add_line(ss, [ins{k} '/1'], sprintf('InnerLoop/%d', k), 'autorouting', 'on'); end
+for k = 1:5, add_line(ss, sprintf('Fr%d/1', k), sprintf('InnerLoop/%d', k+4), 'autorouting', 'on'); end
+add_line(ss, 'gain/1', 'InnerLoop/10', 'autorouting', 'on');
+add_line(ss, 'lim/1',  'InnerLoop/11', 'autorouting', 'on');
+outs = {'X','Y','N'};
+for k = 1:3
+    add_block('simulink/Sinks/Out1', [ss '/' outs{k}], 'Port', num2str(k), ...
+              'Position', [600 60+(k-1)*80 630 74+(k-1)*80]);
+    add_line(ss, sprintf('InnerLoop/%d', k), [outs{k} '/1'], 'autorouting', 'on');
+end
+Simulink.BlockDiagram.arrangeSystem(ss);
+end
+
+% =====================================================================
+% GCS — 신호 28 개를 묶어 TP_auto_gcs 를 부르고, 같은 묶음을 bus_tp 로 내보냄 (Logging 이 받음)
+% =====================================================================
+function addGcs(m, pos)
+ss = newSub(m, 'GCS', pos);
+base = {'x_n','y_n','psi','u','v','r','FL','FR','FB','X','Y','N','x_true','y_true','valid'};
+ext  = {'sf_mode','psi_cmd','u_cmd','v_cmd','x_cmd','y_cmd','gmode','dock_e','odir','turns','bcol','oa'};
+n = numel(base) + 1 + numel(ext);
+add_block('simulink/Signal Routing/Mux', [ss '/Mux'], 'Inputs', num2str(n), 'Position', [260 30 268 30 + n*40]);
+fr(ss, base, 40, 40, 0, 40);
+for k = 1:numel(base), add_line(ss, sprintf('Fr%d/1', k), sprintf('Mux/%d', k), 'autorouting', 'on'); end
+add_block('simulink/Sources/Digital Clock', [ss '/Clk'], 'SampleTime', 'Ts_tp', ...
+          'Position', [40 40 + numel(base)*40 110 62 + numel(base)*40]);
+add_line(ss, 'Clk/1', sprintf('Mux/%d', numel(base) + 1), 'autorouting', 'on');
+fr(ss, ext, 40, 80 + numel(base)*40, numel(base), 40);
+for k = 1:numel(ext)
+    add_line(ss, sprintf('Fr%d/1', numel(base) + k), sprintf('Mux/%d', numel(base) + 1 + k), 'autorouting', 'on');
+end
+add_block('simulink/Discrete/Zero-Order Hold', [ss '/Hold'], 'SampleTime', 'Ts_tp', 'Position', [340 560 380 590]);
+addFcn(ss, 'GcsFcn', [460 540 620 620], [ ...
+'function ok = GcsFcn(bus)' newline '%#codegen' newline ...
+'% GCS 창(TP_auto_gcs.m)을 부른다. 그림은 코드 생성 대상이 아니므로 extrinsic' newline ...
+'coder.extrinsic(''TP_auto_gcs'');' newline 'ok = 1;' newline 'TP_auto_gcs(bus);']);
+add_block('simulink/Sinks/Terminator', [ss '/End'], 'Position', [700 570 720 590]);
+add_block('simulink/Signal Routing/Goto', [ss '/Go_bus_tp'], 'GotoTag', 'bus_tp', ...
+          'TagVisibility', 'global', 'Position', [460 680 540 705]);
+add_line(ss, 'Mux/1', 'Hold/1', 'autorouting', 'on');
+add_line(ss, 'Hold/1', 'GcsFcn/1', 'autorouting', 'on');
+add_line(ss, 'Hold/1', 'Go_bus_tp/1', 'autorouting', 'on');
+add_line(ss, 'GcsFcn/1', 'End/1', 'autorouting', 'on');
+end
+
+% =====================================================================
+function ss = newSub(m, name, pos)
+ss = [m '/' name];
+add_block('simulink/Ports & Subsystems/Subsystem', ss, 'Position', pos);
+delete_line(ss, 'In1/1', 'Out1/1');
+delete_block([ss '/In1']);
+delete_block([ss '/Out1']);
+end
+
+function addFcn(sys, name, pos, code)
+add_block('simulink/User-Defined Functions/MATLAB Function', [sys '/' name], 'Position', pos);
+ch = sfroot().find('-isa', 'Stateflow.EMChart', 'Path', [sys '/' name]);
+ch.Script = code;
+ch.ChartUpdate = 'DISCRETE';            % persistent 상태가 있어 이산이어야 함 (오프라인은 ode4)
+ch.SampleTime  = 'Ts_tp';
+set_param([sys '/' name], 'Position', pos);
+end
+
+function fr(ss, tags, x, y, n0, dy)
+%FR  From 블록 열 — 이름은 Fr<n0+k>
+if nargin < 5, n0 = 0; end
+if nargin < 6, dy = 50; end
+for k = 1:numel(tags)
+    add_block('simulink/Signal Routing/From', sprintf('%s/Fr%d', ss, n0 + k), 'GotoTag', tags{k}, ...
+              'Position', [x y+(k-1)*dy x+80 y+22+(k-1)*dy]);
+end
+end
+
+function go(ss, blk, tags, x)
+%GO  blk 의 출력 k 를 전역 태그 tags{k} 로
+for k = 1:numel(tags)
+    add_block('simulink/Signal Routing/Goto', [ss '/Go_' tags{k}], 'GotoTag', tags{k}, ...
+              'TagVisibility', 'global', 'Position', [x 40+(k-1)*50 x+90 62+(k-1)*50]);
+    add_line(ss, sprintf('%s/%d', blk, k), ['Go_' tags{k} '/1'], 'autorouting', 'on');
+end
+end

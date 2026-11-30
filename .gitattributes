@@ -1,0 +1,13 @@
+# WSL 에서 도는 파일은 어느 쪽에서 clone 해도 LF 로 받는다 (CRLF 면 bash 가 못 돌림)
+*.sh    text eol=lf
+*.py    text eol=lf
+*.sdf   text eol=lf
+*.xacro text eol=lf
+
+# MATLAB · Simulink
+*.m     text
+*.md    text
+*.slx   binary
+*.mat   binary
+*.png   binary
+*.pdf   binary

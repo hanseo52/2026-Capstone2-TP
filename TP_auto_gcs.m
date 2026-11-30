@@ -1,0 +1,254 @@
+function out = TP_auto_gcs(v, mdl)
+%TP_AUTO_GCS  자율주행 GCS — 위성지도 항적 · 선수 방향 · Stateflow 상태 · 지령 대비 실제 그래프 넷
+%
+%   모델의 GCS/GcsFcn 블록이 제어 주기마다 부름     TP_auto_gcs(v)
+%   InitFcn 이 실행 전에 창을 세움                    TP_auto_gcs('init', 모델이름)
+%   기록을 돌려받음                                   S = TP_auto_gcs('result')
+%   그림 핸들                                         f = TP_auto_gcs()
+%
+%   v 의 순서 (build_tp_auto.m 의 gcsTags 와 같음 — 순서가 곧 계약)
+%     1 x_n  2 y_n  3 psi  4 u  5 v  6 r  7 FL  8 FR  9 FB  10 X  11 Y  12 N
+%     13 x_true  14 y_true  15 valid  16 t
+%     17 sf_mode  18 psi_cmd  19 u_cmd  20 v_cmd  21 x_cmd  22 y_cmd  23 gmode
+%     24 dock_e  25 odir  26 turns  27 bcol  28 oa
+%
+%   요구조건 4-D 에 맞춘 화면
+%     D1 위성지도 위 GPS 항적        D2 선체 모양 + 선수 방향선
+%     D3 현재 모드 = Stateflow 상태 이름 (sf_names 표)
+%     D4 psi_cmd vs psi   D5 u_cmd vs u   D6 v_cmd vs v   D7 x·y 지령 vs 실제 — 주행 중에 그림
+%   **모니터링 전용** — 버튼·클릭으로 배에 명령을 보내는 기능은 넣지 않음 (규정 4.2(12))
+persistent G
+if nargin == 0
+    out = [];
+    if ~isempty(G) && isvalid(G.fig), out = G.fig; end
+    return
+end
+if ischar(v) || isstring(v)
+    switch char(v)
+        case 'init',   G = build(char(mdl));  if nargout, out = G.fig; end
+        case 'result', out = result(G);
+    end
+    return
+end
+if nargout, out = 1; end
+v = double(v(:)).';
+if isempty(G), return; end
+if v(15) < 0.5, return; end
+t = v(16);
+
+G.n = G.n + 1;
+if G.n > size(G.D, 1), G.D(end + 5000, 1) = 0; end
+G.D(G.n, 1:numel(v)) = v;
+
+%  위치유지 판정 (요구조건 3-2 절) — 반경 5 m · 0.1 m/s 이하가 5 초 이어지면 성공
+dt = t - G.tPrev;   G.tPrev = t;
+U = hypot(v(4), v(5));
+for k = 1:2
+    d = hypot(v(1) - G.wp(k, 1), v(2) - G.wp(k, 2));
+    G.dist(k) = d;
+    if d <= 5 && U <= 0.1, G.hold(k) = G.hold(k) + max(dt, 0); else, G.hold(k) = 0; end
+    if G.hold(k) >= 5 && isnan(G.done(k)), G.done(k) = t; end
+end
+%  상태 전이 기록 (C1)
+m = round(v(17));
+if m ~= G.lastMode
+    G.trans(end + 1, :) = [t, m];   G.lastMode = m;
+end
+
+if ~G.on || t - G.tDraw < G.every, return; end
+G.tDraw = t;
+draw(G, v, t);
+drawnow limitrate
+end
+
+% =====================================================================
+function G = build(mdl)
+B = @(nm, def) base_or(nm, def);
+G.mdl = mdl;
+G.on    = logical(B('animate', 1));
+G.lat0  = B('lat0_tp', 35.1862095);   G.lon0 = B('lon0_tp', 128.5665903);
+G.every = B('animate_every', 0.5);    G.win  = B('gcs_window', 120);
+G.scale = B('boat_scale', 3.0);
+view    = B('gcs_view', [-105 50 -130 45]);
+G.names = B('sf_names', {});          G.desc = B('sf_desc', {});
+[G.dLat, G.dLon] = deg_per_m(G.lat0);
+G.D = zeros(20000, 28);  G.n = 0;  G.tPrev = 0;  G.tDraw = -inf;
+G.wp = [10 0; -14 -20];  G.hold = [0 0];  G.done = [NaN NaN];  G.dist = [NaN NaN];
+G.trans = zeros(0, 2);   G.lastMode = -1;
+if ~G.on, G.fig = []; return; end
+
+delete(findall(0, 'Type', 'figure', 'Tag', 'TP_auto_gcs'));
+scr = get(0, 'ScreenSize');
+w = min(1500, scr(3) - 60);   h = min(880, scr(4) - 120);
+G.fig = figure('Name', '해양누리공원 GCS — 자율주행 (모니터링 전용)', 'NumberTitle', 'off', ...
+               'Tag', 'TP_auto_gcs', 'Color', 'w', 'Position', [scr(3) - w - 20, 60, w, h]);
+
+% --- 위성지도 ---
+G.gx = geoaxes(G.fig, 'Position', [0.06 0.30 0.45 0.65]);
+for b = {B('basemap_name', 'satellite'), 'satellite', 'topographic', 'none'}
+    try, geobasemap(G.gx, b{1}); drawnow; break; catch, end
+end
+hold(G.gx, 'on');
+[la, lo] = ll(G, view(1:2), view(3:4));
+geolimits(G.gx, la, lo);
+G.gx.LatitudeLabel.String = '';   G.gx.LongitudeLabel.String = '';
+%  코스 — 게이트 · 위치유지 링 · 도크 · 탐색 부표 · 장애물 경계
+gp = B('gate_pts', zeros(0, 2));
+for k = 1:size(gp, 1)
+    [a1, o1] = ll(G, gp(k, 1)*[1 1], gp(k, 2) + [-4.5 4.5]);
+    geoplot(G.gx, a1, o1, '-', 'Color', [1 1 1 0.6]);
+    geoplot(G.gx, a1(2), o1(2), 'o', 'MarkerSize', 4, 'MarkerFaceColor', 'r', 'Color', 'r');
+    geoplot(G.gx, a1(1), o1(1), 'o', 'MarkerSize', 4, 'MarkerFaceColor', 'g', 'Color', 'g');
+end
+th = linspace(0, 2*pi, 73);
+for k = 1:2
+    [a1, o1] = ll(G, G.wp(k, 1) + 5*cos(th), G.wp(k, 2) + 5*sin(th));
+    G.hRing(k) = geoplot(G.gx, a1, o1, '-', 'Color', [1 0.6 0.15], 'LineWidth', 1.6);
+end
+[a1, o1] = ll(G, [22.5 29.8 29.8 22.5], [-13.2 -13.2 13.2 13.2]);
+geoplot(G.gx, a1, o1, '-', 'Color', [0.3 0.6 1], 'LineWidth', 2);
+bp = B('buoy_pts', zeros(0, 2));  bc = [1 0.2 0.2; 0.2 0.9 0.3; 1 0.9 0.1];
+for k = 1:size(bp, 1)
+    [a1, o1] = ll(G, bp(k, 1), bp(k, 2));
+    geoplot(G.gx, a1, o1, 'o', 'MarkerSize', 7, 'MarkerFaceColor', bc(k, :), 'Color', 'k');
+end
+[a1, o1] = ll(G, [-8 -8 -46 -46 -8], [-30 -70 -70 -30 -30]);
+geoplot(G.gx, a1, o1, '--', 'Color', [1 0.25 0.25], 'LineWidth', 1.2);
+G.hTrail = geoplot(G.gx, NaN, NaN, '-', 'Color', [1 0.9 0.1], 'LineWidth', 2.0);
+G.hTgt   = geoplot(G.gx, NaN, NaN, 'p', 'MarkerSize', 13, 'MarkerFaceColor', 'm', 'Color', 'w');
+G.hHull  = geoplot(G.gx, NaN, NaN, '-', 'Color', [0.1 0.95 1], 'LineWidth', 2.2);
+G.hHead  = geoplot(G.gx, NaN, NaN, '-', 'Color', [1 0.2 0.2], 'LineWidth', 2.0);
+title(G.gx, '노랑 항적 · 하늘색 선체 · 빨강 선수 방향 · 자홍 별 = 지금 목표점', 'FontName', 'Malgun Gothic');
+G.skip = B('dock_skip', 0) > 0.5;
+
+% --- 오른쪽 그래프 넷 : 지령(점선) vs 실제(실선) ---
+ttl = {'D4 선수각 [deg] — \psi_{cmd} (점선) vs \psi', 'D5 전진속도 u [m/s] — u_{cmd} vs u', ...
+       'D6 횡속도 v [m/s] — v_{cmd} vs v', 'D7 위치 [m] — 북 x · 동 y,  지령 vs 실제'};
+yb = [0.775 0.545 0.315 0.075];
+for k = 1:4
+    G.ax(k) = axes('Parent', G.fig, 'Position', [0.585 yb(k) 0.385 0.17]); %#ok<LAXES>
+    hold(G.ax(k), 'on');  grid(G.ax(k), 'on');  box(G.ax(k), 'on');
+    title(G.ax(k), ttl{k}, 'FontSize', 10);
+end
+xlabel(G.ax(4), '시간 [s]');
+G.hPc = plot(G.ax(1), NaN, NaN, '--', 'Color', [0.1 0.1 0.1], 'LineWidth', 1.2);
+G.hP  = plot(G.ax(1), NaN, NaN, '-',  'Color', [0.86 0.08 0.08], 'LineWidth', 1.4);
+G.hUc = plot(G.ax(2), NaN, NaN, '--', 'Color', [0.1 0.1 0.1], 'LineWidth', 1.2);
+G.hU  = plot(G.ax(2), NaN, NaN, '-',  'Color', [0.86 0.08 0.08], 'LineWidth', 1.4);
+G.hVc = plot(G.ax(3), NaN, NaN, '--', 'Color', [0.1 0.1 0.1], 'LineWidth', 1.2);
+G.hV  = plot(G.ax(3), NaN, NaN, '-',  'Color', [0.09 0.64 0.29], 'LineWidth', 1.4);
+G.hXc = plot(G.ax(4), NaN, NaN, '--', 'Color', [0.11 0.31 0.85], 'LineWidth', 1.1);
+G.hX  = plot(G.ax(4), NaN, NaN, '-',  'Color', [0.11 0.31 0.85], 'LineWidth', 1.5);
+G.hYc = plot(G.ax(4), NaN, NaN, '--', 'Color', [0.05 0.58 0.53], 'LineWidth', 1.1);
+G.hY  = plot(G.ax(4), NaN, NaN, '-',  'Color', [0.05 0.58 0.53], 'LineWidth', 1.5);
+legend(G.ax(4), {'x_{cmd}', 'x 북', 'y_{cmd}', 'y 동'}, 'Location', 'northwest', 'FontSize', 8);
+set(G.ax(1), 'YLim', [-200 200], 'YTick', -180:90:180);
+
+% --- 아래 왼쪽 : 상태판 ---
+axT = axes('Parent', G.fig, 'Position', [0.02 0.012 0.50 0.24], 'XLim', [0 1], 'YLim', [0 1], ...
+           'XTick', [], 'YTick', [], 'Box', 'on', 'Color', [0.97 0.98 1.00]);
+G.mode = text(axT, 0.02, 0.92, '모드 — 대기', 'FontSize', 15, 'FontWeight', 'bold', ...
+              'Color', [0.55 0.10 0.55], 'Interpreter', 'none', 'VerticalAlignment', 'top');
+G.txt  = text(axT, 0.02, 0.62, '', 'FontSize', 10, 'Interpreter', 'none', 'VerticalAlignment', 'top');
+drawnow
+end
+
+% =====================================================================
+function draw(G, v, t)
+D = G.D(1:G.n, :);
+[la, lo] = ll(G, D(:, 1), D(:, 2));               % D 의 열 = v 의 순서 (16 열이 시각)
+set(G.hTrail, 'LatitudeData', la, 'LongitudeData', lo);
+L = 2.45*G.scale;  Bh = 1.23*G.scale;
+bx = L*[-1 -1 0.45 1 0.45 -1];  by = Bh*[1 -1 -1 0 1 1];
+c = cos(v(3));  s = sin(v(3));
+[a1, o1] = ll(G, v(1) + bx*c - by*s, v(2) + bx*s + by*c);
+set(G.hHull, 'LatitudeData', a1, 'LongitudeData', o1);
+[a1, o1] = ll(G, v(1) + [0 2.4*L]*c, v(2) + [0 2.4*L]*s);
+set(G.hHead, 'LatitudeData', a1, 'LongitudeData', o1);
+[a1, o1] = ll(G, v(21), v(22));                  % 21 x_cmd · 22 y_cmd
+set(G.hTgt, 'LatitudeData', a1, 'LongitudeData', o1);
+for k = 1:2
+    if ~isnan(G.done(k)), set(G.hRing(k), 'Color', [0.2 0.9 0.3], 'LineWidth', 2.6); end
+end
+
+i0 = find(D(:, 16) >= t - G.win, 1);  if isempty(i0), i0 = 1; end
+E = D(i0:end, :);  T = E(:, 16);
+pc = wrapd(E(:, 18));  pa = wrapd(E(:, 3));
+pc([false; abs(diff(pc)) > 180]) = NaN;  pa([false; abs(diff(pa)) > 180]) = NaN;   % ±180 건너뛰는 곳은 끊음
+set(G.hPc, 'XData', T, 'YData', pc);         set(G.hP, 'XData', T, 'YData', pa);
+set(G.hUc, 'XData', T, 'YData', E(:, 19));   set(G.hU, 'XData', T, 'YData', E(:, 4));
+set(G.hVc, 'XData', T, 'YData', E(:, 20));   set(G.hV, 'XData', T, 'YData', E(:, 5));
+set(G.hXc, 'XData', T, 'YData', E(:, 21));   set(G.hX, 'XData', T, 'YData', E(:, 1));
+set(G.hYc, 'XData', T, 'YData', E(:, 22));   set(G.hY, 'XData', T, 'YData', E(:, 2));
+te = 20*ceil(max(t, 1)/20);
+xl = [max(0, te - G.win), te];
+if ~isequal(get(G.ax(1), 'XLim'), xl), set(G.ax, 'XLim', xl); end
+pad_y(G.ax(2), E(:, [4 19]), 0.5);  pad_y(G.ax(3), E(:, [5 20]), 0.5);
+pad_y(G.ax(4), E(:, [1 2 21 22]), 20);
+
+m = round(v(17));
+nm = '?';  ds = '';
+if m + 1 >= 1 && m + 1 <= numel(G.names), nm = G.names{m + 1}; end
+if m + 1 >= 1 && m + 1 <= numel(G.desc),  ds = G.desc{m + 1}; end
+set(G.mode, 'String', sprintf('모드 %d  %s — %s', m, nm, ds));
+cname = {'빨강', '초록', '파랑', '노랑', '주황'};
+bc = '—';  if v(27) >= 1 && v(27) <= 5, bc = cname{v(27)}; end
+dn = {'서(파랑 네모)', '가운데(초록 원)', '동(빨강 삼각)', '건너뜀'};  [~, j] = min(abs([-8.6 0 8.6] - v(24)));
+if G.skip, j = 4; end
+ws = cell(1, 2);
+for k = 1:2
+    if ~isnan(G.done(k)), ws{k} = sprintf('WP%d 성공 (t=%.0f s)', k, G.done(k));
+    elseif G.dist(k) <= 5, ws{k} = sprintf('WP%d 링 안 %.1f/5 s', k, G.hold(k));
+    else, ws{k} = sprintf('WP%d %.1f m', k, G.dist(k)); end
+end
+[lat, lon] = ll(G, v(1), v(2));
+set(G.txt, 'String', { ...
+    sprintf('t = %.1f s    위도 %.7f°  경도 %.7f°    북 %+7.2f  동 %+7.2f m', t, lat, lon, v(1), v(2)), ...
+    sprintf('선수각 %+6.1f° (지령 %+6.1f°)    u %+5.2f (%+5.2f)   v %+5.2f (%+5.2f) m/s', ...
+            wrapd(v(3)), wrapd(v(18)), v(4), v(19), v(5), v(20)), ...
+    sprintf('추력  좌 %+4.0f  우 %+4.0f  선수 %+4.0f N     VFH 수정 %+5.1f°', v(7), v(8), v(9), v(28)), ...
+    sprintf('고른 베이 : %s     읽은 부표 색 : %s  →  %s  (%.2f 바퀴)', ...
+            dn{j}, bc, ifelse(v(25) > 0, '우현선회', '좌현선회'), v(26)), ...
+    [ws{1} '     ' ws{2}]});
+end
+
+% =====================================================================
+function S = result(G)
+S = struct('n', 0);
+if isempty(G) || G.n == 0, return; end
+D = G.D(1:G.n, :);
+S.n = G.n;  S.D = D;  S.t = D(:, 16);
+S.x_n = D(:, 1);  S.y_n = D(:, 2);  S.x_true = D(:, 13);  S.y_true = D(:, 14);
+S.path = sum(hypot(diff(S.x_true), diff(S.y_true)));
+S.hold_done = G.done;  S.trans = G.trans;
+end
+
+function [lat, lon] = ll(G, x, y)
+lat = G.lat0 + x*G.dLat;   lon = G.lon0 + y*G.dLon;
+end
+
+function [dLat, dLon] = deg_per_m(lat0)
+a = 6378137.0;  f = 1/298.257223563;  e2 = f*(2 - f);
+W = 1 - e2*sind(lat0)^2;
+dLat = rad2deg(1/(a*(1 - e2)/W^1.5));
+dLon = rad2deg(1/(a/sqrt(W)*cosd(lat0)));
+end
+
+function val = base_or(nm, def)
+val = def;
+try
+    if evalin('base', sprintf('exist(''%s'',''var'')', nm)) == 1, val = evalin('base', nm); end
+catch
+end
+end
+
+function a = wrapd(a), a = atan2(sin(a), cos(a))*180/pi; end
+function s = ifelse(c, a, b), if c, s = a; else, s = b; end, end
+
+function pad_y(ax, D, step)
+lo = min(D(:));  hi = max(D(:));
+if ~isfinite(lo) || ~isfinite(hi), return; end
+yl = [step*floor((lo - 0.05*step)/step), step*ceil((hi + 0.05*step)/step)];
+if yl(2) <= yl(1), yl(2) = yl(1) + step; end
+if ~isequal(get(ax, 'YLim'), yl), set(ax, 'YLim', yl); end
+end
