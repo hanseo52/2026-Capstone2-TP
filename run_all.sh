@@ -21,6 +21,17 @@ WORLD="$HERE/world"
 STOP="$HERE/world/stop_gz.sh"
 source /opt/ros/humble/setup.bash
 
+#  인지 노드가 쓰는 파이썬 모듈을 가제보보다 먼저 확인 — 다른 PC 에서 가장 흔히 걸리는 곳
+#  apt 의 OpenCV(cv2) 는 NumPy 1.x 로 빌드돼 있어 NumPy 2 가 깔려 있으면 import 에서 죽는다
+if ! python3 -c "import numpy, cv2, cv_bridge, rclpy; from sensor_msgs_py import point_cloud2" 2>/tmp/tp_auto_pycheck.log; then
+  echo "** 인지 노드용 파이썬 모듈을 불러오지 못함 :"
+  tail -3 /tmp/tp_auto_pycheck.log | sed 's/^/   /'
+  echo "   NumPy 버전 : $(python3 -c 'import numpy; print(numpy.__version__)' 2>/dev/null)"
+  echo "   고치는 법  : pip install --user \"numpy<2\"   (NumPy 2 와 apt OpenCV 충돌일 때)"
+  echo "                sudo apt install ros-humble-cv-bridge python3-opencv   (모듈이 없을 때)"
+  exit 1
+fi
+
 if pgrep -f "gz sim" >/dev/null; then
   echo "이미 떠 있는 가제보가 있다 — 먼저 끈다 (출발선에서 새로 시작해야 한다)"
   bash "$STOP" >/dev/null 2>&1; sleep 3
@@ -48,6 +59,11 @@ echo "[3/3] 인지 노드 (로그 /tmp/tp_auto_percep.log)"
 bash "$HERE/ros/run_percep.sh" >/tmp/tp_auto_percep.log 2>&1 &
 PERC=$!
 sleep 4
+if ! kill -0 "$PERC" 2>/dev/null; then
+  echo "** 인지 노드가 바로 죽었다 — 로그 끝 :"
+  tail -8 /tmp/tp_auto_percep.log | sed 's/^/   /'
+  exit 1
+fi
 echo
 echo "준비 끝. MATLAB 에서 TP_auto_vrx.slx 를 열고 Run  (배는 Run 할 때 풀린다)"
 echo "인지 노드 상태 :  tail -f /tmp/tp_auto_percep.log"
