@@ -62,6 +62,23 @@ ros_domain_id = '7';             % WSL 에서 가제보를 띄울 때 준 ROS_DO
 dock_tgt = [2 2];   % 초록 원형
 dock_skip = 0;      % 1 = 도킹을 건너뜀 (WP1 → 도크 서쪽 경유점 → 탐색). 0 = 도킹까지 함
 
+%  표식 인지 방식 — 언제든 0 으로 되돌리면 지금까지와 똑같이 돈다
+percep_mode = 0;    % 0 = OpenCV 만 (기본) · 1 = VLM (가산 F2) · 2 = OpenCV + VLM 융합
+                    %   1 · 2 는 VRX 에서 인지 노드가 DockLook 때만 VLM 을 부름 (WSL 에 GEMINI_API_KEY 필요)
+                    %   VLM 이 vlm_wait 초 안에 답하지 않으면 OpenCV 표로 판정 — 본 임무는 멈추지 않음
+vlm_weight = 6;     % VLM 응답 한 번을 표 몇 장으로 칠지 (융합 때 OpenCV 표와 섞는 비율)
+vlm_wait   = 8;     % DockLook 에서 VLM 응답을 기다리는 최대 시간 [s]
+
+%  도킹 명령 대기 — WP1 위치유지가 끝난 뒤 그 자리에 서서 도킹 표식 명령(/tp/cmd)을 기다림
+%    WSL 에서 :  bash cmd.sh 빨강 삼각      (또는  bash cmd.sh 1 1)
+%    명령이 오면 그 표식으로, cmd_timeout 초 안에 안 오면 dock_tgt 로 도킹 — 사람이 아무것도 안 해도 완주함
+%    주의 : 채점 주행에서 사람이 넣는 명령은 '수동 개입'(실격)으로 볼 수 있음 — 채점은 0 으로 (조교 확인 전까지)
+wait_cmd    = 0;    % 0 = 기다리지 않고 dock_tgt 로 바로 도킹 (기본) · 1 = 명령을 기다림
+cmd_timeout = 60;   % 명령을 기다리는 최대 시간 [s]
+
+%  시험용 — 채점 주행은 반드시 0 (구간을 끊어 돌리면 실격, 요구조건 4-G)
+start_at = 0;       % 0 = 출발선부터 전 구간 · 1 = WP1 위치유지점에서 시작해 (명령 대기 →) 도킹만 하고 끝냄
+
 %% 2. 임무 지점
 gate_pts = [-26.0 0.0; -20.5 2.6; -15.0 2.6; -9.5 0.0; -4.0 -2.6; 1.5 -2.6];   % 게이트 중심 6
 wp1_pt   = [ 6.6 -2.9];          % WP1 위치유지점 — 게이트 6 에서 곧장 북쪽 LOS 로 들어와 섬 (옆걸음 없음)
@@ -95,6 +112,10 @@ obs_pts = [-15.0 -30.0                % 진입 게이트 한가운데
            -38.5 -68.0
            -39.0 -71.5];              % 종료 게이트를 지남
 goal_pt = [-39.0 -74.5];
+
+if start_at == 1                 % 도킹만 시험 — 배를 WP1 위치유지점에 북쪽을 보고 둠
+    x0_tp = [0; 0; 0; wp1_pt(1); wp1_pt(2); 0];      % 오프라인 출발 상태
+end                              %   VRX 는 Run 할 때 InitFcn 이 같은 자리로 옮김 (set_pose)
 
 %% 3. 속도 [m/s] · 판정
 v_gate    = 1.0;   % ① 게이트 구간
@@ -133,19 +154,19 @@ ctl_lim  = [Xu; Xuu; Yv; Yvv; 2*F_max; F_bow_max; 2*F_max*half_beam; Ts_tp];
 placard_N = 29.38;               % 표식 판의 북 좌표 (뒷벽 남쪽 면)
 n_bins    = 72;
 percep_timeout = 1.0;            % 라이다 값이 이보다 오래되면 "안 보임" 으로 둔다 [s]
-prm_f = [placard_N; dock_bays(:); 3.0; 20; percep_timeout];
-%        [표식 북, 베이 셋, 베이 판정 폭 m, 부표 정면 문턱 deg, 라이다 만료 s]
+prm_f = [placard_N; dock_bays(:); 3.0; 20; percep_timeout; percep_mode; vlm_weight; vlm_wait; Ts_tp];
+%        [표식 북, 베이 셋, 베이 판정 폭 m, 부표 정면 문턱 deg, 라이다 만료 s, 인지 모드, VLM 무게, VLM 대기 s, Ts]
 
 %% 7. 상태 이름 — Stateflow 차트의 상태 순서와 **같아야** 한다 (GCS 가 이 표로 이름을 띄움)
 sf_names = {'Wait','Gate','WP1Go','WP1Hold','DockLookGo','DockLook','DockGo','DockAlign', ...
             'DockIn','DockOut','DockExit','SearchGo','SearchLook','SearchOrbit', ...
-            'WP2Go','WP2Hold','Avoid','Goal','Finish'};
+            'WP2Go','WP2Hold','Avoid','Goal','Finish','CmdWait'};   % CmdWait = 19 (맨 뒤)
 
 sf_desc  = {'센서 대기','① 항로추종 — 게이트 여섯','② WP1 로 감','② WP1 위치유지', ...
             '③ 도킹 — 표식 보러 감','③ 도킹 — 표식 판정','③ 도킹 — 베이 앞으로','③ 도킹 — 선수 서쪽 정렬', ...
             '③ 도킹 — 옆걸음 진입','③ 도킹 — 옆걸음 이탈','③ 도킹 — 도크를 벗어남','④ 탐색 — 부표로 감', ...
             '④ 탐색 — 색 판정','④ 탐색 — 선회','⑤ WP2 로 감','⑤ WP2 위치유지','⑥ 장애물회피 (라이다 VFH)', ...
-            '⑦ 종료 게이트 통과·정지','완료'};
+            '⑦ 종료 게이트 통과·정지','완료','② 도킹 명령 대기 (/tp/cmd)'};
 
 %% 8. 가제보 — Run 할 때 InitFcn 이 배를 풀어 줌 (WSL 의 gz 를 부름). 직접 풀 거면 0
 auto_release = 1;

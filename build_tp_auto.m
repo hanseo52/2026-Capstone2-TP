@@ -81,8 +81,8 @@ end
 function addPerception(m, pos, is_vrx)
 ss = newSub(m, 'Perception', pos);
 if is_vrx
-    tp = {'Pl','/tp/placard'; 'By','/tp/buoy'; 'Rg','/tp/ranges'};
-    for k = 1:3
+    tp = {'Pl','/tp/placard'; 'By','/tp/buoy'; 'Rg','/tp/ranges'; 'Vl','/tp/placard_vlm'; 'Cm','/tp/cmd'};
+    for k = 1:5
         y = 40 + (k-1)*140;
         add_block('ros2lib/Subscribe', [ss '/Sub' tp{k,1}], 'Position', [40 y 170 y+60]);
         set_param([ss '/Sub' tp{k,1}], 'topicSource', 'Specify your own', 'topic', tp{k,2}, ...
@@ -91,44 +91,81 @@ if is_vrx
         set_param([ss '/Sel' tp{k,1}], 'OutputSignals', 'data');
         add_line(ss, ['Sub' tp{k,1} '/2'], ['Sel' tp{k,1} '/1'], 'autorouting', 'on');
     end
-    addFcn(ss, 'Unpack', [340 40 500 440], [ ...
-'function [pl, pl_new, by, by_new, rg, rg_age] = Unpack(pn, pd, bn, bd, rn, rd, Ts)' newline ...
+    addFcn(ss, 'Unpack', [340 40 500 580], [ ...
+'function [pl, pl_new, by, by_new, rg, rg_age, vl, vl_new, cmd, cmd_n] = Unpack(pn, pd, bn, bd, rn, rd, vn, vd, cn, cd, Ts)' newline ...
 '%#codegen' newline ...
 '% /tp/* 토픽 (Float64MultiArray) 에서 쓸 칸만 꺼낸다. rg_age = 라이다 값이 들어온 뒤 지난 시간 [s]' newline ...
-'persistent age' newline ...
-'if isempty(age), age = 1e3; end' newline ...
-'pl = zeros(19, 1);  by = zeros(3, 1);  rg = 40*ones(72, 1);' newline ...
+'% vl = VLM 표식 판정 (/tp/placard_vlm, /tp/placard 와 같은 19 칸) — percep_mode 가 0 이면 오지 않음' newline ...
+'% cmd = /tp/cmd 로 받은 도킹 표식 [색 모양] 의 마지막 값, cmd_n = 받은 횟수 (WSL: bash cmd.sh 빨강 삼각)' newline ...
+'persistent age cv cnt' newline ...
+'if isempty(age), age = 1e3; cv = zeros(2, 1); cnt = 0; end' newline ...
+'if cn && numel(cd) >= 2, cv = [cd(1); cd(2)]; cnt = cnt + 1; end' newline ...
+'cmd = cv;  cmd_n = cnt;' newline ...
+'pl = zeros(19, 1);  by = zeros(3, 1);  rg = 40*ones(72, 1);  vl = zeros(19, 1);' newline ...
 'm = min(19, numel(pd));  pl(1:m) = pd(1:m);' newline ...
 'm = min(3, numel(bd));   by(1:m) = bd(1:m);' newline ...
 'm = min(72, numel(rd));  rg(1:m) = rd(1:m);' newline ...
-'pl_new = double(pn);  by_new = double(bn);' newline ...
+'m = min(19, numel(vd));  vl(1:m) = vd(1:m);' newline ...
+'pl_new = double(pn);  by_new = double(bn);  vl_new = double(vn);' newline ...
 'if rn, age = 0; else, age = age + Ts; end' newline ...
 'rg_age = age;']);
-    add_block('simulink/Sources/Constant', [ss '/Ts'], 'Value', 'Ts_tp', 'Position', [230 470 290 500]);
-    w = {'SubPl/1','SelPl/1','SubBy/1','SelBy/1','SubRg/1','SelRg/1','Ts/1'};   % IsNew · data 순
-    for k = 1:7, add_line(ss, w{k}, sprintf('Unpack/%d', k), 'autorouting', 'on'); end
+    add_block('simulink/Sources/Constant', [ss '/Ts'], 'Value', 'Ts_tp', 'Position', [230 610 290 640]);
+    w = {'SubPl/1','SelPl/1','SubBy/1','SelBy/1','SubRg/1','SelRg/1','SubVl/1','SelVl/1','SubCm/1','SelCm/1','Ts/1'};   % IsNew · data 순
+    for k = 1:11, add_line(ss, w{k}, sprintf('Unpack/%d', k), 'autorouting', 'on'); end
     src = 'Unpack';
+    %  인지 노드에 "지금 상태" 와 "인지 모드" 를 알림 — VLM 은 DockLook 에서만, percep_mode > 0 일 때만 부른다
+    %  (지령이 아니라 상태 알림. 값은 std_msgs/Float64 하나씩 — 추진기 토픽과 같은 꼴)
+    fr(ss, {'sf_mode'}, 40, 700, numel(find_system(ss, 'SearchDepth', 1, 'BlockType', 'From')));
+    add_block('simulink/Sources/Constant', [ss '/PercepMode'], 'Value', 'percep_mode', 'Position', [40 800 120 830]);
+    pubs = {'SfMode', '/tp/sf_mode'; 'PMode', '/tp/percep_mode'};
+    srcs = {sprintf('Fr%d/1', numel(find_system(ss, 'SearchDepth', 1, 'BlockType', 'From'))), 'PercepMode/1'};
+    for k = 1:2
+        y = 700 + (k-1)*100;
+        add_block('ros2lib/Blank Message', [ss '/Blank' pubs{k,1}], 'Position', [200 y 300 y+40], ...
+                  'messageType', 'std_msgs/Float64', 'entityType', 'std_msgs/Float64', 'SampleTime', 'Ts_tp');
+        add_block('simulink/Signal Routing/Bus Assignment', [ss '/Asg' pubs{k,1}], 'Position', [360 y 390 y+50]);
+        set_param([ss '/Asg' pubs{k,1}], 'AssignedSignals', 'data');
+        add_block('ros2lib/Publish', [ss '/Pub' pubs{k,1}], 'Position', [450 y 560 y+40]);
+        set_param([ss '/Pub' pubs{k,1}], 'topicSource', 'Specify your own', 'topic', pubs{k,2}, ...
+                  'messageType', 'std_msgs/Float64');
+        add_line(ss, ['Blank' pubs{k,1} '/1'], ['Asg' pubs{k,1} '/1'], 'autorouting', 'on');
+        add_line(ss, srcs{k}, ['Asg' pubs{k,1} '/2'], 'autorouting', 'on');
+        add_line(ss, ['Asg' pubs{k,1} '/1'], ['Pub' pubs{k,1} '/1'], 'autorouting', 'on');
+    end
 else
     fr(ss, {'x_n','y_n','psi','valid'}, 40, 40);
     addFcn(ss, 'FakePercep', [300 40 460 300], fileread(which('TP_auto_FakePercep.m')));
     for k = 1:4, add_line(ss, sprintf('Fr%d/1', k), sprintf('FakePercep/%d', k), 'autorouting', 'on'); end
     addFcn(ss, 'Unpack', [560 40 700 440], [ ...
-'function [pl, pl_new, by, by_new, rg, rg_age] = Unpack(p, b, r)' newline ...
+'function [pl, pl_new, by, by_new, rg, rg_age, vl, vl_new, cmd, cmd_n] = Unpack(p, b, r)' newline ...
 '%#codegen' newline ...
-'% 오프라인 — 매 스텝 새 값이 들어온 것으로 둔다' newline ...
-'pl = p;  by = b;  rg = r;  pl_new = 1;  by_new = 1;  rg_age = 0;']);
+'% 오프라인 — 매 스텝 새 값이 들어온 것으로 둔다. VLM 은 없음 (percep_mode 1 · 2 면 기다렸다가 OpenCV 로)' newline ...
+'pl = p;  by = b;  rg = r;  pl_new = 1;  by_new = 1;  rg_age = 0;  vl = zeros(19, 1);  vl_new = 0;' newline ...
+'cmd = zeros(2, 1);  cmd_n = 0;   % 오프라인은 명령이 없음 — wait_cmd = 1 이면 시간 초과로 dock_tgt']);
     for k = 1:3, add_line(ss, sprintf('FakePercep/%d', k), sprintf('Unpack/%d', k), 'autorouting', 'on'); end
     src = 'Unpack';
 end
 %  융합 (공용)
 n0 = numel(find_system(ss, 'SearchDepth', 1, 'BlockType', 'From'));
 fr(ss, {'x_n','y_n','psi'}, 760, 40, n0);
-add_block('simulink/Sources/Constant', [ss '/prmF'], 'Value', 'prm_f', 'Position', [760 520 840 550]);
-addFcn(ss, 'Fuse', [900 40 1080 560], fileread(which('TP_auto_PercepFuse.m')));
+add_block('simulink/Sources/Constant', [ss '/prmF'], 'Value', 'prm_f', 'Position', [760 620 840 650]);
+addFcn(ss, 'Fuse', [900 40 1080 660], fileread(which('TP_auto_PercepFuse.m')));
 for k = 1:3, add_line(ss, sprintf('Fr%d/1', n0 + k), sprintf('Fuse/%d', k), 'autorouting', 'on'); end
-for k = 1:6, add_line(ss, sprintf('%s/%d', src, k), sprintf('Fuse/%d', k + 3), 'autorouting', 'on'); end
-add_line(ss, 'prmF/1', 'Fuse/10', 'autorouting', 'on');
+for k = 1:8, add_line(ss, sprintf('%s/%d', src, k), sprintf('Fuse/%d', k + 3), 'autorouting', 'on'); end
+%  상태 번호는 한 스텝 늦춰 받는다 — 차트가 이 블록의 출력으로 상태를 바꾸므로 그대로 받으면 대수 루프
+fr(ss, {'sf_mode'}, 760, 560, n0 + 3);
+add_block('simulink/Discrete/Unit Delay', [ss '/SfDelay'], 'SampleTime', 'Ts_tp', 'Position', [820 555 850 585]);
+add_line(ss, sprintf('Fr%d/1', n0 + 4), 'SfDelay/1', 'autorouting', 'on');
+add_line(ss, 'SfDelay/1', 'Fuse/12', 'autorouting', 'on');
+add_line(ss, 'prmF/1', 'Fuse/13', 'autorouting', 'on');
 go(ss, 'Fuse', {'bay_col','bay_shp','bay_n','buoy_col','rg'}, 1180);
+%  도킹 명령 (/tp/cmd) — 융합을 거치지 않고 차트로
+tg = {'cmd','cmd_n'};
+for k = 1:2
+    add_block('simulink/Signal Routing/Goto', [ss '/Go_' tg{k}], 'GotoTag', tg{k}, 'TagVisibility', 'global', ...
+              'Position', [1180 340+(k-1)*50 1270 362+(k-1)*50]);
+    add_line(ss, sprintf('%s/%d', src, 8 + k), ['Go_' tg{k} '/1'], 'autorouting', 'on');
+end
 Simulink.BlockDiagram.arrangeSystem(ss);
 end
 
@@ -138,10 +175,10 @@ end
 function addMission(m, pos)
 ss = newSub(m, 'Mission', pos);
 build_tp_auto_chart(ss);
-ins = {'x_n','y_n','psi','u','v','valid','bay_col','bay_shp','bay_n','buoy_col'};
+ins = {'x_n','y_n','psi','u','v','valid','bay_col','bay_shp','bay_n','buoy_col','cmd','cmd_n'};
 fr(ss, ins, 40, 40);
 for k = 1:numel(ins), add_line(ss, sprintf('Fr%d/1', k), sprintf('MissionFSM/%d', k), 'autorouting', 'on'); end
-outs = {'sf_mode','gmode','p0','p1','psi_h','spd','oc','odir','turns','dock_e','sf_done','bcol'};
+outs = {'sf_mode','gmode','p0','p1','psi_h','spd','oc','odir','turns','dock_e','sf_done','bcol','tgt'};
 go(ss, 'MissionFSM', outs, 700);
 add_block('simulink/Sinks/Stop Simulation', [ss '/Stop'], 'Position', [900 600 930 630]);
 add_line(ss, 'MissionFSM/11', 'Stop/1', 'autorouting', 'on');
@@ -202,7 +239,7 @@ end
 function addGcs(m, pos)
 ss = newSub(m, 'GCS', pos);
 base = {'x_n','y_n','psi','u','v','r','FL','FR','FB','X','Y','N','x_true','y_true','valid'};
-ext  = {'sf_mode','psi_cmd','u_cmd','v_cmd','x_cmd','y_cmd','gmode','dock_e','odir','turns','bcol','oa'};
+ext  = {'sf_mode','psi_cmd','u_cmd','v_cmd','x_cmd','y_cmd','gmode','dock_e','odir','turns','bcol','oa','tgt'};   % tgt 2 칸 → 29 · 30 열
 n = numel(base) + 1 + numel(ext);
 add_block('simulink/Signal Routing/Mux', [ss '/Mux'], 'Inputs', num2str(n), 'Position', [260 30 268 30 + n*40]);
 fr(ss, base, 40, 40, 0, 40);

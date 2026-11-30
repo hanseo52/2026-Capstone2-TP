@@ -49,7 +49,7 @@ plot(ax, [-30 -70 -70 -30 -30], [-8 -8 -46 -46 -8], '--', 'Color', [1 .25 .25]);
 if ~isempty(obs), plot(ax, obs(:,2), obs(:,1), ':+', 'Color', [.5 .5 .5]); end
 %  항적 — 상태마다 색을 바꿔 그림
 x = D(:, 13);  y = D(:, 14);                      % 참값 (오프라인은 같은 값)
-cm = hsv(19);  cm = 0.85*cm(mod((0:18)*7, 19) + 1, :);   % 이웃 상태끼리 색이 멀게 섞음
+ns = max(20, max(sm) + 1);  cm = hsv(ns);  cm = 0.85*cm(mod((0:ns-1)*7, ns) + 1, :);   % 이웃 상태끼리 색이 멀게 섞음 (상태 수만큼)
 seg = [1; find(diff(sm) ~= 0) + 1; numel(sm) + 1];
 hs = gobjects(0);  hn = {};
 for k = 1:numel(seg) - 1

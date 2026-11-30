@@ -47,6 +47,21 @@ if endsWith(mdl, '_vrx')
               '  WSL 에서  cd ~/TP_auto && bash ros/run_percep.sh  (run_all.sh 가 함께 띄움)'], strjoin(miss, ', '));
     end
     fprintf('     OK — 가제보 · 인지 노드 토픽 모두 보임\n');
+    if B('start_at') == 1                          % 시험용 — 배를 WP1 위치유지점으로 옮김 (선수 북)
+        wp = B('wp1_pt');
+        %  ENU — x 동 · y 북, yaw 90° (북을 봄). wsl.exe 인자 안의 \" 는 bash 에 " 로 넘어감
+        req = ['''name: \"wamv\", position: {x: ' num2str(wp(2)) ', y: ' num2str(wp(1)) ...
+               ', z: 0}, orientation: {z: 0.7071068, w: 0.7071068}'''];
+        cmd = ['wsl.exe -e bash -lc "export GZ_PARTITION=' B('gz_partition') '; ' ...
+               'gz service -s /world/haeyangnuri/set_pose --reqtype gz.msgs.Pose ' ...
+               '--reptype gz.msgs.Boolean --timeout 3000 --req ' req '"'];
+        [st, o] = system(cmd);
+        if st ~= 0 || ~contains(o, 'true')
+            error('TP_auto:setpose', '시험 시작점(WP1)으로 배를 옮기지 못함 : %s', strtrim(o));
+        end
+        pause(3);
+        fprintf('     [시험] start_at = 1 — 배를 WP1 위치유지점 (북 %.1f, 동 %.1f) 으로 옮김. 도킹만 하고 끝남\n', wp(1), wp(2));
+    end
     fprintf('[%s] VRX 준비 2/2 — RTF 측정 (10 초)\n', mdl);
     nd = ros2node(sprintf('/tp_auto_rtf_%d', randi(9999)));
     sb = ros2subscriber(nd, need{3}, 'nav_msgs/Odometry');
@@ -61,7 +76,7 @@ if endsWith(mdl, '_vrx')
     set_param(mdl, 'EnablePacing', 'on', 'PacingRate', sprintf('%.3f', min(max(RTF, 0.1), 1.0)));
     fprintf('     배 (북 %.2f, 동 %.2f) m,  RTF = %.3f → 페이싱\n', ...
             m0.pose.pose.position.y, m0.pose.pose.position.x, RTF);
-    if hypot(m0.pose.pose.position.y + 32, m0.pose.pose.position.x) > 3
+    if B('start_at') == 0 && hypot(m0.pose.pose.position.y + 32, m0.pose.pose.position.x) > 3
         warning('TP_auto:start', '배가 출발선(북 -32, 동 0)에 있지 않음 — 월드를 다시 띄울 것 (구간을 끊어 돌리면 실격)');
     end
     if B('auto_release')

@@ -14,22 +14,25 @@ ch = add_chart(sys);
 mkdata(ch, {'x','y','psi','u','v','valid'}, 'Input', '1');
 mkdata(ch, {'bay_col','bay_shp','bay_n'}, 'Input', '3');
 mkdata(ch, {'buoy_col'}, 'Input', '1');
+mkdata(ch, {'cmd'}, 'Input', '2');                 % /tp/cmd 로 받은 도킹 표식 [색 모양] (마지막 것)
+mkdata(ch, {'cmd_n'}, 'Input', '1');               % 지금까지 받은 명령 수 — 0 이면 아직 안 옴
 outs = {'sf_mode','1'; 'gmode','1'; 'p0','2'; 'p1','2'; 'psi_h','1'; 'spd','1'; 'oc','2'; ...
-        'odir','1'; 'turns','1'; 'dock_e','1'; 'done','1'; 'bcol','1'};
+        'odir','1'; 'turns','1'; 'dock_e','1'; 'done','1'; 'bcol','1'; 'tgt','2'};
 for k = 1:size(outs, 1), mkdata(ch, outs(k, 1), 'Output', outs{k, 2}); end
-mkdata(ch, {'gi','k','b','dwell','acc','thp','th'}, 'Local', '1');
+mkdata(ch, {'gi','k','b','dwell','acc','thp','th','cw'}, 'Local', '1');
 mkdata(ch, {'cv'}, 'Local', '3');
 mkdata(ch, {'Ts_tp','gate_pts','wp1_pt','dock_look_pre','dock_look','dock_tgt', ...
             'dock_bays','dock_N0','dock_N1','dock_exit','buoy_pts','buoy_def_dir','look_D', ...
             'wp2_pts','wp2_pt','obs_pts','goal_pt','hold_T','v_gate','v_transit','v_orbit','v_obs', ...
-            'dock_skip'}, ...
+            'dock_skip','start_at','wait_cmd','cmd_timeout'}, ...
        'Parameter', '');
 
 H = @(R) sprintf('du: dwell = holdTick(dwell, p1, x, y, u, v, psi, psi_h, %g, Ts_tp);', R);
 S = {   % 이름            en: 동작                                                                du: 동작
  'Wait',       ['gmode = 4; p0 = [x; y]; p1 = [x; y]; psi_h = psi; spd = 0;' newline ...
                 'oc = [0; 0]; odir = 1; turns = 0; dock_e = 0; done = 0; bcol = 0;' newline ...
-                'gi = 1; k = 1; b = 1; dwell = 0; acc = 0; thp = 0; th = 0; cv = [0; 0; 0];'], ''
+                'gi = 1; k = 1; b = 1; dwell = 0; acc = 0; thp = 0; th = 0; cv = [0; 0; 0];' newline ...
+                'tgt = dock_tgt(:); cw = 0;'], ''
  'Gate',       'gmode = 0; spd = v_gate; p1 = gate_pts(gi, :)'';', ''
  'WP1Go',      'gmode = 0; spd = 0.6; p1 = wp1_pt'';', ''
  'WP1Hold',    'gmode = 1; spd = 0.4; p1 = wp1_pt''; psi_h = psi; dwell = 0;', H(1.0)
@@ -57,14 +60,17 @@ S = {   % 이름            en: 동작                                          
  'WP2Hold',    'gmode = 1; spd = 0.4; p1 = wp2_pt''; psi_h = psi; dwell = 0;', H(1.0)
  'Avoid',      'gmode = 3; spd = v_obs; p1 = obs_pts(k, :)'';', ''
  'Goal',       'gmode = 1; spd = 0.4; p1 = goal_pt''; psi_h = psi; dwell = 0;', H(1.5)
- 'Finish',     'gmode = 4; done = 1;', ''};
+ 'Finish',     'gmode = 4; done = 1;', ''
+ 'CmdWait',    'gmode = 1; spd = 0.4; psi_h = psi; cw = 0;', 'du: cw = cw + Ts_tp;'};   % 19 — 맨 뒤에 붙여 앞 번호를 그대로 둠
 
 %  구간 묶음 — 맨 위에는 구간 상자 여덟 개만 보인다 (상자를 더블클릭하면 안의 상태가 열림)
 %    {묶음 이름, 설명, 안의 상태}.  상태 번호(sf_mode)는 위 S 표 순서 그대로
 G = {
  'START',  '센서 대기 · 초기화',                                       {'Wait'}
  'GATE',   '① 항로추종 — 게이트 여섯 (LOS)',                          {'Gate'}
- 'WP1',    '② WP1 — LOS 로 곧장 들어와 위치유지',                      {'WP1Go','WP1Hold'}
+ 'WP1',    ['② WP1 — LOS 로 곧장 들어와 위치유지' newline ...
+            '   (wait_cmd = 1 이면 그 자리에서 /tp/cmd 도킹 명령을 cmd_timeout 초까지 기다림)'], ...
+           {'WP1Go','WP1Hold','CmdWait'}
  'DOCK',   ['③ 도킹 — 표식 판정 → 베이 앞 → 선수 서쪽 → 옆걸음 접안·이탈' newline ...
             '   (dock_skip = 1 이면 DockExit 로 바로)'], ...
            {'DockLookGo','DockLook','DockGo','DockAlign','DockIn','DockOut','DockExit'}
@@ -108,19 +114,24 @@ end
 
 %  전이 — {출발, 도착, 글, 실행 순서}.  도착이 묶음 이름이면 그 묶음의 기본 전이로 들어감
 T = {
- 'Wait','GATE',            '[valid > 0.5]{gi = 1; p0 = [x; y];}', 1
+ 'Wait','WP1',             '[start_at > 0.5 && valid > 0.5]{p0 = [x; y];}', 1   % 시험용 — WP1 위치유지부터 (명령 대기 · 도킹)
+ 'Wait','GATE',            '[valid > 0.5]{gi = 1; p0 = [x; y];}', 2
  'Gate','Gate',            '[gi < 6 && passedPt(p0, p1, x, y, 1.5)]{p0 = p1; gi = gi + 1; p1 = gate_pts(gi, :)'';}', 1
  'Gate','WP1',             '[gi >= 6 && passedPt(p0, p1, x, y, 1.5)]{p0 = p1;}', 2
  'WP1Go','WP1Hold',        '[passedPt(p0, p1, x, y, 1.2)]{p0 = p1;}', 1
- 'WP1Hold','DOCK',         '[dwell >= hold_T]{p0 = p1;}', 1
+ 'WP1Hold','CmdWait',      '[wait_cmd > 0.5 && dwell >= hold_T]', 1
+ 'WP1Hold','DOCK',         '[wait_cmd < 0.5 && dwell >= hold_T]{p0 = p1;}', 2
+ 'CmdWait','DOCK',         '[cmd_n > 0.5 && cmd(1) >= 1 && cmd(1) <= 5 && cmd(2) >= 1 && cmd(2) <= 3]{tgt = cmd; p0 = p1;}', 3
+ 'CmdWait','DOCK',         '[cw >= cmd_timeout]{p0 = p1;}', 4   % 명령이 안 오면 dock_tgt 그대로
  'DockLookGo','DockLook',  '[passedPt(p0, p1, x, y, 1.5)]{p0 = p1;}', 1
- 'DockLook','DockGo',      '[dwell >= 2 && sum(bay_n) >= 6]{dock_e = pickBay(bay_col, bay_shp, bay_n, dock_tgt, dock_bays);}', 1
- 'DockLook','DockGo',      '[after(15, sec)]{dock_e = pickBay(bay_col, bay_shp, bay_n, dock_tgt, dock_bays);}', 2
+ 'DockLook','DockGo',      '[dwell >= 2 && sum(bay_n) >= 6]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 1
+ 'DockLook','DockGo',      '[after(15, sec)]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 2
  'DockGo','DockAlign',     '[dwell >= 0.5]', 1
  'DockAlign','DockIn',     '[dwell >= 2]', 1
  'DockIn','DockOut',       '[dwell >= 5]', 1
  'DockOut','DockExit',     '[dwell >= 1]{p0 = [x; y];}', 1
- 'DockExit','SEARCH',      '[passedPt(p0, p1, x, y, 2.0)]{b = 1;}', 1
+ 'DockExit','Finish',      '[start_at > 0.5 && passedPt(p0, p1, x, y, 2.0)]', 1   % 시험용 — 도킹만 하고 끝
+ 'DockExit','SEARCH',      '[passedPt(p0, p1, x, y, 2.0)]{b = 1;}', 2
  'SearchGo','SearchLook',  '[passedPt(p0, p1, x, y, 1.5)]', 1
  'SearchLook','SearchOrbit','[dwell >= 1 && max(cv) >= 5]{[odir, bcol] = colorDir(cv);}', 1
  'SearchLook','SearchOrbit','[after(10, sec)]{odir = buoy_def_dir(b); bcol = 0;}', 2
@@ -194,20 +205,23 @@ for n = find(~inner)'
     t = Stateflow.Transition(ch);
     t.Source = a;  t.Destination = b;
     pa = a.Position;  pb = b.Position;
-    if abs(pa(2) - pb(2)) > 1,  t.SourceOClock = 6;  t.DestinationOClock = 0;     % 아랫줄로
-    elseif pb(1) > pa(1),       t.SourceOClock = 3;  t.DestinationOClock = 9;     % 오른쪽으로
-    else,                       t.SourceOClock = 9;  t.DestinationOClock = 3;     % 왼쪽으로
+    d = 0.7*(T{n, 4} - 1);                          % 같은 상자에서 둘 나가면 조금 비켜 그림
+    if abs(pa(2) - pb(2)) > 1,  t.SourceOClock = 6 - d;  t.DestinationOClock = 0 + d;   % 아랫줄로
+    elseif pb(1) > pa(1),       t.SourceOClock = 3 - d;  t.DestinationOClock = 9 + d;   % 오른쪽으로
+    else,                       t.SourceOClock = 9 + d;  t.DestinationOClock = 3 - d;   % 왼쪽으로
     end
     t.LabelString = lab;
     tr{n} = t;
 end
 %  실행 순서는 한 상태에서 나가는 전이가 다 생긴 뒤에 매긴다 — 만들면서 매기면 뒤에 생긴 것이 1 을 가져감
+%  출발 상자(상태 또는 묶음)마다 T 의 넷째 칸 순으로 1, 2, … 를 준다 (묶음 상자로 옮겨진 전이는 그 상자 안에서 셈)
 %  묶음 상자의 바깥 전이는 안 전이보다 먼저 검사됨 — 조건이 서로 배타라서 순서가 결과를 바꾸지 않음
-for n = 1:size(T, 1)
-    if T{n, 4} == 1 || ~inner(n), tr{n}.ExecutionOrder = 1; end
-end
-for n = 1:size(T, 1)
-    if T{n, 4} > 1 && inner(n), tr{n}.ExecutionOrder = T{n, 4}; end
+sid = cellfun(@(t) t.Source.Id, tr);
+for s = unique(sid(:))'
+    idx = find(sid == s);
+    [~, o] = sort([T{idx, 4}]);
+    idx = idx(o);
+    for i = 1:numel(idx), tr{idx(i)}.ExecutionOrder = i; end
 end
 
 %  차트 안 함수 — 판단에 쓰는 작은 계산들
@@ -225,14 +239,14 @@ F = {
   'e = atan2(sin(qph - qpsi), cos(qph - qpsi));' newline ...
   'if hypot(qp(1) - qx, qp(2) - qy) < qR && hypot(qu, qv) < 0.1 && abs(e) < 5*pi/180' newline ...
   '    d = qd + qTs;' newline 'else' newline '    d = 0;' newline 'end']
- 'e = pickBay(cc, ss, nn, tgt, bays)', ...
+ 'e = pickBay(cc, ss, nn, qtg, bays)', ...
  ['% 지정 표식 [색 모양] 과 같은 베이. 모양까지 맞는 것 → 색만 맞는 것 → 가운데 순' newline ...
   'e = bays(2);' newline 'found = false;' newline ...
   'for j = 1:3' newline ...
-  '    if ~found && nn(j) > 0 && cc(j) == tgt(1) && ss(j) == tgt(2)' newline ...
+  '    if ~found && nn(j) > 0 && cc(j) == qtg(1) && ss(j) == qtg(2)' newline ...
   '        e = bays(j); found = true;' newline '    end' newline 'end' newline ...
   'for j = 1:3' newline ...
-  '    if ~found && nn(j) > 0 && cc(j) == tgt(1)' newline ...
+  '    if ~found && nn(j) > 0 && cc(j) == qtg(1)' newline ...
   '        e = bays(j); found = true;' newline '    end' newline 'end']
  '[d, col] = colorDir(qcv)', ...
  ['% 표가 가장 많은 색 → 선회 방향 (규정 5.2(6) : 빨강·초록 우현선회 +1, 노랑 좌현선회 -1)' newline ...

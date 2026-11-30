@@ -10,7 +10,7 @@ function out = TP_auto_gcs(v, mdl)
 %     1 x_n  2 y_n  3 psi  4 u  5 v  6 r  7 FL  8 FR  9 FB  10 X  11 Y  12 N
 %     13 x_true  14 y_true  15 valid  16 t
 %     17 sf_mode  18 psi_cmd  19 u_cmd  20 v_cmd  21 x_cmd  22 y_cmd  23 gmode
-%     24 dock_e  25 odir  26 turns  27 bcol  28 oa
+%     24 dock_e  25 odir  26 turns  27 bcol  28 oa  29·30 tgt (도킹 표식 [색 모양] — 명령을 받으면 바뀜)
 %
 %   요구조건 4-D 에 맞춘 화면
 %     D1 위성지도 위 GPS 항적        D2 선체 모양 + 선수 방향선
@@ -72,7 +72,7 @@ G.scale = B('boat_scale', 3.0);
 view    = B('gcs_view', [-105 50 -130 45]);
 G.names = B('sf_names', {});          G.desc = B('sf_desc', {});
 [G.dLat, G.dLon] = deg_per_m(G.lat0);
-G.D = zeros(20000, 28);  G.n = 0;  G.tPrev = 0;  G.tDraw = -inf;
+G.D = zeros(20000, 30);  G.n = 0;  G.tPrev = 0;  G.tDraw = -inf;
 G.wp = [10 0; -14 -20];  G.hold = [0 0];  G.done = [NaN NaN];  G.dist = [NaN NaN];
 G.trans = zeros(0, 2);   G.lastMode = -1;
 if ~G.on, G.fig = []; return; end
@@ -207,7 +207,8 @@ set(G.txt, 'String', { ...
     sprintf('선수각 %+6.1f° (지령 %+6.1f°)    u %+5.2f (%+5.2f)   v %+5.2f (%+5.2f) m/s', ...
             wrapd(v(3)), wrapd(v(18)), v(4), v(19), v(5), v(20)), ...
     sprintf('추력  좌 %+4.0f  우 %+4.0f  선수 %+4.0f N     VFH 수정 %+5.1f°', v(7), v(8), v(9), v(28)), ...
-    sprintf('고른 베이 : %s     읽은 부표 색 : %s  →  %s  (%.2f 바퀴)', ...
+    sprintf('도킹 표식 : %s%s     고른 베이 : %s     읽은 부표 색 : %s  →  %s  (%.2f 바퀴)', ...
+            tgt_name(v), ifelse(m == 19, '  (명령 대기 중 — WSL: bash cmd.sh 색 모양)', ''), ...
             dn{j}, bc, ifelse(v(25) > 0, '우현선회', '좌현선회'), v(26)), ...
     [ws{1} '     ' ws{2}]});
 end
@@ -251,4 +252,13 @@ if ~isfinite(lo) || ~isfinite(hi), return; end
 yl = [step*floor((lo - 0.05*step)/step), step*ceil((hi + 0.05*step)/step)];
 if yl(2) <= yl(1), yl(2) = yl(1) + step; end
 if ~isequal(get(ax, 'YLim'), yl), set(ax, 'YLim', yl); end
+end
+
+function s = tgt_name(v)
+%  도킹 표식 [색 모양] (29 · 30 열) → 글
+cn = {'빨강', '초록', '파랑', '노랑', '주황'};  sn = {'삼각', '원', '네모'};
+s = '—';
+if numel(v) >= 30 && v(29) >= 1 && v(29) <= 5 && v(30) >= 1 && v(30) <= 3
+    s = [cn{round(v(29))} ' ' sn{round(v(30))}];
+end
 end

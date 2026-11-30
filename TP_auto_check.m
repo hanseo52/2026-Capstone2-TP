@@ -52,6 +52,11 @@ fprintf('%s ', names{seq + 1});  fprintf('\n');
 skip = B('dock_skip') > 0.5;
 if skip, dk = 10; else, dk = 4:10; end                    % 도킹을 건너뛰면 WP1Hold → DockExit
 order = [0 1 2 3 dk repmat([11 12 13], 1, 3) 14 15 16 17 18];
+if B('wait_cmd') > 0.5, order = [0 1 2 3 19 dk repmat([11 12 13], 1, 3) 14 15 16 17 18]; end   % WP1 뒤 명령 대기
+if B('start_at') == 1                                     % 시험용 — WP1 에서 도킹만 하고 끝
+    order = [0 2 3 4:10 18];  if B('wait_cmd') > 0.5, order = [0 2 3 19 4:10 18]; end
+    fprintf('  [시험] start_at = 1 — 도킹만 돈 주행. 도킹 밖 항목은 의미 없음\n');
+end
 R.seq_ok = isequal(seq(:).', order);
 fprintf('  C1 전이가 임무 사슬 순서와 같음 %s\n', tf(R.seq_ok));
 
@@ -79,8 +84,9 @@ if skip
     fprintf('  A4 · B3 도킹 — 건너뜀 (dock_skip = 1)\n');
 else
 tgt = B('dock_tgt');  bays = B('dock_bays');
+if size(D, 2) >= 30 && D(end, 29) >= 1, tgt = D(end, 29:30); end    % 명령으로 바뀌었으면 그 표식이 정답
 truth = [3 3; 2 2; 1 1];                                   % 월드 : 서 파랑 네모 · 가운데 초록 원 · 동 빨강 삼각
-de = D(find(sm >= 6, 1), 24);
+de = D(find(sm >= 6 & sm <= 10, 1), 24);              % 도킹 상태(6~10)에서 — 19(CmdWait) 는 판정 전
 want = bays(ismember(truth, tgt, 'rows'));
 fprintf('  A4 지정 표식 [색 %d 모양 %d] → 고른 베이 동 %+.1f (정답 %+.1f)  %s\n', tgt, de, want, tf(abs(de - want) < 0.1));
 inbay = x > 22.5 + 1.23 & abs(y - de) < 4 - 2.45;

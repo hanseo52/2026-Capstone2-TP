@@ -1,0 +1,6153 @@
+{
+ "summary": {
+  "OpenCV (규칙 기반)": {
+   "표식 수": 105,
+   "검출": "93/105 (89%)",
+   "색 맞음": "62/105 (59%)",
+   "모양 맞음": "60/105 (57%)",
+   "베이 선택 맞음": "51/105 (49%)",
+   "헛검출": 78,
+   "사진 전부 맞음": "11/45"
+  },
+  "VLM gemini/gemini-3.5-flash-lite": {
+   "표식 수": 105,
+   "검출": "103/105 (98%)",
+   "색 맞음": "103/105 (98%)",
+   "모양 맞음": "103/105 (98%)",
+   "베이 선택 맞음": "103/105 (98%)",
+   "헛검출": 2,
+   "사진 전부 맞음": "42/45",
+   "지연 평균/최대 [s]": "2.67 / 5.98",
+   "호출 실패": 1
+  }
+ },
+ "frames": [
+  {
+   "file": "n06.0_e-4.0_p-15.png",
+   "pose": [
+    5.98,
+    -4.04,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": 3.9,
+     "range": 23.8
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 24.8,
+     "range": 23.7
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 503.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 345.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 345.91999999999996
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 503.36
+     }
+    ],
+    "latency": 0.84,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [355, 517, 447, 564]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [329, 757, 431, 816]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e-4.0_p+00.png",
+   "pose": [
+    5.97,
+    -4.04,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -11.1,
+     "range": 23.8
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 9.7,
+     "range": 23.8
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 28.3,
+     "range": 26.6
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 242.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 389.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 536.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 242.56
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 389.44000000000005
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 535.68
+     }
+    ],
+    "latency": 2.84,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [363, 350, 467, 408]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [373, 581, 467, 636]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [377, 810, 477, 864]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e-4.0_p+15.png",
+   "pose": [
+    5.97,
+    -4.03,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -26.0,
+     "range": 23.8
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -5.2,
+     "range": 23.8
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 13.4,
+     "range": 26.6
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 125.5
+    },
+    {
+     "color": 2,
+     "shape": 0,
+     "u": 285.0
+    },
+    {
+     "color": 3,
+     "shape": 0,
+     "u": 529.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": false,
+     "pick": false,
+     "range": 23.8,
+     "got": [
+      2,
+      0
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 26.6
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 125.44
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 284.8
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 415.36
+     }
+    ],
+    "latency": 2.54,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [363, 166, 465, 226]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [384, 421, 473, 469]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [399, 629, 480, 669]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+0.0_p-15.png",
+   "pose": [
+    5.98,
+    -0.06,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -5.1,
+     "range": 24.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 15.1,
+     "range": 23.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 35.3,
+     "range": 25.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 426.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 603.0
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 283.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": false,
+     "pick": false,
+     "range": 24.9,
+     "got": [
+      3,
+      2
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 25.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 283.2
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 426.24
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 602.56
+     }
+    ],
+    "latency": 3.91,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [374, 420, 506, 465]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [357, 640, 497, 692]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [323, 908, 483, 975]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 24.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 25.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+0.0_p+00.png",
+   "pose": [
+    5.97,
+    -0.08,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -20.1,
+     "range": 24.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.1,
+     "range": 23.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 20.3,
+     "range": 25.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 174.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 321.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 468.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 24.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 25.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 173.76000000000002
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 320.96
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 467.2
+     }
+    ],
+    "latency": 3.14,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [334, 246, 439, 297]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [334, 477, 439, 526]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [332, 705, 439, 755]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 24.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 25.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+0.0_p+15.png",
+   "pose": [
+    5.96,
+    -0.08,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -35.0,
+     "range": 24.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -14.8,
+     "range": 23.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 5.3,
+     "range": 25.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 38.5
+    },
+    {
+     "color": 2,
+     "shape": 0,
+     "u": 215.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 24.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": false,
+     "pick": false,
+     "range": 23.4,
+     "got": [
+      2,
+      0
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 25.0
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 39.04
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 214.08
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 358.08
+     }
+    ],
+    "latency": 1.94,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [319, 27, 421, 95]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [340, 309, 431, 360]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [356, 537, 442, 582]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 24.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 25.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+4.0_p-15.png",
+   "pose": [
+    5.98,
+    3.99,
+    -15.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -13.2,
+     "range": 26.6
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 5.4,
+     "range": 23.7
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 26.2,
+     "range": 23.8
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 357.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 226.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 518.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 226.56
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 357.12
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 517.12
+     }
+    ],
+    "latency": 2.73,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [392, 332, 521, 376]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [386, 532, 523, 584]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [374, 777, 529, 839]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+4.0_p+00.png",
+   "pose": [
+    6.0,
+    3.99,
+    0.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -28.3,
+     "range": 26.6
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -9.7,
+     "range": 23.7
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 11.2,
+     "range": 23.8
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 105.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 252.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 399.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 104.96000000000001
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 252.48000000000002
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 399.68000000000006
+     }
+    ],
+    "latency": 2.63,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [357, 139, 444, 189]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [362, 370, 452, 419]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [364, 600, 450, 649]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 26.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n06.0_e+4.0_p+15.png",
+   "pose": [
+    5.99,
+    3.99,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -24.7,
+     "range": 23.7
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": -3.9,
+     "range": 23.8
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 136.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 294.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 136.32
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 287.04
+     }
+    ],
+    "latency": 4.37,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [\n        300,\n        182,\n        452,\n        244\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [\n        307,\n        418,\n        455,\n        479\n      ]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.7,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 23.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e-4.0_p-15.png",
+   "pose": [
+    13.99,
+    -4.02,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -1.6,
+     "range": 16.1
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 29.6,
+     "range": 15.9
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 610.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 554.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 553.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 307.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 16.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 307.2
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 554.24
+     }
+    ],
+    "latency": 2.37,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [278, 444, 452, 516]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [277, 818, 428, 914]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e-4.0_p+00.png",
+   "pose": [
+    14.01,
+    -4.04,
+    0.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -16.6,
+     "range": 16.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 14.7,
+     "range": 15.9
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 196.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 426.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 197.12
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 425.6
+     },
+     {
+      "color": 5,
+      "shape": 3,
+      "u": 634.24
+     }
+    ],
+    "latency": 2.57,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [297, 269, 442, 347]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [290, 626, 432, 704]\n    },\n    {\n      \"color\": \"orange\",\n      \"shape\": \"square\",\n      \"box_2d\": [283, 982, 397, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e-4.0_p+15.png",
+   "pose": [
+    13.98,
+    -4.12,
+    15.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -31.3,
+     "range": 16.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -0.1,
+     "range": 15.9
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 24.4,
+     "range": 20.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 22.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 72.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 72.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 322.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 506.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 16.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 20.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 72.64
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 321.59999999999997
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 505.6
+     }
+    ],
+    "latency": 0.86,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [253, 64, 502, 163]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [310, 467, 521, 538]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [350, 762, 444, 818]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 20.0,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+0.0_p-15.png",
+   "pose": [
+    13.96,
+    -0.08,
+    -15.2
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -13.7,
+     "range": 17.6
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 15.5,
+     "range": 15.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 432.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 219.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 219.84000000000003
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 432.64000000000004
+     }
+    ],
+    "latency": 2.68,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [347, 312, 544, 375]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [313, 634, 539, 718]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+0.0_p+00.png",
+   "pose": [
+    14.02,
+    -0.17,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -28.8,
+     "range": 17.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.6,
+     "range": 15.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 29.7,
+     "range": 17.7
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 606.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 92.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 322.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 551.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 17.5,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.7,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 92.16
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 321.59999999999997
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 549.76
+     }
+    ],
+    "latency": 2.23,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [336, 103, 477, 185]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [319, 464, 464, 541]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [303, 819, 442, 899]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.5,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.7,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+0.0_p+15.png",
+   "pose": [
+    14.01,
+    -0.11,
+    15.1
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -14.7,
+     "range": 15.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 14.5,
+     "range": 17.7
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 209.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 424.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.7,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 208.32
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 422.71999999999997
+     }
+    ],
+    "latency": 2.75,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [267, 283, 411, 368]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [279, 629, 401, 692]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.7,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+4.0_p-15.png",
+   "pose": [
+    13.89,
+    3.89,
+    -14.8
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -24.1,
+     "range": 19.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.7,
+     "range": 16.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 31.7,
+     "range": 16.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 578.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 328.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 19.9
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.2,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 142.72
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 329.28
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 578.24
+     }
+    ],
+    "latency": 2.39,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [321, 195, 428, 251]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [321, 479, 453, 550]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [323, 854, 477, 953]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 19.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.2,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+4.0_p+00.png",
+   "pose": [
+    13.98,
+    3.91,
+    -0.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -14.2,
+     "range": 15.9
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 17.0,
+     "range": 16.1
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 216.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 445.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 6.720000000000001
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 216.96
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 445.43999999999994
+     }
+    ],
+    "latency": 2.83,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [314, 0, 439, 21]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [314, 301, 451, 377]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [318, 658, 451, 734]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n14.0_e+4.0_p+15.png",
+   "pose": [
+    13.99,
+    3.94,
+    15.1
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -29.4,
+     "range": 15.9
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 1.8,
+     "range": 16.1
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 29.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 86.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 83.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 331.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 82.88
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 330.24
+     }
+    ],
+    "latency": 5.98,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [\n        268,\n        80,\n        434,\n        179\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [\n        284,\n        481,\n        423,\n        551\n      ]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 16.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e-4.0_p-15.png",
+   "pose": [
+    15.97,
+    -4.04,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -3.8,
+     "range": 14.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 31.8,
+     "range": 14.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 575.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 576.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 624.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 289.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 604.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 290.24
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 576.64
+     }
+    ],
+    "latency": 2.01,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [283, 412, 442, 495]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [216, 843, 405, 959]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e-4.0_p+00.png",
+   "pose": [
+    15.98,
+    -4.05,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -18.8,
+     "range": 14.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 16.7,
+     "range": 14.0
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 180.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 179.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 443.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 445.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 179.52
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 445.76
+     }
+    ],
+    "latency": 3.05,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [254, 236, 422, 325]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [258, 652, 424, 741]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e-4.0_p+15.png",
+   "pose": [
+    15.97,
+    -4.06,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -33.7,
+     "range": 14.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 1.8,
+     "range": 14.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 28.4,
+     "range": 18.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 42.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 44.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 335.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 333.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 542.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 5.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 18.4,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 42.88
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 334.72
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 541.12
+     }
+    ],
+    "latency": 3.87,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [239, 8, 532, 126]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [299, 482, 541, 564]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [340, 815, 458, 876]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 18.4,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+0.0_p-15.png",
+   "pose": [
+    15.98,
+    -0.06,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -17.5,
+     "range": 15.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 15.3,
+     "range": 13.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 431.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 432.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.9
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 190.39999999999998
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 432.0
+     }
+    ],
+    "latency": 2.81,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [323, 263, 429, 332]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [272, 627, 451, 723]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+0.0_p+00.png",
+   "pose": [
+    16.0,
+    -0.04,
+    0.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -32.7,
+     "range": 15.9
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.1,
+     "range": 13.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 32.8,
+     "range": 15.9
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 320.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 320.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 586.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.9
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 54.400000000000006
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 320.96
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 586.56
+     }
+    ],
+    "latency": 0.45,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [283, 39, 396, 131]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [277, 458, 434, 545]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [273, 871, 388, 962]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+0.0_p+15.png",
+   "pose": [
+    15.99,
+    -0.02,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -15.0,
+     "range": 13.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 17.7,
+     "range": 15.9
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 210.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 453.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 210.56
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 452.8
+     }
+    ],
+    "latency": 2.3,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [247, 281, 417, 377]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [297, 672, 400, 743]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.9,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+4.0_p-15.png",
+   "pose": [
+    16.01,
+    3.96,
+    -14.9
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -28.3,
+     "range": 18.3
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -1.6,
+     "range": 13.9
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 34.1,
+     "range": 14.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 599.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 601.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 306.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 630.0
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 637.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 18.3
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 99.52
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 306.56
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 600.9599999999999
+     }
+    ],
+    "latency": 1.87,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [334, 124, 451, 187]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [289, 437, 455, 521]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [223, 878, 423, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 18.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 13.9,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+4.0_p+00.png",
+   "pose": [
+    16.0,
+    3.96,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -16.6,
+     "range": 14.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 19.1,
+     "range": 14.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 1,
+     "u": 564.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 200.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 463.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 466.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 201.28
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 465.6
+     }
+    ],
+    "latency": 4.04,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [239, 267, 502, 362]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [270, 680, 529, 775]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n16.0_e+4.0_p+15.png",
+   "pose": [
+    15.98,
+    3.97,
+    14.9
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -31.3,
+     "range": 14.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 4.2,
+     "range": 14.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 65.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 67.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 351.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 17.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 350.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 65.28
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 350.4
+     }
+    ],
+    "latency": 2.29,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [267, 44, 558, 160]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [308, 506, 550, 589]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.0,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e-4.0_p-15.png",
+   "pose": [
+    17.95,
+    -4.08,
+    -15.2
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -6.4,
+     "range": 12.3
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 34.8,
+     "range": 12.1
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 614.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 270.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 610.0
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 273.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": false,
+     "pick": false,
+     "range": 12.3,
+     "got": [
+      3,
+      2
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 271.03999999999996
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 604.16
+     }
+    ],
+    "latency": 2.55,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [282, 377, 462, 470]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [220, 888, 432, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e-4.0_p+00.png",
+   "pose": [
+    18.01,
+    -4.11,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -21.7,
+     "range": 12.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 19.7,
+     "range": 12.1
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 151.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 146.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 467.5
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 494.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 123.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 178.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.2,
+     "got": [
+      5,
+      1
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 147.52
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 466.56
+     }
+    ],
+    "latency": 2.68,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [203, 174, 403, 287]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [178, 675, 377, 783]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e-4.0_p+15.png",
+   "pose": [
+    17.97,
+    -4.17,
+    15.3
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -36.5,
+     "range": 12.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 4.8,
+     "range": 12.1
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 32.9,
+     "range": 17.1
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 18.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 22.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 359.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 355.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 590.0
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 48.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.2,
+     "got": [
+      5,
+      0
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 29.119999999999997
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 358.08
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 588.8000000000001
+     }
+    ],
+    "latency": 2.53,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [168, 0, 405, 91]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [257, 511, 452, 608]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [326, 885, 458, 955]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.1,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+0.0_p-15.png",
+   "pose": [
+    17.94,
+    -0.14,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -21.4,
+     "range": 14.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 15.8,
+     "range": 11.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 437.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 438.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 11.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": false,
+    "placards": [],
+    "latency": 6.25,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests"
+   },
+   "vlm_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2
+    },
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 11.4
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+0.0_p+00.png",
+   "pose": [
+    17.98,
+    -0.11,
+    0.1
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -36.7,
+     "range": 14.2
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.5,
+     "range": 11.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 37.3,
+     "range": 14.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 322.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 323.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 630.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 14.2
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 11.4,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 20.16
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 322.23999999999995
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 621.76
+     }
+    ],
+    "latency": 4.8,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [\n        250,\n        0,\n        400,\n        63\n      ]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [\n        241,\n        448,\n        542,\n        559\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [\n        238,\n        943,\n        384,\n        1000\n      ]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.2,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 11.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+0.0_p+15.png",
+   "pose": [
+    17.99,
+    -0.05,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -14.8,
+     "range": 11.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 22.2,
+     "range": 14.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 207.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 205.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 488.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 11.4,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 204.48000000000002
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 487.04
+     }
+    ],
+    "latency": 0.94,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [197, 261, 399, 378]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [238, 722, 354, 800]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 11.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 14.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+4.0_p-15.png",
+   "pose": [
+    17.96,
+    3.98,
+    -14.9
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -32.8,
+     "range": 17.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -4.3,
+     "range": 12.1
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 37.0,
+     "range": 12.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 290.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 291.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 623.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 628.0
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 602.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 17.0
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.3,
+     "got": [
+      5,
+      0
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 57.28
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 291.2
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 618.88
+     }
+    ],
+    "latency": 2.38,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [272, 53, 401, 126]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [243, 407, 429, 503]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [201, 934, 418, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 17.0,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+4.0_p+00.png",
+   "pose": [
+    17.97,
+    3.99,
+    -0.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -19.3,
+     "range": 12.1
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 22.0,
+     "range": 12.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 72.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 580.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 174.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 176.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 492.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 489.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.1,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 174.72000000000003
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 490.88
+     }
+    ],
+    "latency": 4.14,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [239, 219, 536, 327]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [253, 712, 552, 822]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n18.0_e+4.0_p+15.png",
+   "pose": [
+    17.99,
+    3.97,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -34.2,
+     "range": 12.1
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 7.2,
+     "range": 12.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 25.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 31.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 369.5
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 372.0
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 66.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.1,
+     "got": [
+      5,
+      0
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 35.84
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 368.96000000000004
+     }
+    ],
+    "latency": 2.4,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [203, 0, 422, 112]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [236, 529, 412, 624]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.3,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e-4.0_p-15.png",
+   "pose": [
+    19.98,
+    -4.03,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -10.9,
+     "range": 10.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 38.2,
+     "range": 10.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 235.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 239.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 629.5
+    },
+    {
+     "color": 5,
+     "shape": 2,
+     "u": 613.5
+    },
+    {
+     "color": 2,
+     "shape": 0,
+     "u": 636.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 267.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 211.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": false,
+     "range": 10.5,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": true,
+     "pick": false,
+     "range": 10.2,
+     "got": [
+      5,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 236.16
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 622.72
+     }
+    ],
+    "latency": 2.3,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [180, 314, 524, 424]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [90, 946, 521, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.2,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e-4.0_p+00.png",
+   "pose": [
+    19.98,
+    -4.03,
+    0.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -26.0,
+     "range": 10.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 23.2,
+     "range": 10.2
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 590.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 37.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 109.0
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 506.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 113.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 502.0
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 79.5
+    },
+    {
+     "color": 5,
+     "shape": 2,
+     "u": 148.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 535.5
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 468.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 10.5,
+     "got": [
+      5,
+      2
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 10.2,
+     "got": [
+      5,
+      0
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 111.03999999999999
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 504.64
+     }
+    ],
+    "latency": 3.19,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [162, 107, 401, 240]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [168, 722, 403, 855]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.2,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e-4.0_p+15.png",
+   "pose": [
+    19.93,
+    -4.01,
+    14.8
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 8.2,
+     "range": 10.3
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 38.3,
+     "range": 15.8
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 380.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 378.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 10.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.8
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 378.88
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 630.4
+     }
+    ],
+    "latency": 2.48,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [199, 536, 429, 648]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [252, 970, 408, 1000]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.3,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+0.0_p-15.png",
+   "pose": [
+    19.97,
+    0.01,
+    -15.0
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -27.4,
+     "range": 12.8
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 14.9,
+     "range": 9.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 438.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 437.0
+    },
+    {
+     "color": 5,
+     "shape": 2,
+     "u": 474.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 400.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 12.8
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 9.4,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 102.72
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 439.36
+     }
+    ],
+    "latency": 2.27,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [203, 115, 357, 206]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [143, 614, 396, 759]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.8,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 9.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+0.0_p+00.png",
+   "pose": [
+    19.99,
+    -0.05,
+    -0.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": 0.3,
+     "range": 9.4
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 324.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 323.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 9.4,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 324.79999999999995
+     }
+    ],
+    "latency": 1.98,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [\n        189,\n        442,\n        561,\n        573\n      ]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 9.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+0.0_p+15.png",
+   "pose": [
+    20.03,
+    -0.09,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -14.4,
+     "range": 9.4
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 27.9,
+     "range": 12.8
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 199.0
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 203.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 537.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 165.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 239.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 9.4,
+     "got": [
+      5,
+      1
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 197.44
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 535.36
+     }
+    ],
+    "latency": 2.25,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [146, 233, 400, 384]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [172, 791, 319, 882]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 9.4,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 12.8,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+4.0_p-15.png",
+   "pose": [
+    19.85,
+    3.81,
+    -15.5
+   ],
+   "truth": [
+    {
+     "color": 3,
+     "shape": 3,
+     "bearing": -37.0,
+     "range": 15.6
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -6.3,
+     "range": 10.3
+    }
+   ],
+   "cv": [
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 278.5
+    },
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 278.5
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 308.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 250.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": false,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 15.6
+    },
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 10.3,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 3,
+      "shape": 3,
+      "u": 18.240000000000002
+     },
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 280.32
+     }
+    ],
+    "latency": 2.09,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"blue\",\n      \"shape\": \"square\",\n      \"box_2d\": [184, 0, 334, 57]\n    },\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [154, 380, 381, 496]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 15.6,
+     "got": [
+      3,
+      3
+     ],
+     "want": [
+      3,
+      3
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.3,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+4.0_p+00.png",
+   "pose": [
+    19.96,
+    3.89,
+    -0.3
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -22.2,
+     "range": 10.2
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 26.8,
+     "range": 10.5
+    }
+   ],
+   "cv": [
+    {
+     "color": 2,
+     "shape": 2,
+     "u": 145.0
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 538.5
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 55.0
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 148.5
+    },
+    {
+     "color": 3,
+     "shape": 2,
+     "u": 606.5
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": true,
+     "pick": false,
+     "range": 10.2,
+     "got": [
+      3,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 146.24
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 536.0
+     }
+    ],
+    "latency": 3.0,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [\n        230,\n        164,\n        458,\n        293\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [\n        234,\n        773,\n        462,\n        902\n      ]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.2,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "file": "n20.0_e+4.0_p+15.png",
+   "pose": [
+    20.03,
+    3.85,
+    15.0
+   ],
+   "truth": [
+    {
+     "color": 2,
+     "shape": 2,
+     "bearing": -37.4,
+     "range": 10.1
+    },
+    {
+     "color": 1,
+     "shape": 1,
+     "bearing": 11.9,
+     "range": 10.5
+    }
+   ],
+   "cv": [
+    {
+     "color": 1,
+     "shape": 1,
+     "u": 404.5
+    },
+    {
+     "color": 3,
+     "shape": 3,
+     "u": 12.0
+    },
+    {
+     "color": 5,
+     "shape": 0,
+     "u": 28.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 375.0
+    },
+    {
+     "color": 5,
+     "shape": 1,
+     "u": 431.0
+    }
+   ],
+   "cv_score": [
+    {
+     "found": true,
+     "color": false,
+     "shape": false,
+     "pick": false,
+     "range": 10.1,
+     "got": [
+      5,
+      0
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ],
+   "vlm": {
+    "ok": true,
+    "placards": [
+     {
+      "color": 2,
+      "shape": 2,
+      "u": 17.28
+     },
+     {
+      "color": 1,
+      "shape": 1,
+      "u": 401.92
+     }
+    ],
+    "latency": 3.31,
+    "model": "gemini/gemini-3.5-flash-lite",
+    "raw": "{\n  \"placards\": [\n    {\n      \"color\": \"green\",\n      \"shape\": \"circle\",\n      \"box_2d\": [100, 0, 396, 54]\n    },\n    {\n      \"color\": \"red\",\n      \"shape\": \"triangle\",\n      \"box_2d\": [140, 570, 362, 686]\n    }\n  ]\n}"
+   },
+   "vlm_score": [
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.1,
+     "got": [
+      2,
+      2
+     ],
+     "want": [
+      2,
+      2
+     ]
+    },
+    {
+     "found": true,
+     "color": true,
+     "shape": true,
+     "pick": true,
+     "range": 10.5,
+     "got": [
+      1,
+      1
+     ],
+     "want": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

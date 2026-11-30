@@ -21,22 +21,52 @@ import os
 import sys
 
 import numpy as np
+import json
+import threading
+import time
+
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Float64MultiArray
+from std_msgs.msg import Float64, Float64MultiArray
 from sensor_msgs.msg import Image, CameraInfo, PointCloud2
 from sensor_msgs_py import point_cloud2 as pc2
 from cv_bridge import CvBridge
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'bonus', 'vlm'))
 import tp_percep as tp  # noqa: E402
+
+#  VLM (가산 F2) — Simulink 가 /tp/percep_mode > 0 을 보내고, 상태가 DockLook(/tp/sf_mode = 5) 일 때만 부른다
+#  결과는 /tp/placard_vlm — /tp/placard 와 같은 19 칸 [n, (색 모양 방위deg) x 6]
+#  부를 때마다 프롬프트 출력(모델이 낸 글 그대로)을 VLM_LOG 에 한 줄씩 남긴다 (요구조건 F 의 로그)
+VLM_STATE = 5         # DockLook
+VLM_PERIOD = 3.0      # 같은 상태에서 다시 부르기까지 최소 간격 [s] — 한 번에 하나만 돎
+VLM_LOG = '/tmp/tp_vlm_log.jsonl'
 
 CODE = {'빨강': 1, '초록': 2, '파랑': 3, '노랑': 4, '주황': 5}
 SHAPE = {'삼각형': 1, '원형': 2, '네모': 3}
 LIDAR_X = 0.70        # 라이다가 선체 중심보다 앞에 있는 거리 [m] (요구조건 7-5-1)
 LIDAR_H = 1.80        # 라이다의 수면 위 높이 [m] (요구조건 7-1)
 NB = 72
+
+
+def placards_cv(bgr, fx, cx, cy):
+    """OpenCV 규칙 기반 표식 판정 — 인지 노드와 VLM 비교 스크립트(bonus/vlm)가 같이 쓴다.
+    반환 [(면적, 색, 모양, 방위deg, 가로픽셀 u)] — 면적 큰 순"""
+    h, w = bgr.shape[:2]
+    v0, v1 = int(h * 0.15), int(cy - 3)                # 하늘 조금 아래 ~ 수평선 바로 위
+    band = bgr[v0:v1, :]
+    area = float(band.shape[0] * band.shape[1])
+    found = []
+    for col in CODE:
+        for b in tp.find_blobs(band, col, 120, top=6):
+            if b['면적'] > 0.04 * area or b['w'] > 0.25 * w:
+                continue                                 # 하늘·도크 벽처럼 넓은 것
+            found.append((b['면적'], CODE[col], SHAPE.get(tp.shape_of(b), 0),
+                          tp.bearing_deg(b['u'], fx, cx), float(b['u'])))
+    found.sort(key=lambda t: -t[0])
+    return found
 
 
 class Percep(Node):
@@ -53,6 +83,55 @@ class Percep(Node):
         self.p_rg = self.create_publisher(Float64MultiArray, '/tp/ranges', 10)
         self.create_timer(5.0, self.report)
         self.last = ''
+        #  VLM
+        self.sf_mode, self.percep_mode = -1, 0
+        self.frame = None
+        self.vlm_busy, self.vlm_t = False, 0.0
+        self.vlm_note = ''
+        self.create_subscription(Float64, '/tp/sf_mode', self.on_sf, 10)
+        self.create_subscription(Float64, '/tp/percep_mode', self.on_pm, 10)
+        self.p_vl = self.create_publisher(Float64MultiArray, '/tp/placard_vlm', 10)
+        self.create_timer(0.5, self.vlm_tick)
+
+    # ---------------------------------------------------------------- VLM
+    def on_sf(self, m):
+        self.sf_mode = int(round(m.data))
+
+    def on_pm(self, m):
+        self.percep_mode = int(round(m.data))
+
+    def vlm_tick(self):
+        if (self.percep_mode > 0 and self.sf_mode == VLM_STATE and not self.vlm_busy
+                and self.frame is not None and self.fx is not None
+                and time.time() - self.vlm_t >= VLM_PERIOD):
+            self.vlm_busy, self.vlm_t = True, time.time()
+            threading.Thread(target=self.vlm_call, args=(self.frame.copy(),), daemon=True).start()
+
+    def vlm_call(self, bgr):
+        try:
+            from vlm_client import ask_vlm          # 키·모델은 환경변수 (GEMINI_API_KEY · VLM_BACKEND · VLM_MODEL)
+            r = ask_vlm(bgr)
+        except Exception as e:                      # 모듈이 없거나 예상 못 한 오류 — 노드는 계속 돈다
+            r = {'ok': False, 'placards': [], 'latency': 0.0, 'model': '?', 'raw': 'ERROR %r' % e}
+        if r['ok']:
+            pl = r['placards'][:6]
+            out = [float(len(pl))]
+            for p in pl:
+                out += [float(p['color']), float(p['shape']), tp.bearing_deg(p['u'], self.fx, self.cx)]
+            out += [0.0] * (19 - len(out))
+            self.p_vl.publish(Float64MultiArray(data=out))
+            self.vlm_note = 'VLM %s %.1fs' % (' | '.join('%d/%d' % (p['color'], p['shape']) for p in pl), r['latency'])
+        else:
+            self.vlm_note = 'VLM 실패 %.1fs %s' % (r['latency'], r['raw'][:60])
+        try:
+            with open(VLM_LOG, 'a', encoding='utf-8') as f:
+                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'model': r['model'],
+                                    'ok': r['ok'], 'latency': r['latency'], 'placards': r['placards'],
+                                    'raw': r['raw']}, ensure_ascii=False) + '\n')
+        except OSError:
+            pass
+        self.get_logger().info(self.vlm_note)
+        self.vlm_busy = False
         self.get_logger().info('인지 노드 시작 — /tp/placard · /tp/buoy · /tp/ranges')
 
     # ---------------------------------------------------------------- 카메라
@@ -64,27 +143,18 @@ class Percep(Node):
             return
         self.n_img += 1
         bgr = self.br.imgmsg_to_cv2(m, desired_encoding='bgr8')
+        self.frame = bgr                              # VLM 이 가져갈 가장 최근 사진
         h, w = bgr.shape[:2]
         self.p_pl.publish(Float64MultiArray(data=self.placards(bgr, h, w)))
         self.p_by.publish(Float64MultiArray(data=self.buoy(bgr)))
 
     def placards(self, bgr, h, w):
-        v0, v1 = int(h * 0.15), int(self.cy - 3)          # 하늘 조금 아래 ~ 수평선 바로 위
-        band = bgr[v0:v1, :]
-        area = float(band.shape[0] * band.shape[1])
-        found = []
-        for col in CODE:
-            for b in tp.find_blobs(band, col, 120, top=6):
-                if b['면적'] > 0.04 * area or b['w'] > 0.25 * w:
-                    continue                                 # 하늘·도크 벽처럼 넓은 것
-                found.append((b['면적'], CODE[col], SHAPE.get(tp.shape_of(b), 0),
-                              tp.bearing_deg(b['u'], self.fx, self.cx)))
-        found.sort(key=lambda t: -t[0])
+        found = placards_cv(bgr, self.fx, self.cx, self.cy)
         out = [float(min(6, len(found)))]
         for i in range(6):
-            out += list(found[i][1:]) if i < len(found) else [0.0, 0.0, 0.0]
+            out += list(found[i][1:4]) if i < len(found) else [0.0, 0.0, 0.0]
         if found:
-            self.last = '표식 ' + ' | '.join('%d/%d %+.0f°' % f[1:] for f in found[:3])
+            self.last = '표식 ' + ' | '.join('%d/%d %+.0f°' % f[1:4] for f in found[:3])
         return [float(v) for v in out]
 
     def buoy(self, bgr):
@@ -117,8 +187,8 @@ class Percep(Node):
 
     def report(self):
         near = getattr(self, 'nearest', (40.0, 0.0))
-        self.get_logger().info('영상 %d 장 · 점군 %d 스캔 · 최근접 %.1f m @ %+.0f° · %s'
-                               % (self.n_img, self.n_pc, near[0], near[1], self.last))
+        self.get_logger().info('영상 %d 장 · 점군 %d 스캔 · 최근접 %.1f m @ %+.0f° · %s %s'
+                               % (self.n_img, self.n_pc, near[0], near[1], self.last, self.vlm_note))
         self.n_img = self.n_pc = 0
 
 
