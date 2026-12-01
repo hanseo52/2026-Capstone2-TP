@@ -8,7 +8,8 @@ function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(
 %          2 ORBIT  oc 를 중심으로 반경 R 선회. odir +1 시계(우현선회) · -1 반시계 (7주차 벡터필드)
 %          3 AVOID  p0 → p1 LOS 방향을 라이다 거리 72 칸으로 고쳐 냄 (VFH) + 가상경계선 울타리
 %          4 STOP   힘 0
-%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin]
+%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode]
+%         avoid_mode 1 — AVOID 에서 선분 LOS 대신 목표점(p1)을 곧장 겨눔 (통로점 없이 라이다로만 길을 찾음)
 %   출력 ctl_mode  0 = 횡추력 없음 · 1 = HOLD (선수추진기 씀) · 2 = 힘 0
 %        oa        AVOID 에서 VFH 가 LOS 방향을 몇 도 고쳤는가 [deg] (그래프·로그용)
 persistent th_prev
@@ -24,6 +25,9 @@ if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
     ap = atan2(p1(2) - p0(2), p1(1) - p0(1));
     ye = -(x - p0(1))*sin(ap) + (y - p0(2))*cos(ap);
     psi_des = wrapA(ap - atan(ye/Delta));
+    if gmode > 2.5 && numel(prm) >= 15 && prm(15) > 0.5
+        psi_des = atan2(p1(2) - y, p1(1) - x);      % 목표점만 — 선분에 붙지 않고 곧장 겨눔
+    end
     if gmode > 2.5
         % ---- VFH : 지나갈 수 있는 방향 가운데 psi_des 에 가장 가까운 것 ----
         [th, ok, dfront] = vfh(ranges, wrapA(psi_des - psi), wrapA(th_prev - psi), Dl, Rk, ...

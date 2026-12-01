@@ -60,7 +60,7 @@ ros_domain_id = '7';             % WSL 에서 가제보를 띄울 때 준 ROS_DO
 %     모양 1 네모 · 2 원형 · 3 삼각형(세모)
 %     월드의 베이 : 서 파랑 네모 [1 1] · 가운데 초록 원 [2 2] · 동 빨강 세모 [3 3]
 
-dock_tgt = [2 2];   % 초록 원형
+dock_tgt = [1 1];   % 파랑 네모
 dock_skip = 0;      % 1 = 도킹을 건너뜀 (WP1 → 도크 서쪽 경유점 → 탐색). 0 = 도킹까지 함
 
 %  표식 인지 방식 — 언제든 0 으로 되돌리면 지금까지와 똑같이 돈다
@@ -74,7 +74,9 @@ vlm_wait   = 8;     % DockLook 에서 VLM 응답을 기다리는 최대 시간 [
 %    WSL 에서 :  bash cmd.sh 빨강 삼각      (또는  bash cmd.sh 1 1)
 %    명령이 오면 그 표식으로, cmd_timeout 초 안에 안 오면 dock_tgt 로 도킹 — 사람이 아무것도 안 해도 완주함
 %    주의 : 채점 주행에서 사람이 넣는 명령은 '수동 개입'(실격)으로 볼 수 있음 — 채점은 0 으로 (조교 확인 전까지)
-wait_cmd    = 1;    % 0 = 기다리지 않고 dock_tgt 로 바로 도킹 (기본) · 1 = 명령을 기다림
+
+wait_cmd    = 0;    % 0 = 기다리지 않고 dock_tgt 로 바로 도킹 (기본) · 
+                    % 1 = 명령을 기다림
 cmd_timeout = 60;   % 명령을 기다리는 최대 시간 [s]
 
 %  시험용 — 채점 주행은 반드시 0 (구간을 끊어 돌리면 실격, 요구조건 4-G)
@@ -120,11 +122,12 @@ end                              %   VRX 는 Run 할 때 InitFcn 이 같은 자�
 
 %% 3. 속도 [m/s] · 판정
 v_gate    = 1.0;   % ① 게이트 구간
-v_transit = 1.5;   % 구간 사이 이동 (WP1·도킹 출구·탐색·WP2 로 갈 때)
-v_orbit   = 1.2;   % ④ 부표 선회
-v_obs     = 1.0;   % ⑥ 장애물 구간
+v_transit = 4.0;   % 구간 사이 이동 (WP1·도킹 출구·탐색·WP2 로 갈 때)
+% v_orbit   = 1.2;   % ④ 부표 선회
+v_orbit   = 5.0;
+v_obs     = 1.5;   % ⑥ 장애물 구간
 
-hold_T = 7.0;                    % 위치유지 정지 시간 [s] (규정 5 s + 여유)
+hold_T = 6.0;                    % 위치유지 정지 시간 [s] (규정 5 s + 여유)
 
 %% 4. 유도
 Delta_tp  = 3.5;                 % LOS 전방주시거리 [m]
@@ -139,7 +142,10 @@ R_keep    = 2.3;                 % VFH : 진행선에서 이만큼 옆까지 비
 
 fence     = [-46 -8 -70 -30 2.0];% 가상경계선 [북최소 북최대 동최소 동최대 여유] — 넘는 방향은 막음
 
-prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:)];
+avoid_mode = 1;                  % 장애물 구간 
+                                 % 0 = 통로점(obs_pts) 따라 VFH (기본) · 
+                                 % 1 = 목표점(종료 게이트)만 주고 VFH
+prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode];
 
 %% 5. 제어 — 5·6주차와 같은 게인
 Kp_psi = 400;   Kd_psi = 200;

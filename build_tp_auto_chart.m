@@ -24,7 +24,7 @@ mkdata(ch, {'cv'}, 'Local', '3');
 mkdata(ch, {'Ts_tp','gate_pts','wp1_pt','dock_look_pre','dock_look','dock_tgt', ...
             'dock_bays','dock_N0','dock_N1','dock_exit','buoy_pts','buoy_def_dir','look_D', ...
             'wp2_pts','wp2_pt','obs_pts','goal_pt','hold_T','v_gate','v_transit','v_orbit','v_obs', ...
-            'dock_skip','start_at','wait_cmd','cmd_timeout'}, ...
+            'dock_skip','start_at','wait_cmd','cmd_timeout','avoid_mode'}, ...
        'Parameter', '');
 
 H = @(R) sprintf('du: dwell = holdTick(dwell, p1, x, y, u, v, psi, psi_h, %g, Ts_tp);', R);
@@ -58,7 +58,7 @@ S = {   % 이름            en: 동작                                          
                 'acc = acc + wrapA(th - thp); thp = th; turns = acc/(2*pi);']
  'WP2Go',      'gmode = 0; spd = v_transit; p1 = wp2_pts(k, :)'';', ''
  'WP2Hold',    'gmode = 1; spd = 0.4; p1 = wp2_pt''; psi_h = psi; dwell = 0;', H(1.0)
- 'Avoid',      'gmode = 3; spd = v_obs; p1 = obs_pts(k, :)'';', ''
+ 'Avoid',      'gmode = 3; spd = v_obs; if avoid_mode > 0.5, k = size(obs_pts, 1); end; p1 = obs_pts(k, :)'';', ''   % avoid_mode 1 : 통로점 없이 종료 게이트만
  'Goal',       'gmode = 1; spd = 0.4; p1 = goal_pt''; psi_h = psi; dwell = 0;', H(1.5)
  'Finish',     'gmode = 4; done = 1;', ''
  'CmdWait',    'gmode = 1; spd = 0.4; psi_h = psi; cw = 0;', 'du: cw = cw + Ts_tp;'};   % 19 — 맨 뒤에 붙여 앞 번호를 그대로 둠
