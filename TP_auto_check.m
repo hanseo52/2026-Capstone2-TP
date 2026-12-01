@@ -85,7 +85,7 @@ if skip
 else
 tgt = B('dock_tgt');  bays = B('dock_bays');
 if size(D, 2) >= 30 && D(end, 29) >= 1, tgt = D(end, 29:30); end    % 명령으로 바뀌었으면 그 표식이 정답
-truth = [3 3; 2 2; 1 1];                                   % 월드 : 서 파랑 네모 · 가운데 초록 원 · 동 빨강 삼각
+truth = [1 1; 2 2; 3 3];                                   % 월드 : 서 파랑 네모 · 가운데 초록 원 · 동 빨강 세모
 de = D(find(sm >= 6 & sm <= 10, 1), 24);              % 도킹 상태(6~10)에서 — 19(CmdWait) 는 판정 전
 want = bays(ismember(truth, tgt, 'rows'));
 fprintf('  A4 지정 표식 [색 %d 모양 %d] → 고른 베이 동 %+.1f (정답 %+.1f)  %s\n', tgt, de, want, tf(abs(de - want) < 0.1));

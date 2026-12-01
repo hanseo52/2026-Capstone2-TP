@@ -27,6 +27,14 @@ for kind = {'offline', 'vrx'}
         close_system(a, 0);
     end
     if bdIsLoaded(m), close_system(m, 0); end
+    %  덮어쓰기 전에 지금 모델을 backup/ 에 남긴다 — 손으로 고친 것(Scope 등)이 사라지지 않게
+    %  손으로 넣을 블록은 원본 base/TP_auto_base_<종류>.slx 에 넣어야 다시 빌드해도 남는다
+    cur = fullfile(here, [m '.slx']);
+    if exist(cur, 'file')
+        bk = fullfile(here, 'backup');
+        if ~exist(bk, 'dir'), mkdir(bk); end
+        copyfile(cur, fullfile(bk, sprintf('%s_%s.slx', m, datestr(now, 'yyyymmdd_HHMMSS'))));
+    end
     load_system(fullfile(src, [a '.slx']));
     save_system(a, fullfile(here, [m '.slx']));
     build_one(m, strcmp(kind{1}, 'vrx'));
@@ -58,6 +66,7 @@ addMission(m,    [-560 140 -420 320]);
 addGuidance(m,   [-360 140 -220 320]);
 addControl(m,    [-160 140  -20 320]);
 addGcs(m,        [-560 460 -420 640]);
+addDockCmd(m,    [-760 460 -620 640]);
 for k = 1:4, add_line(m, sprintf('Guidance/%d', k), sprintf('Control/%d', k), 'autorouting', 'on'); end
 for k = 1:3, add_line(m, sprintf('Control/%d', k), sprintf('Allocation/%d', k), 'autorouting', 'on'); end
 
@@ -159,8 +168,15 @@ add_line(ss, sprintf('Fr%d/1', n0 + 4), 'SfDelay/1', 'autorouting', 'on');
 add_line(ss, 'SfDelay/1', 'Fuse/12', 'autorouting', 'on');
 add_line(ss, 'prmF/1', 'Fuse/13', 'autorouting', 'on');
 go(ss, 'Fuse', {'bay_col','bay_shp','bay_n','buoy_col','rg'}, 1180);
+%  VLM 결과를 맨 위 ScopeVLM 이 볼 수 있게 (vl · vl_new = Unpack 출력 7 · 8, Fuse 로 가는 선은 그대로)
+tv = {'vlm','vlm_new'};
+for k = 1:2
+    add_block('simulink/Signal Routing/Goto', [ss '/Go_' tv{k}], 'GotoTag', tv{k}, 'TagVisibility', 'global', ...
+              'Position', [1180 440+(k-1)*50 1270 462+(k-1)*50]);
+    add_line(ss, sprintf('%s/%d', src, 6 + k), ['Go_' tv{k} '/1'], 'autorouting', 'on');
+end
 %  도킹 명령 (/tp/cmd) — 융합을 거치지 않고 차트로
-tg = {'cmd','cmd_n'};
+tg = {'cmd_ros','cmd_n_ros'};             % ROS 명령 — DockCmd 가 Simulink 화면 선택과 합쳐 cmd · cmd_n 으로 냄
 for k = 1:2
     add_block('simulink/Signal Routing/Goto', [ss '/Go_' tg{k}], 'GotoTag', tg{k}, 'TagVisibility', 'global', ...
               'Position', [1180 340+(k-1)*50 1270 362+(k-1)*50]);
@@ -266,6 +282,54 @@ add_line(ss, 'GcsFcn/1', 'End/1', 'autorouting', 'on');
 end
 
 % =====================================================================
+% =====================================================================
+% DockCmd — 도킹 표식 명령. Simulink 화면의 라디오 버튼 + ROS /tp/cmd 중 나중에 온 것
+% =====================================================================
+function addDockCmd(m, pos)
+ss = newSub(m, 'DockCmd', pos);
+fr(ss, {'cmd_ros','cmd_n_ros'}, 40, 40);
+add_block('simulink/Sources/Constant', [ss '/UiColor'], 'Value', '0', 'Position', [40 160 100 190]);
+add_block('simulink/Sources/Constant', [ss '/UiShape'], 'Value', '0', 'Position', [40 220 100 250]);
+addFcn(ss, 'CmdMerge', [220 40 380 260], [ ...
+'function [cmd, cmd_n] = CmdMerge(rc, rn, uc, us)' newline ...
+'%#codegen' newline ...
+'% 도킹 표식 명령 [색 모양] — 둘 중 나중에 들어온 것' newline ...
+'%   ROS  /tp/cmd (WSL: bash cmd.sh 빨강 삼각) — 받은 횟수 rn 이 늘면 새 명령' newline ...
+'%   화면 맨 위 라디오 버튼 (UiColor · UiShape) — 색 · 모양을 둘 다 골랐고 바뀌면 새 명령 (주행 중에 골라도 됨)' newline ...
+'% cmd_n = 지금까지 받은 명령 수. 차트(CmdWait)는 cmd_n > 0 이면 cmd 로 도킹' newline ...
+'persistent c n lastRn lastU' newline ...
+'if isempty(c), c = zeros(2, 1); n = 0; lastRn = 0; lastU = [0; 0]; end' newline ...
+'u = [round(uc); round(us)];' newline ...
+'if u(1) >= 1 && u(1) <= 5 && u(2) >= 1 && u(2) <= 3 && any(u ~= lastU)' newline ...
+'    c = u;  n = n + 1;' newline ...
+'end' newline ...
+'lastU = u;' newline ...
+'if rn > lastRn' newline ...
+'    c = [rc(1); rc(2)];  n = n + 1;  lastRn = rn;' newline ...
+'end' newline ...
+'cmd = c;  cmd_n = n;']);
+w = {'Fr1/1','Fr2/1','UiColor/1','UiShape/1'};
+for k = 1:4, add_line(ss, w{k}, sprintf('CmdMerge/%d', k), 'autorouting', 'on'); end
+go(ss, 'CmdMerge', {'cmd','cmd_n'}, 460);
+%  맨 위 라디오 버튼 — 주행 중 눌러도 됨. 값은 DockCmd/UiColor · UiShape 의 Value 로 들어감
+x = pos(1);  y = pos(4) + 40;
+hmi = {'UiColorSel', 'UiColor', '도킹 표식 — 색', {0,1,2,3,4,5}, {'없음','파랑','초록','빨강','노랑','주황'};
+       'UiShapeSel', 'UiShape', '도킹 표식 — 모양', {0,1,2,3}, {'없음','네모','원','세모'}};
+for k = 1:2
+    blk = [m '/' hmi{k,1}];
+    add_block('simulink_hmi_blocks/Radio Button', blk, 'Position', [x + (k-1)*130, y, x + (k-1)*130 + 110, y + 150]);
+    b = Simulink.HMI.ParamSourceInfo;
+    b.BlockPath = Simulink.BlockPath([ss '/' hmi{k,2}]);
+    b.ParamName = 'Value';
+    set_param(blk, 'Binding', b, 'ButtonGroupName', hmi{k,3}, ...
+              'States', struct('Value', hmi{k,4}, 'Label', hmi{k,5})');
+end
+note = Simulink.Annotation([m '/도킹 표식 명령']);
+note.Text = ['도킹 표식 명령 — 색 · 모양을 둘 다 고르면 명령 (주행 중에 바꿔도 됨)' newline ...
+             'WSL 의 bash cmd.sh 와 같은 일. 나중에 온 것을 씀. wait_cmd = 1 이면 WP1 뒤 CmdWait 에서 받음'];
+note.Position = [x, y + 160, x + 380, y + 200];
+end
+
 function ss = newSub(m, name, pos)
 ss = [m '/' name];
 add_block('simulink/Ports & Subsystems/Subsystem', ss, 'Position', pos);

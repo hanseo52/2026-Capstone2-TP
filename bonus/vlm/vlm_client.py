@@ -10,7 +10,7 @@
 #     VLM_MODEL   = 모델 이름 (기본 gemini-flash-latest)
 #   키는 저장소에 넣지 않는다. WSL ~/.bashrc 에 export 해 둔다
 #
-#   부호 — 색 1 빨강 2 초록 3 파랑 4 노랑 5 주황 · 모양 1 삼각형 2 원형 3 네모 (Simulink 와 같음)
+#   부호 — 색 1 파랑 2 초록 3 빨강 4 노랑 5 주황 · 모양 1 네모 2 원형 3 삼각형 (Simulink 와 같음)
 #   u — 표식 가운데의 가로 픽셀 (0 = 왼쪽 끝). 방위 = atan((u - cx)/fx) 로 OpenCV 와 같은 기준이 됨
 
 import base64
@@ -22,8 +22,8 @@ import urllib.request
 
 import cv2
 
-COLORS = {'red': 1, 'green': 2, 'blue': 3, 'yellow': 4, 'orange': 5}
-SHAPES = {'triangle': 1, 'circle': 2, 'square': 3}
+COLORS = {'blue': 1, 'green': 2, 'red': 3, 'yellow': 4, 'orange': 5}
+SHAPES = {'square': 1, 'circle': 2, 'triangle': 3}
 
 PROMPT = (
     "This is a camera image from an unmanned surface vessel approaching a docking structure.\n"

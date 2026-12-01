@@ -8,7 +8,10 @@
 #              /tp/buoy      가장 큰 탐색 부표 [색 방위deg 면적]     3 칸
 #     라이다 → /tp/ranges    선체 중심 기준 5° 간격 72 방향 최근접 거리 [m]
 #                            1 번 칸이 -180°, 우현이 + (Simulink Guidance 의 VFH 가 읽음)
-#   부호 — 색 1 빨강 2 초록 3 파랑 4 노랑 5 주황 · 모양 1 삼각형 2 원형 3 네모 0 모름
+#              /tp/dock      도크 벽까지 [가운데 맞춤 가능, 앞, 뒤, 우현, 좌현] [m] (dock_measure)
+#   부호 — 표식 : 색 1 파랑 2 초록 3 빨강 4 노랑 5 주황 · 모양 1 네모 2 원형 3 삼각형 0 모름
+#          (파랑 네모 = 1 1 · 초록 원 = 2 2 · 빨강 세모 = 3 3 — 월드의 서 · 가운데 · 동 베이)
+#          탐색 부표 : 색 1 빨강 2 초록 4 노랑 (Stateflow SearchLook 이 쓰는 값, 표식과 따로)
 #
 #   색·모양 판정은 같은 폴더의 tp_percep.py (제공 예제 공용부를 복사해 둔 것)
 #   (HSV 문턱 · 덩어리 · 꼭짓점 수로 모양). 여기서 더한 것
@@ -44,8 +47,9 @@ VLM_STATE = 5         # DockLook
 VLM_PERIOD = 3.0      # 같은 상태에서 다시 부르기까지 최소 간격 [s] — 한 번에 하나만 돎
 VLM_LOG = '/tmp/tp_vlm_log.jsonl'
 
-CODE = {'빨강': 1, '초록': 2, '파랑': 3, '노랑': 4, '주황': 5}
-SHAPE = {'삼각형': 1, '원형': 2, '네모': 3}
+CODE = {'파랑': 1, '초록': 2, '빨강': 3, '노랑': 4, '주황': 5}      # 표식 색
+SHAPE = {'네모': 1, '원형': 2, '삼각형': 3}                         # 표식 모양
+BUOY = {'빨강': 1, '초록': 2, '노랑': 4}                            # 탐색 부표 색 (따로)
 LIDAR_X = 0.70        # 라이다가 선체 중심보다 앞에 있는 거리 [m] (요구조건 7-5-1)
 LIDAR_H = 1.80        # 라이다의 수면 위 높이 [m] (요구조건 7-1)
 NB = 72
@@ -69,6 +73,37 @@ def placards_cv(bgr, fx, cx, cy):
     return found
 
 
+#  도킹 — 라이다로 베이 벽까지의 거리 (/tp/dock). 접안 제어는 Simulink 몫 (see_dock_cloud.py 와 같은 나눔)
+#    접안할 때 선수는 서쪽(-90°) — 선수 쪽 = 서쪽 칸막이 · 선미 쪽 = 동쪽 칸막이 · 우현 = 뒷벽
+#    베이 안쪽 폭 8.0 m · 깊이 7.0 m · 벽 두께 0.6 · 높이 2.0 m (월드 make_haeyang_world.py)
+DOCK_CORR = 1.0       # 선체 축 좌우 이 폭 안의 점만 앞·뒤 벽으로 봄 [m]
+DOCK_SIDE = 1.5       # 선체 중심 앞뒤 이 폭 안의 점만 옆 벽으로 봄 [m]
+DOCK_MAX = 15.0       # 이보다 먼 것은 '없음'
+DOCK_HMIN, DOCK_HMAX = 0.9, 1.9   # 벽(높이 2.0 m) 가운데 띠 — 칸막이 데크(0.5 m)와 표식 판(2.4 m 위)을 뺌
+BAY_W = 8.0           # 베이 안쪽 폭 — 앞 + 뒤 거리가 이것과 맞아야 칸막이 둘 사이로 봄
+BAY_TOL = 1.0
+
+
+def _near(d):
+    """가까운 점 셋의 평균 — 한 점짜리 튐을 거름. 점이 없으면 DOCK_MAX"""
+    if d.size == 0:
+        return DOCK_MAX
+    return float(np.mean(np.sort(d)[:3]))
+
+
+def dock_measure(xc, yc):
+    """선체 중심 기준 점 (xc 앞+, yc 좌현+) [m] → [가운데 맞춤 가능, 앞, 뒤, 우현, 좌현] 벽까지 거리 [m]
+    가운데 맞춤 가능 = 앞·뒤 벽이 둘 다 보이고 그 합이 베이 폭(8 m)에 맞음 → 동쪽 보정 = (뒤 - 앞)/2"""
+    ax = np.abs(yc) < DOCK_CORR
+    sd = np.abs(xc) < DOCK_SIDE
+    d_bow = _near(xc[ax & (xc > 0)])
+    d_stern = _near(-xc[ax & (xc < 0)])
+    d_stbd = _near(-yc[sd & (yc < 0)])
+    d_port = _near(yc[sd & (yc > 0)])
+    ok = d_bow < DOCK_MAX and d_stern < DOCK_MAX and abs(d_bow + d_stern - BAY_W) < BAY_TOL
+    return [1.0 if ok else 0.0, d_bow, d_stern, d_stbd, d_port]
+
+
 class Percep(Node):
     def __init__(self):
         super().__init__('tp_auto_percep')
@@ -81,8 +116,10 @@ class Percep(Node):
         self.p_pl = self.create_publisher(Float64MultiArray, '/tp/placard', 10)
         self.p_by = self.create_publisher(Float64MultiArray, '/tp/buoy', 10)
         self.p_rg = self.create_publisher(Float64MultiArray, '/tp/ranges', 10)
+        self.p_dk = self.create_publisher(Float64MultiArray, '/tp/dock', 10)
         self.create_timer(5.0, self.report)
         self.last = ''
+        self.dock_note = ''
         #  VLM
         self.sf_mode, self.percep_mode = -1, 0
         self.frame = None
@@ -159,12 +196,12 @@ class Percep(Node):
 
     def buoy(self, bgr):
         best = None
-        for col in ('빨강', '초록', '노랑'):
+        for col in BUOY:
             for b in tp.find_blobs(bgr, col, 300, top=1):
                 if b['w'] > 0.5 * bgr.shape[1]:
                     continue
                 if best is None or b['면적'] > best[2]:
-                    best = (CODE[col], tp.bearing_deg(b['u'], self.fx, self.cx), b['면적'])
+                    best = (BUOY[col], tp.bearing_deg(b['u'], self.fx, self.cx), b['면적'])
         return [float(v) for v in (best if best else (0, 0, 0))]
 
     # ---------------------------------------------------------------- 라이다
@@ -184,11 +221,17 @@ class Percep(Node):
         np.minimum.at(rg, k, r)
         self.p_rg.publish(Float64MultiArray(data=[float(v) for v in rg]))
         self.nearest = (float(rg.min()), -180.0 + 5.0 * float(np.argmin(rg)))
+        wall = (hgt > DOCK_HMIN) & (hgt < DOCK_HMAX) & ~own     # 벽 가운데 높이만 — 데크(0.5 m)·표식 판을 뺌
+        dk = dock_measure(x[wall] + LIDAR_X, y[wall])
+        self.p_dk.publish(Float64MultiArray(data=dk))
+        self.dock_note = ('도크 앞 %.2f 뒤 %.2f 우 %.2f 좌 %.2f %s' % tuple(dk[1:5] + ['가운데 맞춤 가능' if dk[0] else '']))
 
     def report(self):
         near = getattr(self, 'nearest', (40.0, 0.0))
         self.get_logger().info('영상 %d 장 · 점군 %d 스캔 · 최근접 %.1f m @ %+.0f° · %s %s'
                                % (self.n_img, self.n_pc, near[0], near[1], self.last, self.vlm_note))
+        if self.dock_note:
+            self.get_logger().info(self.dock_note)
         self.n_img = self.n_pc = 0
 
 

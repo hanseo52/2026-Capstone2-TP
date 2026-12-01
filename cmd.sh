@@ -3,10 +3,11 @@
 #
 #   bash cmd.sh 빨강 삼각        # 한글
 #   bash cmd.sh red triangle     # 영어
-#   bash cmd.sh 1 1              # 코드 [색 모양]
+#   bash cmd.sh 3 3              # 코드 [색 모양] — 빨강 세모
 #
-#   색   1 빨강 · 2 초록 · 3 파랑 · 4 노랑 · 5 주황
-#   모양 1 삼각(세모) · 2 원(동그라미) · 3 네모(사각)
+#   색   1 파랑 · 2 초록 · 3 빨강 · 4 노랑 · 5 주황
+#   모양 1 네모(사각) · 2 원(동그라미) · 3 삼각(세모)
+#   월드의 베이 : 서 파랑 네모 1 1 · 가운데 초록 원 2 2 · 동 빨강 세모 3 3
 #
 #   Simulink 는 TP_auto_setup.m 의 wait_cmd = 1 일 때만 이 명령을 기다린다 (CmdWait 상태).
 #   기다리는 동안 안 오면 cmd_timeout 초 뒤 dock_tgt 로 간다. 잘못된 값은 무시하고 계속 기다린다.
@@ -17,9 +18,9 @@ source /opt/ros/humble/setup.bash
 
 code_color() {
   case "$1" in
-    1|빨강|빨간|빨간색|red)       echo 1 ;;
+    1|파랑|파란|파란색|blue)      echo 1 ;;
     2|초록|초록색|녹색|green)     echo 2 ;;
-    3|파랑|파란|파란색|blue)      echo 3 ;;
+    3|빨강|빨간|빨간색|red)       echo 3 ;;
     4|노랑|노란|노란색|yellow)    echo 4 ;;
     5|주황|주황색|orange)         echo 5 ;;
     *) echo 0 ;;
@@ -27,9 +28,9 @@ code_color() {
 }
 code_shape() {
   case "$1" in
-    1|삼각|삼각형|세모|triangle)            echo 1 ;;
+    1|네모|사각|사각형|square)              echo 1 ;;
     2|원|원형|동그라미|circle)              echo 2 ;;
-    3|네모|사각|사각형|square)              echo 3 ;;
+    3|삼각|삼각형|세모|triangle)            echo 3 ;;
     *) echo 0 ;;
   esac
 }
@@ -40,7 +41,7 @@ if [ $# -ne 2 ]; then
 fi
 C=$(code_color "$1");  S=$(code_shape "$2")
 if [ "$C" = 0 ] || [ "$S" = 0 ]; then
-  echo "알아듣지 못함: '$1 $2' — 색(빨강 초록 파랑 노랑 주황) 과 모양(삼각 원 네모) 으로"
+  echo "알아듣지 못함: '$1 $2' — 색(파랑 초록 빨강 노랑 주황) 과 모양(네모 원 세모) 으로"
   exit 1
 fi
 

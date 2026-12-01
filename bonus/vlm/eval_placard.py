@@ -27,8 +27,8 @@ from vlm_client import ask_vlm, PROMPT  # noqa: E402
 
 FX, CX, CY = 381.4, 320.0, 180.0       # 카메라 640x360, HFOV 80°
 MATCH_PX = 40.0
-CNAME = {1: '빨강', 2: '초록', 3: '파랑', 4: '노랑', 5: '주황'}
-SNAME = {0: '모름', 1: '삼각', 2: '원', 3: '네모'}
+CNAME = {1: '파랑', 2: '초록', 3: '빨강', 4: '노랑', 5: '주황'}
+SNAME = {0: '모름', 1: '네모', 2: '원', 3: '삼각'}
 
 
 def u_of(bearing_deg):

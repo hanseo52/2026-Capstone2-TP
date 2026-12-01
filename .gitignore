@@ -13,3 +13,6 @@ img/run_*.png
 
 # VLM 데이터셋 — 사진은 다시 찍을 수 있으니 저장소에 넣지 않음 (결과 표는 넣음)
 bonus/vlm/data/
+
+# 빌드할 때 덮어쓰기 전 모델 백업 (build_tp_auto)
+backup/

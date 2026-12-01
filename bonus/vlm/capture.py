@@ -29,7 +29,7 @@ import tp_percep as tp  # noqa: E402
 OUT = os.path.join(HERE, 'data')
 PARTITION = os.environ.get('GZ_PARTITION', 'hy1')
 PLATE_N = 29.38
-PLACARDS = [(-8.6, 3, 3), (0.0, 2, 2), (8.6, 1, 1)]   # (동, 색, 모양) — 색 3 파랑 2 초록 1 빨강 · 모양 3 네모 2 원 1 삼각
+PLACARDS = [(-8.6, 1, 1), (0.0, 2, 2), (8.6, 3, 3)]   # (동, 색, 모양) — 파랑 네모 1 1 · 초록 원 2 2 · 빨강 세모 3 3
 HALF_FOV = 40.0                                        # 카메라 반화각 [deg] (HFOV 80°)
 CAM_FWD = 0.0                                          # 카메라 앞뒤 위치는 무시 (수 m 거리에 비해 작음)
 
@@ -140,7 +140,7 @@ def main():
                       % (k, total, name, an, ae, ap, len(t)))
     with open(os.path.join(OUT, 'labels.json'), 'w', encoding='utf-8') as f:
         json.dump({'plate_north': PLATE_N, 'placards_world': PLACARDS,
-                   'codes': {'color': '1 빨강 2 초록 3 파랑 4 노랑 5 주황', 'shape': '1 삼각 2 원 3 네모'},
+                   'codes': {'color': '1 파랑 2 초록 3 빨강 4 노랑 5 주황', 'shape': '1 네모 2 원 3 삼각'},
                    'frames': labels}, f, ensure_ascii=False, indent=1)
     print('저장 %d 장 → %s' % (len(labels), OUT))
     set_pose(0.0, -32.0, 0.0)                          # 출발선으로 되돌림
