@@ -13,7 +13,7 @@ function build_tp_auto()
 
 here = fileparts(mfilename('fullpath'));
 src  = fullfile(here, 'base');
-addpath(here);
+addpath(here);  addpath(fullfile(here, 'tools'));
 evalin('base', 'TP_auto_setup');
 load_system('ros2lib');
 
@@ -38,6 +38,9 @@ for kind = {'offline', 'vrx'}
     load_system(fullfile(src, [a '.slx']));
     save_system(a, fullfile(here, [m '.slx']));
     build_one(m, strcmp(kind{1}, 'vrx'));
+    patch_gate(m, strcmp(kind{1}, 'vrx'));            % 카메라 게이트 방식 2 (카메라 + 라이다) — tools/patch_gate.m
+    patch_gatebrg(m, strcmp(kind{1}, 'vrx'));         % 카메라 게이트 방식 1 (교수님 see_gate.py) — tools/patch_gatebrg.m
+    patch_panel(m);                                   % 맨 위 '설정판' — tools/patch_panel.m
     save_system(m);
     close_system(m, 0);
     fprintf('  %s.slx 생성\n', m);

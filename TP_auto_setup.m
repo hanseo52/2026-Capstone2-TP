@@ -122,9 +122,10 @@ end                              %   VRX 는 Run 할 때 InitFcn 이 같은 자�
 
 %% 3. 속도 [m/s] · 판정
 v_gate    = 1.0;   % ① 게이트 구간
-v_transit = 4.0;   % 구간 사이 이동 (WP1·도킹 출구·탐색·WP2 로 갈 때)
-% v_orbit   = 1.2;   % ④ 부표 선회
-v_orbit   = 5.0;
+v_transit = 4.0;   % 구간 사이 이동 (WP1·도킹 출구·탐색·WP2 로 갈 때) — 최고 속도보다 크게: 늘 최대 추력, 회전 중에도 안 느려짐
+v_orbit   = 2.0;   % ④ 부표 선회 — 2.0 넘기면 선회할 추력이 모자라 원이 부풂 (5.0 일 때 반경 5.5 → 약 11 m)
+u_max     = 2.1;   % 속도 지령 상한 [m/s] — 배의 실제 최고 속도(가제보 약 2.0~2.1, 오프라인 2.27).
+                   %   v_* 를 이보다 크게 줘도 지령은 여기서 잘림 → 최대 추력은 그대로, 기록되는 지령이 실제와 맞아 D5 오차가 줄어듦
 v_obs     = 1.5;   % ⑥ 장애물 구간
 
 hold_T = 6.0;                    % 위치유지 정지 시간 [s] (규정 5 s + 여유)
@@ -142,10 +143,15 @@ R_keep    = 2.3;                 % VFH : 진행선에서 이만큼 옆까지 비
 
 fence     = [-46 -8 -70 -30 2.0];% 가상경계선 [북최소 북최대 동최소 동최대 여유] — 넘는 방향은 막음
 
+gate_mode  = 0;                  % 게이트 구간 — 0 = 좌표(gate_pts) LOS (기본) · 1 = 카메라 통과 방위 (교수님 see_gate.py) · 2 = 카메라 + 라이다 가운데점
+gate_acc   = 2.0;                % 카메라로 잰 게이트 가운데가 지도의 그 게이트에서 이 거리 안일 때만 씀 [m]
+                                 %   옆 게이트 부표와 잘못 짝지으면 2~3 m 어긋남 (가제보 실측 2.9 m) · 바르게 짝지으면 0.5 m 안
+gate_tmo   = 2.0;                % 카메라 게이트 값이 이보다 오래되면 좌표로 돌아감 [s]
+prm_gate   = [gate_tmo; 0.4; Ts_tp];   % [만료 s, 새 값을 섞는 비율, Ts] — Perception/GateFuse 가 씀
 avoid_mode = 1;                  % 장애물 구간 
                                  % 0 = 통로점(obs_pts) 따라 VFH (기본) · 
                                  % 1 = 목표점(종료 게이트)만 주고 VFH
-prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode];
+prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode; u_max];
 
 %% 5. 제어 — 5·6주차와 같은 게인
 Kp_psi = 400;   Kd_psi = 200;

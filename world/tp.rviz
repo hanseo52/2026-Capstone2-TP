@@ -74,6 +74,30 @@ Visualization Manager:
       Median window: 5
       Normalize Range: true
       Transport Hint: raw
+    - Class: rviz_default_plugins/Image
+      Name: Image (카메라 게이트 방식 1 — 교수님 see_gate 그림)
+      Enabled: true
+      Topic:
+        Value: /tp/gate_image
+        Depth: 2
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Max Value: 1
+      Min Value: 0
+      Median window: 5
+      Normalize Range: true
+      Transport Hint: raw
+    - Class: rviz_default_plugins/MarkerArray
+      Name: MarkerArray (카메라 게이트 방식 2 — 부표 · 가운데 · 화살표)
+      Enabled: true
+      Namespaces:
+        tp_gate: true
+      Topic:
+        Value: /tp/gate_markers
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
   Global Options:
     Fixed Frame: wamv/wamv/base_link
     Background Color: 32; 36; 40

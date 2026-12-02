@@ -15,6 +15,7 @@ if ~evalin('base', 'exist(''prm_g'', ''var'') && exist(''Ts_tp'', ''var'')')
     fprintf('[%s] 설정 변수가 없어 TP_auto_setup 을 한 번 돌린다\n', mdl);
     evalin('base', 'TP_auto_setup');
 end
+TP_auto_panel(mdl, 'apply');                       % 맨 위 '설정판' 값을 setup 값 위에 씌움 (판이 없으면 아무것도 안 함)
 B = @(v) evalin('base', v);
 
 if endsWith(mdl, '_vrx')

@@ -1,4 +1,4 @@
-function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(gmode, p0, p1, psi_h, spd, oc, odir, x, y, psi, ranges, prm)
+function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(gmode, p0, p1, psi_h, spd, oc, odir, x, y, psi, ranges, prm, gh)
 %#codegen
 % 유도 — Guidance/Guide 블록의 원본 (build_tp_auto 가 블록에 붙여 넣음)
 %   미션 차트가 "무엇을" (gmode · 목표점 · 속도) 정하면, 여기서 "어느 쪽으로 얼마나 빨리" 를 낸다
@@ -8,7 +8,8 @@ function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(
 %          2 ORBIT  oc 를 중심으로 반경 R 선회. odir +1 시계(우현선회) · -1 반시계 (7주차 벡터필드)
 %          3 AVOID  p0 → p1 LOS 방향을 라이다 거리 72 칸으로 고쳐 냄 (VFH) + 가상경계선 울타리
 %          4 STOP   힘 0
-%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode]
+%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode  u_max]
+%   gh  = [쓸 수 있음, 목표 선수각 rad] — GateHdg (gate_mode = 1, Gate 상태에서만 1)
 %         avoid_mode 1 — AVOID 에서 선분 LOS 대신 목표점(p1)을 곧장 겨눔 (통로점 없이 라이다로만 길을 찾음)
 %   출력 ctl_mode  0 = 횡추력 없음 · 1 = HOLD (선수추진기 씀) · 2 = 힘 0
 %        oa        AVOID 에서 VFH 가 LOS 방향을 몇 도 고쳤는가 [deg] (그래프·로그용)
@@ -27,6 +28,9 @@ if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
     psi_des = wrapA(ap - atan(ye/Delta));
     if gmode > 2.5 && numel(prm) >= 15 && prm(15) > 0.5
         psi_des = atan2(p1(2) - y, p1(1) - x);      % 목표점만 — 선분에 붙지 않고 곧장 겨눔
+    end
+    if gmode < 0.5 && gh(1) > 0.5 && abs(wrapA(gh(2) - psi_des)) < 30*pi/180
+        psi_des = gh(2);                            % 카메라 게이트 방식 1 — 목표 선수각 = 선수각 + 통과 방위 (지도 방향과 30° 안일 때만)
     end
     if gmode > 2.5
         % ---- VFH : 지나갈 수 있는 방향 가운데 psi_des 에 가장 가까운 것 ----
@@ -70,6 +74,11 @@ elseif gmode < 2.5
     th_prev = psi_cmd;
 else
     ctl_mode = 2;
+end
+%  속도 지령 상한 u_max (prm(16)) — 배의 실제 최고 속도. v_* 를 크게 줘도 지령은 여기서 잘림
+%  cos² 로 줄인 뒤에 자르므로 회전 중에도 최고 속도를 유지하고, 기록되는 지령이 실제와 맞음 (D5)
+if numel(prm) >= 16
+    u_cmd = min(u_cmd, prm(16));
 end
 end
 

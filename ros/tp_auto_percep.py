@@ -34,6 +34,9 @@ from std_msgs.msg import Float64, Float64MultiArray
 from sensor_msgs.msg import Image, CameraInfo, PointCloud2
 from sensor_msgs_py import point_cloud2 as pc2
 from cv_bridge import CvBridge
+from visualization_msgs.msg import Marker, MarkerArray
+from geometry_msgs.msg import Point
+import cv2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -104,6 +107,140 @@ def dock_measure(xc, yc):
     return [1.0 if ok else 0.0, d_bow, d_stern, d_stbd, d_port]
 
 
+#  게이트 (방식 1 · gate_mode = 1 , 교수님 TP_vrx_lite/see_gate.py 그대로) — /tp/gate_brg · /tp/gate_image
+#    see_gate.py 의 판정을 함수로 옮긴 것 : 색마다 가장 큰 덩어리 하나(red[0] · grn[0]) → 두 방위의 평균 = 통과 방위
+#    빨강 방위 > 초록 방위 일 때만 "바른 자세"(빨강 우현) 로 보고 씀. 그림은 tp.draw_blobs 그대로 (see_gate.py 와 같은 그림)
+#    see_gate.py 가 팀에 남긴 "이 상대방위를 목표 선수각으로 바꿔 Simulink 로 보내는 한 줄" 은 Simulink GateHdg · Guide 가 함
+#    /tp/gate_brg = [찾음, 통과 방위 deg, 빨강 방위, 초록 방위, 두 부표 화면 거리 px]  (방위는 선수 기준, 우현 +)
+GATE_MIN_AREA = 80        # see_gate.py --min-area 기본값
+
+
+def gate_bearing(bgr, fx, cx):
+    red = tp.find_blobs(bgr, '빨강', GATE_MIN_AREA, top=3)
+    grn = tp.find_blobs(bgr, '초록', GATE_MIN_AREA, top=3)
+    out = [0.0, 0.0, 0.0, 0.0, 0.0]
+    if red and grn:
+        br = tp.bearing_deg(red[0]['u'], fx, cx)
+        bg = tp.bearing_deg(grn[0]['u'], fx, cx)
+        mid = (br + bg) / 2.0
+        note = 'gate: red %+.1f / green %+.1f -> pass %+.1f deg' % (br, bg, mid)
+        if br > bg:                                    # 빨강이 우현 — 규정대로 들어가는 자세 (see_gate.py)
+            out = [1.0, mid, br, bg, abs(red[0]['u'] - grn[0]['u'])]
+        else:
+            note += '  (red on port - not used)'
+    else:
+        note = 'gate: pair NOT found'
+    img = tp.draw_blobs(bgr, red + grn, note, fx, cx)
+    return out, img
+
+
+#  게이트 (방식 2 · gate_mode = 2 , 카메라 + 라이다) — 빨강 · 초록 부표를 찾고 라이다로 거리를 재서, 한 쌍의 가운데를 선체 기준으로 냄 (/tp/gate)
+#    [찾음, 가운데 앞 f, 가운데 우현 s, 빨강 f, 빨강 s, 초록 f, 초록 s, 두 부표 간격] [m]
+#    항로추종 게이트는 폭 9 m (반폭 4.5), 북진할 때 빨강이 우현 · 초록이 좌현 (월드 make_haeyang_world.py)
+#    방향을 정하는 일은 Simulink (Perception/GateFuse → Stateflow Gate) — 여기는 재기만 한다
+GATE_COL = {'빨강': 1, '초록': 2}
+GATE_SEP = (6.0, 12.0)    # 한 쌍으로 볼 두 부표 간격 [m]
+GATE_MAX = 22.0           # 이보다 먼 부표는 안 봄 [m]
+BUOY_D = 1.5              # 부표 지름 [m] — 라이다가 못 잡을 때 화면 폭으로 거리를 어림
+
+
+def gate_measure_lidar(bgr, fx, cx, cy, pts, dets=None):
+    """dets 에 목록을 주면 찾은 부표마다 {'code','f','s','x','y','w','h'} 를 채워 줌 (그림 · RViz 용)"""
+    h, w = bgr.shape[:2]
+    v0 = max(0, int(cy) - 8)
+    band = bgr[v0:, :]                                 # 수평선 조금 위부터 아래 — 부표 윗면(1.5 m)이 카메라(1.6 m)보다 낮음
+    det = {1: [], 2: []}
+    for col, code in GATE_COL.items():
+        for b in tp.find_blobs(band, col, 40, top=6):
+            if b['w'] > 0.25 * w:
+                continue
+            brg = tp.bearing_deg(b['u'], fx, cx)       # 우현 +
+            d = None
+            if pts is not None and pts[0].size:
+                a = np.degrees(np.arctan2(-pts[1], pts[0]))
+                m = (np.abs(a - brg) < 3.0) & (pts[0] > 0)
+                if m.any():
+                    d = float(np.min(np.hypot(pts[0][m], pts[1][m]))) + BUOY_D / 2.0   # 라이다는 앞 표면까지 — 구 중심은 반지름만큼 더 멂
+            if d is None:
+                d = fx * BUOY_D / max(float(b['w']), 1.0)
+            if d > GATE_MAX:
+                continue
+            th = math.radians(brg)
+            det[code].append((d * math.cos(th), d * math.sin(th)))
+            if dets is not None:
+                dets.append({'code': code, 'f': d * math.cos(th), 's': d * math.sin(th),
+                             'x': b['x'], 'y': b['y'] + v0, 'w': b['w'], 'h': b['h']})
+    best = None
+    for r in det[1]:
+        for g in det[2]:
+            sep = math.hypot(r[0] - g[0], r[1] - g[1])
+            if not (GATE_SEP[0] < sep < GATE_SEP[1]) or r[1] <= g[1]:
+                continue                                # 간격이 안 맞거나 빨강이 초록보다 우현이 아님
+            mf, ms = (r[0] + g[0]) / 2.0, (r[1] + g[1]) / 2.0
+            if mf < 1.0:
+                continue                                # 이미 지나간 쌍
+            dm = math.hypot(mf, ms)
+            if best is None or dm < best[0]:
+                best = (dm, mf, ms, r, g, sep)
+    if best is None:
+        return [0.0] * 8
+    _, mf, ms, r, g, sep = best
+    return [1.0, mf, ms, r[0], r[1], g[0], g[1], sep]
+
+
+def gate_draw_lidar(bgr, dets, gt):
+    """[방식 2] 찾은 부표(얇은 상자)와 고른 한 쌍(굵은 상자) · 가운데를 그림 → /tp/gate_lidar_image"""
+    img = bgr.copy()
+    col = {1: (40, 40, 230), 2: (60, 200, 60)}
+    pick = []
+    if gt[0] > 0.5:
+        for code, (f, s) in ((1, (gt[3], gt[4])), (2, (gt[5], gt[6]))):
+            pick.append(min((d for d in dets if d['code'] == code),
+                            key=lambda d: math.hypot(d['f'] - f, d['s'] - s), default=None))
+    for d in dets:
+        chosen = any(p is d for p in pick)
+        cv2.rectangle(img, (d['x'], d['y']), (d['x'] + d['w'], d['y'] + d['h']), col[d['code']], 3 if chosen else 1)
+        cv2.putText(img, '%.1fm' % math.hypot(d['f'], d['s']), (d['x'], max(12, d['y'] - 4)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.45, col[d['code']], 1)
+    if gt[0] > 0.5 and all(p is not None for p in pick):
+        c = [(p['x'] + p['w'] // 2, p['y'] + p['h'] // 2) for p in pick]
+        cv2.line(img, c[0], c[1], (0, 220, 255), 2)
+        mid = ((c[0][0] + c[1][0]) // 2, (c[0][1] + c[1][1]) // 2)
+        cv2.circle(img, mid, 7, (0, 220, 255), -1)
+        txt = 'GATE  fwd %.1f m  stbd %+.1f m  width %.1f m' % (gt[1], gt[2], gt[7])
+    else:
+        txt = 'GATE  no pair  (red %d, green %d)' % (sum(d['code'] == 1 for d in dets), sum(d['code'] == 2 for d in dets))
+    cv2.putText(img, txt, (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+    return img
+
+
+def gate_markers_lidar(dets, gt, frame='wamv/wamv/base_link'):
+    """[방식 2] 선체 기준 자리에 부표(구) · 게이트 가운데(노랑) · 진행 화살표 → /tp/gate_markers (RViz Fixed Frame 과 같은 좌표계)"""
+    ma = MarkerArray()
+    clr = Marker();  clr.header.frame_id = frame;  clr.action = Marker.DELETEALL
+    ma.markers.append(clr)
+
+    def mk(i, typ, x, y, z, sx, rgba):
+        k = Marker()
+        k.header.frame_id = frame;  k.ns = 'tp_gate';  k.id = i;  k.type = typ;  k.action = Marker.ADD
+        k.pose.position.x, k.pose.position.y, k.pose.position.z = float(x), float(y), float(z)
+        k.pose.orientation.w = 1.0
+        k.scale.x = k.scale.y = k.scale.z = float(sx)
+        k.color.r, k.color.g, k.color.b, k.color.a = rgba
+        k.lifetime.nanosec = 700000000                 # 0.7 s 안 오면 사라짐
+        return k
+    for i, d in enumerate(dets):                       # 선체 좌표 : x 앞, y 좌현 (= −우현)
+        rgba = (1.0, 0.1, 0.1, 0.8) if d['code'] == 1 else (0.1, 0.9, 0.1, 0.8)
+        ma.markers.append(mk(i + 1, Marker.SPHERE, d['f'], -d['s'], 0.75, 1.5, rgba))
+    if gt[0] > 0.5:
+        ma.markers.append(mk(100, Marker.SPHERE, gt[1], -gt[2], 0.75, 0.8, (1.0, 0.85, 0.0, 1.0)))
+        a = mk(101, Marker.ARROW, 0, 0, 0.75, 1.0, (1.0, 0.85, 0.0, 1.0))
+        a.scale.x, a.scale.y, a.scale.z = 0.15, 0.4, 0.4                # 화살대 굵기 · 촉 폭 · 촉 길이
+        a.points = [Point(x=0.0, y=0.0, z=0.75), Point(x=float(gt[1]), y=float(-gt[2]), z=0.75)]
+        ma.markers.append(a)
+    return ma
+
+
 class Percep(Node):
     def __init__(self):
         super().__init__('tp_auto_percep')
@@ -129,6 +266,16 @@ class Percep(Node):
         self.create_subscription(Float64, '/tp/percep_mode', self.on_pm, 10)
         self.p_vl = self.create_publisher(Float64MultiArray, '/tp/placard_vlm', 10)
         self.create_timer(0.5, self.vlm_tick)
+        #  게이트 방식 1 (교수님 see_gate.py) — 통과 방위
+        self.p_gb = self.create_publisher(Float64MultiArray, '/tp/gate_brg', 10)
+        self.p_gimg = self.create_publisher(Image, '/tp/gate_image', 2)          # RViz Image — see_gate.py 그림
+        #  게이트 방식 2 — 카메라 부표 + 라이다 거리
+        self.pts_buoy = None
+        self.gate_note = ''
+        self.p_gt = self.create_publisher(Float64MultiArray, '/tp/gate', 10)
+        self.p_glimg = self.create_publisher(Image, '/tp/gate_lidar_image', 2)   # RViz Image — 방식 2 그림
+        self.p_gmk = self.create_publisher(MarkerArray, '/tp/gate_markers', 2)   # RViz MarkerArray — 방식 2
+        self.get_logger().info('인지 노드 시작 — /tp/placard · /tp/buoy · /tp/ranges · /tp/dock · /tp/gate_brg · /tp/gate')
 
     # ---------------------------------------------------------------- VLM
     def on_sf(self, m):
@@ -169,7 +316,6 @@ class Percep(Node):
             pass
         self.get_logger().info(self.vlm_note)
         self.vlm_busy = False
-        self.get_logger().info('인지 노드 시작 — /tp/placard · /tp/buoy · /tp/ranges')
 
     # ---------------------------------------------------------------- 카메라
     def on_info(self, m):
@@ -184,6 +330,27 @@ class Percep(Node):
         h, w = bgr.shape[:2]
         self.p_pl.publish(Float64MultiArray(data=self.placards(bgr, h, w)))
         self.p_by.publish(Float64MultiArray(data=self.buoy(bgr)))
+        #  게이트 방식 1 — 교수님 see_gate.py (그림은 RViz 가 볼 때만 보냄)
+        gb, gimg = gate_bearing(bgr, self.fx, self.cx)
+        self.p_gb.publish(Float64MultiArray(data=gb))
+        if self.p_gimg.get_subscription_count() > 0:
+            out = self.br.cv2_to_imgmsg(gimg, encoding='bgr8')
+            out.header = m.header
+            self.p_gimg.publish(out)
+        #  게이트 방식 2 — 카메라 + 라이다
+        dets = []
+        gt = gate_measure_lidar(bgr, self.fx, self.cx, self.cy, self.pts_buoy, dets)
+        self.p_gt.publish(Float64MultiArray(data=gt))
+        if self.p_glimg.get_subscription_count() > 0:
+            out = self.br.cv2_to_imgmsg(gate_draw_lidar(bgr, dets, gt), encoding='bgr8')
+            out.header = m.header
+            self.p_glimg.publish(out)
+        if self.p_gmk.get_subscription_count() > 0:
+            self.p_gmk.publish(gate_markers_lidar(dets, gt))
+        if gb[0] > 0.5 or gt[0] > 0.5:
+            self.gate_note = '게이트 [방식1] 통과 방위 %s · [방식2] 가운데 %s' % (
+                '%+.1f°' % gb[1] if gb[0] > 0.5 else '-',
+                '앞 %.1f 우현 %+.1f m' % (gt[1], gt[2]) if gt[0] > 0.5 else '-')
 
     def placards(self, bgr, h, w):
         found = placards_cv(bgr, self.fx, self.cx, self.cy)
@@ -221,6 +388,8 @@ class Percep(Node):
         np.minimum.at(rg, k, r)
         self.p_rg.publish(Float64MultiArray(data=[float(v) for v in rg]))
         self.nearest = (float(rg.min()), -180.0 + 5.0 * float(np.argmin(rg)))
+        low = (hgt > 0.3) & (hgt < 1.7) & ~own                  # 부표 높이 (구 반지름 0.75, 윗면 1.5 m)
+        self.pts_buoy = (x[low] + LIDAR_X, y[low])
         wall = (hgt > DOCK_HMIN) & (hgt < DOCK_HMAX) & ~own     # 벽 가운데 높이만 — 데크(0.5 m)·표식 판을 뺌
         dk = dock_measure(x[wall] + LIDAR_X, y[wall])
         self.p_dk.publish(Float64MultiArray(data=dk))
@@ -232,6 +401,8 @@ class Percep(Node):
                                % (self.n_img, self.n_pc, near[0], near[1], self.last, self.vlm_note))
         if self.dock_note:
             self.get_logger().info(self.dock_note)
+        if self.gate_note:
+            self.get_logger().info(self.gate_note)
         self.n_img = self.n_pc = 0
 
 
