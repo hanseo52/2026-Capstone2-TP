@@ -117,6 +117,9 @@ cl = arrayfun(@clearance, x(av), y(av));
 fprintf('  A6 경계선 안 (북 %.1f ~ %.1f)  %s\n', min(x(zone)), max(x(zone)), tf(~viol));
 fprintf('  A6 선체 중심~장애물 최소 %.2f m (선체 반폭 1.23 + 여유 0.6 = 1.83 넘어야 함)  %s\n', ...
         min(cl), tf(min(cl) > 1.83));
+ia = find(av);  hc = inf;
+for i = 1:numel(ia), [~, ~, ~, h] = TP_auto_obstacles(x(ia(i)), y(ia(i)), D(ia(i), 3)); hc = min(hc, h); end
+fprintf('  A6 선체 가장자리(사각형 4.9 × 2.46 m)~장애물 최소 %.2f m — 0 이하면 선미 · 모서리가 닿음  %s\n', hc, tf(hc > 0));
 
 %% B1 · B4
 done = sm(end) == 18;
@@ -142,20 +145,8 @@ end
 
 % =====================================================================
 function c = clearance(x, y)
-%  선체 중심에서 가장 가까운 장애물 표면까지 [m] (월드 좌표 — FakePercep 와 같은 표)
-C = [-11 -34 .9; -43 -44 .9; -11 -54 .9; -43 -64 .9; -26 -31.8 .9; -40 -31.8 .9; -44.8 -49 .9; ...
-     -10.2 -59 .9; -14 -67.5 .9; -8.6 -39 .7; -45.4 -59 .7; -8.6 -67 .7; ...
-     -10 -30 .75; -20 -30 .75; -34 -70 .75; -44 -70 .75];
-W = [-34 -33.5 91.2; -44 -20.5 88.6; -54 -33.5 91.6; -64 -20.5 88.8];
-c = min(hypot(x - C(:,1), y - C(:,2)) - C(:,3));
-for j = 1:4
-    a = W(j,3)*pi/180;  un = sin(a);  ue = cos(a);
-    s = (x - W(j,2))*un + (y - W(j,1))*ue;               % 길이 방향 좌표
-    sc = min(max(s, -11), 11);
-    d = hypot(x - (W(j,2) + sc*un), y - (W(j,1) + sc*ue)) - 0.45;
-    df = min(hypot(x - (W(j,2) + [-11 11]*un), y - (W(j,1) + [-11 11]*ue))) - 0.9;
-    c = min([c, d, df]);
-end
+%  선체 중심에서 가장 가까운 장애물 표면까지 [m] — 표는 TP_auto_obstacles (GCS 와 같은 표)
+[~, ~, c] = TP_auto_obstacles(x, y);
 end
 
 function s = tf(b), if b, s = 'OK'; else, s = '** 실패 **'; end, end

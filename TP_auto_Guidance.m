@@ -7,6 +7,7 @@ function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(
 %          1 HOLD   p1 에 선수각 psi_h 로 섬. 위치 오차 → 선체 속도 지령 (6주차)
 %          2 ORBIT  oc 를 중심으로 반경 R 선회. odir +1 시계(우현선회) · -1 반시계 (7주차 벡터필드)
 %          3 AVOID  p0 → p1 LOS 방향을 라이다 거리 72 칸으로 고쳐 냄 (VFH) + 가상경계선 울타리
+%                   횡속도는 0 으로 붙잡음 (ctl_mode 1 — 선수추진기)
 %          4 STOP   힘 0
 %   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode  u_max]
 %   gh  = [쓸 수 있음, 목표 선수각 rad] — GateHdg (gate_mode = 1, Gate 상태에서만 1)
@@ -45,6 +46,9 @@ if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
         sc = min(1, max(0.35, (dfront - 2.0)/4.0));   % 앞이 가까우면 천천히
         if ~ok, sc = 0.25; end
         u_cmd = spd*sc*max(0, cos(wrapA(psi_cmd - psi)))^2;
+        v_cmd = 0;  ctl_mode = 1;                % 횡속도 0 유지 — 선수추진기로 옆미끄럼을 잡음
+                                                 %   안 잡으면 꺾을 때 배가 옆으로 0.5 m/s 넘게 미끄러져 선미가 벽에 닿음
+                                                 %   (오프라인 선체 가장자리 여유 0.48 → 1.71 m, 437 → 428 s)
         th_prev = psi_cmd;
     else
         psi_cmd = psi_des;

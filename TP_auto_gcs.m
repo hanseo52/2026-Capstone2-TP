@@ -53,6 +53,11 @@ end
 m = round(v(17));
 %  게이트 구간 — 지금 목표가 카메라 값인지 지도 값인지 (모델 신호를 늘리지 않고 v 로 거꾸로 판정)
 if m == 1, G = gate_src(G, v); end
+%  장애물 구간 — 선체 중심 ~ 가장 가까운 장애물 표면 (A6 : 1.83 m 넘어야 함)
+if m == 16 || m == 17
+    [~, ~, G.obsNow, hc] = TP_auto_obstacles(v(1), v(2), v(3));
+    G.obsMin = min(G.obsMin, G.obsNow);  G.hullMin = min(G.hullMin, hc);
+end
 if m ~= G.lastMode
     G.trans(end + 1, :) = [t, m];   G.lastMode = m;
 end
@@ -83,6 +88,7 @@ G.gpts = B('gate_pts', zeros(0, 2));
 pg = B('prm_g', [0; 3.5]);   G.Delta = pg(2);
 G.gk = 0;  G.gp0 = [NaN NaN];  G.gp1 = [NaN NaN];          % 지금 게이트 번호 · LOS 선분 (차트의 p0 · p1 을 따라 만듦)
 G.gN = 0;  G.gC = 0;  G.gNow = '';                         % 게이트 구간 표본 수 · 그중 카메라 사용 수 · 지금 판정
+G.obsNow = NaN;  G.obsMin = inf;  G.hullMin = inf;          % 장애물 여유 [m] : 선체 중심 지금 · 최소 , 선체 가장자리 최소 (0 이하 = 닿음)
 if ~G.on, G.fig = []; return; end
 
 delete(findall(0, 'Type', 'figure', 'Tag', 'TP_auto_gcs'));
@@ -122,6 +128,21 @@ for k = 1:size(bp, 1)
 end
 [a1, o1] = ll(G, [-8 -8 -46 -46 -8], [-30 -70 -70 -30 -30]);
 geoplot(G.gx, a1, o1, '--', 'Color', [1 0.25 0.25], 'LineWidth', 1.2);
+%  장애물 — 돔 · 기둥 · 입구/종료 게이트 부표 (원), 차단벽 (굵은 노랑 + 끝 펜더)  — 표는 TP_auto_obstacles
+[OC, OW] = TP_auto_obstacles();
+for k = 1:size(OC, 1)
+    [a1, o1] = ll(G, OC(k, 1) + OC(k, 3)*cos(th), OC(k, 2) + OC(k, 3)*sin(th));
+    geoplot(G.gx, a1, o1, '-', 'Color', [1 1 1], 'LineWidth', 2.2);
+end
+for k = 1:size(OW, 1)
+    a = OW(k, 3)*pi/180;
+    [a1, o1] = ll(G, OW(k, 2) + [-11 11]*sin(a), OW(k, 1) + [-11 11]*cos(a));
+    geoplot(G.gx, a1, o1, '-', 'Color', [1 0.85 0.1], 'LineWidth', 3.5);
+    for e = [-11 11]
+        [a2, o2] = ll(G, OW(k, 2) + e*sin(a) + 0.9*cos(th), OW(k, 1) + e*cos(a) + 0.9*sin(th));
+        geoplot(G.gx, a2, o2, '-', 'Color', [1 0.85 0.1], 'LineWidth', 1.5);
+    end
+end
 G.hTrail = geoplot(G.gx, NaN, NaN, '-', 'Color', [1 0.9 0.1], 'LineWidth', 2.0);
 G.hTgt   = geoplot(G.gx, NaN, NaN, 'p', 'MarkerSize', 13, 'MarkerFaceColor', 'm', 'Color', 'w');
 G.hHull  = geoplot(G.gx, NaN, NaN, '-', 'Color', [0.1 0.95 1], 'LineWidth', 2.2);
@@ -227,7 +248,7 @@ set(G.txt, 'String', { ...
     sprintf('도킹 표식 : %s%s     고른 베이 : %s     읽은 부표 색 : %s  →  %s  (%.2f 바퀴)', ...
             tgt_name(v), ifelse(m == 19, '  (명령 대기 중 — WSL: bash cmd.sh 색 모양)', ''), ...
             dn{j}, bc, ifelse(v(25) > 0, '우현선회', '좌현선회'), v(26)), ...
-    [ws{1} '     ' ws{2}]});
+    [ws{1} '     ' ws{2} obs_line(G)]});
 end
 
 % =====================================================================
@@ -264,6 +285,14 @@ end
 G.gN = G.gN + 1;  G.gC = G.gC + cam;
 end
 
+function s = obs_line(G)
+%  장애물 여유 — 장애물 구간에 들어간 뒤부터 보임
+s = '';
+if isfinite(G.obsMin)
+    s = sprintf('     장애물 여유 중심 %.1f · 최소 %.2f m (1.83↑%s) · 선체 가장자리 최소 %.2f m%s', G.obsNow, G.obsMin, ifelse(G.obsMin > 1.83, '', ' 못 넘음'), G.hullMin, ifelse(G.hullMin > 0, '', ' 닿음'));
+end
+end
+
 function S = result(G)
 S = struct('n', 0);
 if isempty(G) || G.n == 0, return; end
@@ -272,6 +301,7 @@ S.n = G.n;  S.D = D;  S.t = D(:, 16);
 S.x_n = D(:, 1);  S.y_n = D(:, 2);  S.x_true = D(:, 13);  S.y_true = D(:, 14);
 S.path = sum(hypot(diff(S.x_true), diff(S.y_true)));
 S.hold_done = G.done;  S.trans = G.trans;
+S.obs_min = G.obsMin;  S.hull_min = G.hullMin;              % 장애물 최소 여유 [m] : 선체 중심 (A6) · 선체 가장자리
 S.gate_mode = G.gm;  S.gate_cam_pct = 100*G.gC/max(G.gN, 1);   % 게이트 구간 중 카메라 값을 쓴 비율 [%]
 end
 

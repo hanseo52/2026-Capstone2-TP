@@ -58,7 +58,7 @@ S = {   % 이름            en: 동작                                          
                 'acc = acc + wrapA(th - thp); thp = th; turns = acc/(2*pi);']
  'WP2Go',      'gmode = 0; spd = v_transit; p1 = wp2_pts(k, :)'';', ''
  'WP2Hold',    'gmode = 1; spd = 0.4; p1 = wp2_pt''; psi_h = psi; dwell = 0;', H(1.0)
- 'Avoid',      'gmode = 3; spd = v_obs; if avoid_mode > 0.5, k = size(obs_pts, 1); end; p1 = obs_pts(k, :)'';', ''   % avoid_mode 1 : 통로점 없이 종료 게이트만
+ 'Avoid',      'gmode = 3; spd = v_obs; p1 = obs_pts(k, :)'';', ''   % avoid_mode 1 : 입구 게이트 가운데(obs_pts 1) 다음 곧장 종료 게이트 (patch_avoid)
  'Goal',       'gmode = 1; spd = 0.4; p1 = goal_pt''; psi_h = psi; dwell = 0;', H(1.5)
  'Finish',     'gmode = 4; done = 1;', ''
  'CmdWait',    'gmode = 1; spd = 0.4; psi_h = psi; cw = 0;', 'du: cw = cw + Ts_tp;'};   % 19 — 맨 뒤에 붙여 앞 번호를 그대로 둠
@@ -140,7 +140,7 @@ T = {
  'WP2Go','WP2Go',          '[k < 2 && passedPt(p0, p1, x, y, 1.5)]{p0 = p1; k = k + 1; p1 = wp2_pts(k, :)'';}', 1
  'WP2Go','WP2Hold',        '[k >= 2 && passedPt(p0, p1, x, y, 1.2)]{p0 = p1;}', 2
  'WP2Hold','OBST',         '[dwell >= hold_T]{p0 = p1; k = 1;}', 1
- 'Avoid','Avoid',          '[k < size(obs_pts, 1) && passedPt(p0, p1, x, y, 2.0)]{p0 = p1; k = k + 1; p1 = obs_pts(k, :)'';}', 1
+ 'Avoid','Avoid',          '[k < size(obs_pts, 1) && passedPt(p0, p1, x, y, 2.0)]{p0 = p1; k = k + 1 + double(avoid_mode > 0.5)*(size(obs_pts, 1) - k - 1); p1 = obs_pts(k, :)'';}', 1
  'Avoid','Goal',           '[k >= size(obs_pts, 1) && passedPt(p0, p1, x, y, 2.0)]{p0 = p1;}', 2
  'Goal','Finish',          '[dwell >= 3]', 1};
 %  묶음 안 전이부터 (묶음이 아직 펼쳐져 있을 때).  묶음 사이 전이는 서브차트로 접은 뒤 맨 위에서 그림
