@@ -58,9 +58,10 @@ LIDAR_H = 1.80        # 라이다의 수면 위 높이 [m] (요구조건 7-1)
 NB = 72
 
 
-def placards_cv(bgr, fx, cx, cy):
+def placards_cv(bgr, fx, cx, cy, blobs=None):
     """OpenCV 규칙 기반 표식 판정 — 인지 노드와 VLM 비교 스크립트(bonus/vlm)가 같이 쓴다.
-    반환 [(면적, 색, 모양, 방위deg, 가로픽셀 u)] — 면적 큰 순"""
+    반환 [(면적, 색, 모양, 방위deg, 가로픽셀 u)] — 면적 큰 순
+    blobs 에 빈 목록을 주면 그림용 덩어리(전체 화면 좌표, '모양' 붙임)를 채워 준다 — /tp/vision_image"""
     h, w = bgr.shape[:2]
     v0, v1 = int(h * 0.15), int(cy - 3)                # 하늘 조금 아래 ~ 수평선 바로 위
     band = bgr[v0:v1, :]
@@ -70,10 +71,60 @@ def placards_cv(bgr, fx, cx, cy):
         for b in tp.find_blobs(band, col, 120, top=6):
             if b['면적'] > 0.04 * area or b['w'] > 0.25 * w:
                 continue                                 # 하늘·도크 벽처럼 넓은 것
-            found.append((b['면적'], CODE[col], SHAPE.get(tp.shape_of(b), 0),
+            shp = tp.shape_of(b)
+            found.append((b['면적'], CODE[col], SHAPE.get(shp, 0),
                           tp.bearing_deg(b['u'], fx, cx), float(b['u'])))
+            if blobs is not None:
+                blobs.append(dict(b, y=b['y'] + v0, v=b['v'] + v0, 모양=shp, 코드=(CODE[col], SHAPE.get(shp, 0))))
     found.sort(key=lambda t: -t[0])
     return found
+
+
+SHAPE_EN = {'네모': 'SQUARE', '원형': 'CIRCLE', '삼각형': 'TRIANGLE', '모름': '?'}
+
+
+def _txt(img, s, xy, col=(255, 255, 255), sc=0.45):
+    cv2.putText(img, s, xy, cv2.FONT_HERSHEY_SIMPLEX, sc, (0, 0, 0), 3, cv2.LINE_AA)   # 검은 테두리 — 밝은 배경에서도 읽힘
+    cv2.putText(img, s, xy, cv2.FONT_HERSHEY_SIMPLEX, sc, col, 1, cv2.LINE_AA)
+
+
+def vision_draw(bgr, fx, cx, cy, pl_blobs, found, buoy_blob, buoy, gb, dets, gt, state):
+    """색 · 도형 인식 결과를 한 장에 모두 그림 → /tp/vision_image
+       표식(도킹) : 노란 선 두 줄 = 찾는 띠, 네모 + 색 + 모양 + 코드 [색 모양]
+       게이트     : 방식 2 부표 상자(굵은 것 = 고른 한 쌍) · 가운데 점 / 방식 1 통과 방위 = 하늘색 세로선
+       탐색 부표  : 주황 상자 BUOY
+       글씨       : 위 = 상태 · 게이트, 아래 = 표식 · 탐색 부표 (판정 숫자 그대로)"""
+    img = gate_draw_lidar(bgr, dets, gt)                # 방식 2 상자 · 가운데 (윗줄 글씨는 아래에서 덮어 씀)
+    h, w = img.shape[:2]
+    cv2.rectangle(img, (0, 0), (w, 30), (0, 0, 0), -1)
+    #  표식
+    for v in (int(h * 0.15), int(cy - 3)):
+        cv2.line(img, (0, v), (w, v), (0, 220, 220), 1)
+    for b in pl_blobs:
+        col = tp.DRAW_BGR.get(b['색'], (255, 255, 255))
+        cv2.rectangle(img, (b['x'], b['y']), (b['x'] + b['w'], b['y'] + b['h']), col, 2)
+        _txt(img, '%s %s' % ({'빨강': 'RED', '초록': 'GREEN', '노랑': 'YELLOW', '파랑': 'BLUE', '주황': 'ORANGE'}.get(b['색'], '?'),
+                             SHAPE_EN.get(b['모양'], '?')), (b['x'], max(44, b['y'] - 6)), col)
+        _txt(img, '[%d %d] %+.0fdeg' % (b['코드'][0], b['코드'][1], tp.bearing_deg(b['u'], fx, cx)),
+             (b['x'], b['y'] + b['h'] + 14))
+    #  게이트 방식 1 — 통과 방위 세로선
+    if gb[0] > 0.5:
+        u = int(cx + fx * math.tan(math.radians(gb[1])))
+        cv2.line(img, (u, 30), (u, h - 40), (255, 200, 0), 2)
+        _txt(img, 'pass %+.1fdeg' % gb[1], (min(max(u + 4, 0), w - 110), 48), (255, 200, 0))
+    #  탐색 부표
+    if buoy_blob is not None:
+        b = buoy_blob
+        cv2.rectangle(img, (b['x'], b['y']), (b['x'] + b['w'], b['y'] + b['h']), (0, 140, 255), 2)
+        _txt(img, 'BUOY %d %+.0fdeg' % (buoy[0], buoy[1]), (b['x'], b['y'] + b['h'] + 14), (0, 140, 255))
+    #  글씨
+    g1 = 'm1 %+.1fdeg' % gb[1] if gb[0] > 0.5 else 'm1 -'
+    g2 = 'm2 fwd %.1f stbd %+.1f m' % (gt[1], gt[2]) if gt[0] > 0.5 else 'm2 -'
+    _txt(img, 'state %d   GATE  %s   %s' % (state, g1, g2), (8, 20), (255, 255, 255), 0.5)
+    pl = '  '.join('[%d %d] %+.0f' % f[1:4] for f in found[:3]) or 'none'
+    _txt(img, 'PLACARD [color shape] deg: %s' % pl, (8, h - 26))
+    _txt(img, 'BUOY: %s' % ('code %d %+.0fdeg' % (buoy[0], buoy[1]) if buoy[0] > 0 else 'none'), (8, h - 8))
+    return img
 
 
 #  도킹 — 라이다로 베이 벽까지의 거리 (/tp/dock). 접안 제어는 Simulink 몫 (see_dock_cloud.py 와 같은 나눔)
@@ -275,6 +326,8 @@ class Percep(Node):
         self.p_gt = self.create_publisher(Float64MultiArray, '/tp/gate', 10)
         self.p_glimg = self.create_publisher(Image, '/tp/gate_lidar_image', 2)   # RViz Image — 방식 2 그림
         self.p_gmk = self.create_publisher(MarkerArray, '/tp/gate_markers', 2)   # RViz MarkerArray — 방식 2
+        #  색 · 도형 인식 한 장 그림 (표식 · 게이트 방식 1·2 · 탐색 부표) — RViz 가 볼 때만 보냄
+        self.p_vimg = self.create_publisher(Image, '/tp/vision_image', 2)
         self.get_logger().info('인지 노드 시작 — /tp/placard · /tp/buoy · /tp/ranges · /tp/dock · /tp/gate_brg · /tp/gate')
 
     # ---------------------------------------------------------------- VLM
@@ -328,8 +381,12 @@ class Percep(Node):
         bgr = self.br.imgmsg_to_cv2(m, desired_encoding='bgr8')
         self.frame = bgr                              # VLM 이 가져갈 가장 최근 사진
         h, w = bgr.shape[:2]
-        self.p_pl.publish(Float64MultiArray(data=self.placards(bgr, h, w)))
-        self.p_by.publish(Float64MultiArray(data=self.buoy(bgr)))
+        draw = self.p_vimg.get_subscription_count() > 0
+        pl_blobs = [] if draw else None
+        pl, found = self.placards(bgr, h, w, pl_blobs)
+        self.p_pl.publish(Float64MultiArray(data=pl))
+        by = self.buoy(bgr)
+        self.p_by.publish(Float64MultiArray(data=by))
         #  게이트 방식 1 — 교수님 see_gate.py (그림은 RViz 가 볼 때만 보냄)
         gb, gimg = gate_bearing(bgr, self.fx, self.cx)
         self.p_gb.publish(Float64MultiArray(data=gb))
@@ -351,24 +408,32 @@ class Percep(Node):
             self.gate_note = '게이트 [방식1] 통과 방위 %s · [방식2] 가운데 %s' % (
                 '%+.1f°' % gb[1] if gb[0] > 0.5 else '-',
                 '앞 %.1f 우현 %+.1f m' % (gt[1], gt[2]) if gt[0] > 0.5 else '-')
+        #  색 · 도형 인식 한 장 (/tp/vision_image)
+        if draw:
+            out = self.br.cv2_to_imgmsg(vision_draw(bgr, self.fx, self.cx, self.cy, pl_blobs, found,
+                                                    self.buoy_blob, by, gb, dets, gt, self.sf_mode), encoding='bgr8')
+            out.header = m.header
+            self.p_vimg.publish(out)
 
-    def placards(self, bgr, h, w):
-        found = placards_cv(bgr, self.fx, self.cx, self.cy)
+    def placards(self, bgr, h, w, blobs=None):
+        found = placards_cv(bgr, self.fx, self.cx, self.cy, blobs)
         out = [float(min(6, len(found)))]
         for i in range(6):
             out += list(found[i][1:4]) if i < len(found) else [0.0, 0.0, 0.0]
         if found:
             self.last = '표식 ' + ' | '.join('%d/%d %+.0f°' % f[1:4] for f in found[:3])
-        return [float(v) for v in out]
+        return [float(v) for v in out], found
 
     def buoy(self, bgr):
         best = None
+        self.buoy_blob = None
         for col in BUOY:
             for b in tp.find_blobs(bgr, col, 300, top=1):
                 if b['w'] > 0.5 * bgr.shape[1]:
                     continue
                 if best is None or b['면적'] > best[2]:
                     best = (BUOY[col], tp.bearing_deg(b['u'], self.fx, self.cx), b['면적'])
+                    self.buoy_blob = b
         return [float(v) for v in (best if best else (0, 0, 0))]
 
     # ---------------------------------------------------------------- 라이다

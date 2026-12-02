@@ -51,6 +51,8 @@ for k = 1:2
 end
 %  상태 전이 기록 (C1)
 m = round(v(17));
+%  게이트 구간 — 지금 목표가 카메라 값인지 지도 값인지 (모델 신호를 늘리지 않고 v 로 거꾸로 판정)
+if m == 1, G = gate_src(G, v); end
 if m ~= G.lastMode
     G.trans(end + 1, :) = [t, m];   G.lastMode = m;
 end
@@ -75,6 +77,12 @@ G.names = B('sf_names', {});          G.desc = B('sf_desc', {});
 G.D = zeros(20000, 30);  G.n = 0;  G.tPrev = 0;  G.tDraw = -inf;
 G.wp = [10 0; -14 -20];  G.hold = [0 0];  G.done = [NaN NaN];  G.dist = [NaN NaN];
 G.trans = zeros(0, 2);   G.lastMode = -1;
+%  게이트 방식 표시 — InitFcn 이 설정판 값을 base 에 씌운 뒤에 init 이 불리므로 여기서 읽으면 이번 실행 값
+G.gm = round(B('gate_mode', 0));   G.gacc = B('gate_acc', 2.0);
+G.gpts = B('gate_pts', zeros(0, 2));
+pg = B('prm_g', [0; 3.5]);   G.Delta = pg(2);
+G.gk = 0;  G.gp0 = [NaN NaN];  G.gp1 = [NaN NaN];          % 지금 게이트 번호 · LOS 선분 (차트의 p0 · p1 을 따라 만듦)
+G.gN = 0;  G.gC = 0;  G.gNow = '';                         % 게이트 구간 표본 수 · 그중 카메라 사용 수 · 지금 판정
 if ~G.on, G.fig = []; return; end
 
 delete(findall(0, 'Type', 'figure', 'Tag', 'TP_auto_gcs'));
@@ -202,7 +210,16 @@ for k = 1:2
     else, ws{k} = sprintf('WP%d %.1f m', k, G.dist(k)); end
 end
 [lat, lon] = ll(G, v(1), v(2));
+gmn = {'0 지도', '1 카메라 방위', '2 카메라+라이다'};
+gl = sprintf('게이트 방식 %s', gmn{min(max(G.gm, 0), 2) + 1});
+if m == 1 && ~isempty(G.gNow)
+    gl = sprintf('%s  →  %s', gl, G.gNow);
+end
+if G.gN > 0 && G.gm > 0
+    gl = sprintf('%s   · 카메라 사용 %.0f%%', gl, 100*G.gC/G.gN);
+end
 set(G.txt, 'String', { ...
+    gl, ...
     sprintf('t = %.1f s    위도 %.7f°  경도 %.7f°    북 %+7.2f  동 %+7.2f m', t, lat, lon, v(1), v(2)), ...
     sprintf('선수각 %+6.1f° (지령 %+6.1f°)    u %+5.2f (%+5.2f)   v %+5.2f (%+5.2f) m/s', ...
             wrapd(v(3)), wrapd(v(18)), v(4), v(19), v(5), v(20)), ...
@@ -214,6 +231,39 @@ set(G.txt, 'String', { ...
 end
 
 % =====================================================================
+function G = gate_src(G, v)
+%  Gate 상태에서 이번 목표의 출처를 판정 (차트 · Guidance 와 같은 규칙을 v 로 되짚음)
+%    방식 2 : 자홍 별(x_cmd, y_cmd) 이 지도 게이트 가운데와 다르면 카메라 + 라이다 값
+%    방식 1 : 선수각 지령이 지도 LOS 선수각과 다르면 카메라 통과 방위 (Guidance 32–34 행)
+if isempty(G.gpts), return; end
+p1 = v(21:22);
+[~, k] = min(hypot(G.gpts(:, 1) - p1(1), G.gpts(:, 2) - p1(2)));
+if G.gk == 0
+    G.gp0 = v(1:2);                                  % Wait → Gate : p0 = 그때 위치
+elseif k ~= G.gk
+    G.gp0 = G.gp1;                                   % 게이트 넘어감 : p0 = 직전 p1
+end
+G.gk = k;  G.gp1 = p1;
+dmap = hypot(p1(1) - G.gpts(k, 1), p1(2) - G.gpts(k, 2));
+cam = false;
+switch G.gm
+    case 2
+        cam = dmap > 0.01;
+        if cam, G.gNow = sprintf('게이트 %d 목표 = 카메라 (지도와 %.1f m)', k, dmap);
+        else,   G.gNow = sprintf('게이트 %d 목표 = 지도', k); end
+    case 1
+        ap = atan2(p1(2) - G.gp0(2), p1(1) - G.gp0(1));
+        ye = -(v(1) - G.gp0(1))*sin(ap) + (v(2) - G.gp0(2))*cos(ap);
+        dpsi = wrapd(v(18) - (ap - atan(ye/G.Delta)));
+        cam = abs(dpsi) > 0.2;
+        if cam, G.gNow = sprintf('게이트 %d 선수각 = 카메라 (%+.0f°)', k, dpsi);
+        else,   G.gNow = sprintf('게이트 %d 선수각 = 지도 LOS', k); end
+    otherwise
+        G.gNow = sprintf('게이트 %d 지도 좌표', k);
+end
+G.gN = G.gN + 1;  G.gC = G.gC + cam;
+end
+
 function S = result(G)
 S = struct('n', 0);
 if isempty(G) || G.n == 0, return; end
@@ -222,6 +272,7 @@ S.n = G.n;  S.D = D;  S.t = D(:, 16);
 S.x_n = D(:, 1);  S.y_n = D(:, 2);  S.x_true = D(:, 13);  S.y_true = D(:, 14);
 S.path = sum(hypot(diff(S.x_true), diff(S.y_true)));
 S.hold_done = G.done;  S.trans = G.trans;
+S.gate_mode = G.gm;  S.gate_cam_pct = 100*G.gC/max(G.gN, 1);   % 게이트 구간 중 카메라 값을 쓴 비율 [%]
 end
 
 function [lat, lon] = ll(G, x, y)

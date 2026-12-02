@@ -1,126 +1,227 @@
-# tp.rviz — 텀프로젝트 확인용 Rviz2 판 (9주차 w09_ca.rviz 에 카메라 영상을 더한 것)
-#
-#   핵심 한 줄 : Fixed Frame 은 반드시 wamv/wamv/base_link 다.
-#   Rviz2 기본값 map 은 이 세계에 없는 좌표계라 모든 표시가 Status: Error 로 뜬다.
-#
-#   포인트클라우드의 frame_id 는 wamv/wamv/base_link/lidar_wamv_sensor 이고
-#   /tf_static 이 아니라 /tf 로 들어온다 (실측). 그래서 static_transform_publisher
-#   를 따로 띄울 필요가 없다 — Fixed Frame 만 맞추면 그려진다.
-#
-#   센서 QoS 는 Best Effort 다. Reliable 로 구독하면 한 줄도 안 들어온다.
 Panels:
   - Class: rviz_common/Displays
+    Help Height: 70
     Name: Displays
     Property Tree Widget:
       Expanded:
         - /PointCloud2 (라이다)1
+        - /Image (카메라 게이트 방식 1)1
+        - /Image1
       Splitter Ratio: 0.5
+    Tree Height: 80
   - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
     Name: Views
+    Splitter Ratio: 0.5
 Visualization Manager:
   Class: ""
   Displays:
-    - Class: rviz_default_plugins/Grid
-      Name: Grid (5 m 눈금)
-      Enabled: true
+    - Alpha: 0.4000000059604645
       Cell Size: 5
-      Plane Cell Count: 20
+      Class: rviz_default_plugins/Grid
       Color: 100; 100; 100
-      Alpha: 0.4
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid (5 m 눈금)
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+      Value: true
     - Class: rviz_default_plugins/TF
-      Name: TF (좌표계 나무)
       Enabled: false
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
       Marker Scale: 2
+      Name: TF (좌표계 나무)
+      Show Arrows: true
+      Show Axes: true
       Show Names: true
-    - Class: rviz_default_plugins/PointCloud2
-      Name: PointCloud2 (라이다)
-      Enabled: true
-      Topic:
-        Value: /wamv/sensors/lidars/lidar_wamv_sensor/points
-        Depth: 5
-        Durability Policy: Volatile
-        Reliability Policy: Best Effort
-      Style: Flat Squares
-      Size (m): 0.2
-      Alpha: 1
-      Color Transformer: AxisColor
-      Axis: Z
+      Tree:
+        {}
+      Update Interval: 0
+      Value: false
+    - Alpha: 1
       Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 1.9258818626403809
+        Min Value: -2.515690803527832
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: AxisColor
       Decay Time: 0
-      Position Transformer: XYZ
-    - Class: rviz_default_plugins/LaserScan
-      Name: LaserScan (/scan, 한 층만)
       Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: PointCloud2 (라이다)
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.20000000298023224
+      Style: Flat Squares
       Topic:
-        Value: /wamv/sensors/lidars/lidar_wamv_sensor/scan
         Depth: 5
         Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
         Reliability Policy: Best Effort
-      Style: Spheres
-      Size (m): 0.3
+        Value: /wamv/sensors/lidars/lidar_wamv_sensor/points
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
       Color: 255; 60; 60
       Color Transformer: FlatColor
       Decay Time: 0
-    - Class: rviz_default_plugins/Image
-      Name: Image (전방 카메라)
       Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LaserScan (/scan, 한 층만)
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.30000001192092896
+      Style: Spheres
       Topic:
-        Value: /wamv/sensors/cameras/front_camera_sensor/image_raw
         Depth: 5
         Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
         Reliability Policy: Best Effort
-      Max Value: 1
-      Min Value: 0
-      Median window: 5
-      Normalize Range: true
-      Transport Hint: raw
+        Value: /wamv/sensors/lidars/lidar_wamv_sensor/scan
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
     - Class: rviz_default_plugins/Image
-      Name: Image (카메라 게이트 방식 1 — 교수님 see_gate 그림)
-      Enabled: true
-      Topic:
-        Value: /tp/gate_image
-        Depth: 2
-        Durability Policy: Volatile
-        Reliability Policy: Reliable
+      Enabled: false
       Max Value: 1
-      Min Value: 0
       Median window: 5
+      Min Value: 0
+      Name: Image (전방 카메라)
       Normalize Range: true
-      Transport Hint: raw
-    - Class: rviz_default_plugins/MarkerArray
-      Name: MarkerArray (카메라 게이트 방식 2 — 부표 · 가운데 · 화살표)
-      Enabled: true
-      Namespaces:
-        tp_gate: true
       Topic:
-        Value: /tp/gate_markers
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /wamv/sensors/cameras/front_camera_sensor/image_raw
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image (카메라 게이트 방식 1)
+      Normalize Range: true
+      Topic:
         Depth: 2
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
+        Value: /tp/gate_image
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /tp/gate_lidar_image
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: MarkerArray (카메라 게이트 방식 2 — 부표 · 가운데 · 화살표)
+      Namespaces:
+        tp_gate: true
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /tp/gate_markers
+      Value: true
+  Enabled: true
   Global Options:
-    Fixed Frame: wamv/wamv/base_link
     Background Color: 32; 36; 40
+    Fixed Frame: wamv/wamv/base_link
     Frame Rate: 20
+  Name: root
   Tools:
     - Class: rviz_default_plugins/MoveCamera
     - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Name: Current View
-      Distance: 45
-      Pitch: 0.65
-      Yaw: 3.6
+      Distance: 15.67829418182373
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
       Focal Point:
-        X: 0
-        Y: 0
-        Z: 0
+        X: 1.446397304534912
+        Y: -1.037837028503418
+        Z: 3.7147018909454346
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.4600003957748413
       Target Frame: wamv/wamv/base_link
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 2.9499990940093994
+    Saved: ~
 Window Geometry:
-  Height: 820
-  Width: 1400
   Displays:
+    collapsed: false
+  Height: 1021
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Image:
     collapsed: false
   Image (전방 카메라):
     collapsed: false
+  Image (카메라 게이트 방식 1):
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd00000001000000000000019b000003a7fc0200000006fb0000001c0049006d00610067006500200028c804bc290020ce74ba54b77c0029000000003b000000610000002800fffffffb000000280049006d00610067006500200028ce74ba54b77c0020ac8cc774d2b80020bc29c2dd002000310029010000003b0000010b0000002800fffffffb0000000a0049006d006100670065010000014c000001140000002800fffffffb000000100044006900730070006c0061007900730100000266000000d1000000c700fffffffb0000000a00560069006500770073010000033d000000a5000000a000fffffffb0000000a0049006d0061006700650000000276000000a3000000000000000000000319000003a700000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1210
+  X: -36
+  Y: -17
