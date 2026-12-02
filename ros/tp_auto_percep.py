@@ -49,6 +49,12 @@ import tp_percep as tp  # noqa: E402
 VLM_STATE = 5         # DockLook
 VLM_PERIOD = 3.0      # 같은 상태에서 다시 부르기까지 최소 간격 [s] — 한 번에 하나만 돎
 VLM_LOG = '/tmp/tp_vlm_log.jsonl'
+#  탐색 부표 VLM — 상태가 SearchLook(12) 일 때. 부표마다(상태에 들어올 때마다) 새로 물음
+#    percep_mode 1 : VLM 답이 오면 /tp/buoy 를 VLM 색으로 냄. 답이 오기 전 VLM_BUOY_WAIT 초는 /tp/buoy = 없음(0) — 차트가 기다림
+#                    그 뒤에도 답이 없으면 OpenCV 로 (차트 SearchLook 은 10 초면 넘어감)
+#    percep_mode 2 : VLM 답이 있으면 VLM, 없으면 OpenCV (기다리지 않음)
+VLM_BUOY_STATE = 12   # SearchLook
+VLM_BUOY_WAIT = 7.0
 
 CODE = {'파랑': 1, '초록': 2, '빨강': 3, '노랑': 4, '주황': 5}      # 표식 색
 SHAPE = {'네모': 1, '원형': 2, '삼각형': 3}                         # 표식 모양
@@ -313,6 +319,7 @@ class Percep(Node):
         self.frame = None
         self.vlm_busy, self.vlm_t = False, 0.0
         self.vlm_note = ''
+        self.vb, self.vb_t0, self.vb_visit = None, 0.0, 0                 # 탐색 부표 VLM 답 (색 부호, 방위deg) · 이 부표 시작 시각 · 몇 번째 부표
         self.create_subscription(Float64, '/tp/sf_mode', self.on_sf, 10)
         self.create_subscription(Float64, '/tp/percep_mode', self.on_pm, 10)
         self.p_vl = self.create_publisher(Float64MultiArray, '/tp/placard_vlm', 10)
@@ -332,17 +339,50 @@ class Percep(Node):
 
     # ---------------------------------------------------------------- VLM
     def on_sf(self, m):
-        self.sf_mode = int(round(m.data))
+        s = int(round(m.data))
+        if s == VLM_BUOY_STATE and self.sf_mode != VLM_BUOY_STATE:
+            self.vb, self.vb_t0, self.vb_visit = None, time.time(), self.vb_visit + 1   # 새 부표 — 지난 부표의 VLM 답은 버림
+        self.sf_mode = s
 
     def on_pm(self, m):
         self.percep_mode = int(round(m.data))
 
     def vlm_tick(self):
-        if (self.percep_mode > 0 and self.sf_mode == VLM_STATE and not self.vlm_busy
-                and self.frame is not None and self.fx is not None
+        if (self.percep_mode > 0 and not self.vlm_busy and self.frame is not None and self.fx is not None
                 and time.time() - self.vlm_t >= VLM_PERIOD):
-            self.vlm_busy, self.vlm_t = True, time.time()
-            threading.Thread(target=self.vlm_call, args=(self.frame.copy(),), daemon=True).start()
+            if self.sf_mode == VLM_STATE:
+                self.vlm_busy, self.vlm_t = True, time.time()
+                threading.Thread(target=self.vlm_call, args=(self.frame.copy(),), daemon=True).start()
+            elif self.sf_mode == VLM_BUOY_STATE and self.vb is None:
+                self.vlm_busy, self.vlm_t = True, time.time()
+                threading.Thread(target=self.vlm_buoy_call, args=(self.frame.copy(), self.vb_visit),
+                                 daemon=True).start()
+
+    def vlm_buoy_call(self, bgr, visit):
+        """탐색 부표 — 화면 가운데에 가장 가까운 부표의 색 (배는 SearchLook 에서 부표를 정면으로 겨눔)"""
+        try:
+            from vlm_client import ask_vlm_buoy
+            r = ask_vlm_buoy(bgr)
+        except Exception as e:
+            r = {'ok': False, 'buoys': [], 'latency': 0.0, 'model': '?', 'raw': 'ERROR %r' % e}
+        nm = {1: '빨강', 2: '초록', 4: '노랑'}
+        if r['ok'] and r['buoys'] and visit == self.vb_visit:
+            b = min(r['buoys'], key=lambda q: abs(q['u'] - self.cx))
+            self.vb = (float(b['color']), tp.bearing_deg(b['u'], self.fx, self.cx))
+            self.vlm_note = 'VLM 부표 %s %+.0f° %.1fs' % (nm.get(b['color'], '?'), self.vb[1], r['latency'])
+        elif r['ok']:
+            self.vlm_note = 'VLM 부표 못 찾음 %.1fs' % r['latency']
+        else:
+            self.vlm_note = 'VLM 부표 실패 %.1fs %s' % (r['latency'], r['raw'][:60])
+        try:
+            with open(VLM_LOG, 'a', encoding='utf-8') as f:
+                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'kind': 'buoy', 'model': r['model'],
+                                    'ok': r['ok'], 'latency': r['latency'], 'buoys': r['buoys'],
+                                    'raw': r['raw']}, ensure_ascii=False) + '\n')
+        except OSError:
+            pass
+        self.get_logger().info(self.vlm_note)
+        self.vlm_busy = False
 
     def vlm_call(self, bgr):
         try:
@@ -434,6 +474,11 @@ class Percep(Node):
                 if best is None or b['면적'] > best[2]:
                     best = (BUOY[col], tp.bearing_deg(b['u'], self.fx, self.cx), b['면적'])
                     self.buoy_blob = b
+        if self.percep_mode > 0 and self.sf_mode == VLM_BUOY_STATE:     # 탐색 부표 VLM (위 VLM_BUOY_* 설명)
+            if self.vb is not None:
+                return [self.vb[0], self.vb[1], 1.0e4]
+            if self.percep_mode == 1 and time.time() - self.vb_t0 < VLM_BUOY_WAIT:
+                return [0.0, 0.0, 0.0]
         return [float(v) for v in (best if best else (0, 0, 0))]
 
     # ---------------------------------------------------------------- 라이다

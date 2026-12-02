@@ -25,6 +25,10 @@ k.addParameter('Type', 'popup', 'Name', 'gate_mode', 'Prompt', '① 게이트', 
 k.addParameter('Type', 'popup', 'Name', 'avoid_mode', 'Prompt', '⑥ 장애물', 'TypeOptions', {'0 통로점 + VFH', '1 목표점만 + VFH'}, 'Container', 'gMode', 'Evaluate', 'off');
 k.addParameter('Type', 'popup', 'Name', 'percep_mode', 'Prompt', '③ 표식 인지', 'TypeOptions', {'0 OpenCV', '1 VLM (가산점)', '2 OpenCV + VLM'}, 'Container', 'gMode', 'Evaluate', 'off');
 k.addParameter('Type', 'checkbox', 'Name', 'wait_cmd', 'Prompt', '도킹 명령 대기 (가산점용 — 채점 주행은 끔)', 'Container', 'gMode', 'Evaluate', 'off');
+k.addParameter('Type', 'popup', 'Name', 'search_mode', 'Prompt', '④ 탐색', ...
+               'TypeOptions', {'0 부표 셋 모두 (채점)', '1 지정 색 부표 하나만 (가산 · 시연)'}, 'Container', 'gMode', 'Evaluate', 'off');
+k.addParameter('Type', 'popup', 'Name', 'buoy_tgt', 'Prompt', '④ 찾을 부표 색 (탐색 1 일 때)', ...
+               'TypeOptions', {'1 빨강', '2 초록', '4 노랑'}, 'Container', 'gMode', 'Evaluate', 'off');
 k.addDialogControl('Type', 'group', 'Name', 'gSpd', 'Prompt', '속도 [m/s] — 최고 속도보다 크게 주면 늘 최대 추력, 지령은 지령 상한에서 잘림');
 k.addParameter('Type', 'edit', 'Name', 'v_gate', 'Prompt', '① 게이트', 'Container', 'gSpd', 'Evaluate', 'off');
 k.addParameter('Type', 'edit', 'Name', 'v_transit', 'Prompt', '구간 사이 이동', 'Container', 'gSpd', 'Evaluate', 'off');

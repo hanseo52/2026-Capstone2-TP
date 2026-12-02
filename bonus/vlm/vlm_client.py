@@ -4,6 +4,8 @@
 #   from vlm_client import ask_vlm
 #   r = ask_vlm(bgr)       # → {'ok': True, 'placards': [{'color': 2, 'shape': 2, 'u': 312.0}, ...] (왼→오),
 #                          #    'latency': 1.4, 'model': 'gemini-…', 'raw': '<모델이 낸 글 그대로>'}
+#   r = ask_vlm_buoy(bgr)  # → {'ok': True, 'buoys': [{'color': 1, 'u': 320.0, 'w': 40.0}, ...]}  탐색 부표 (색 1 빨강 2 초록 4 노랑)
+#   시험 : python3 vlm_client.py 사진.png [buoy]
 #
 #   회사는 환경변수로 고른다 — 나머지 코드는 이 함수의 결과만 본다
 #     VLM_BACKEND = gemini (기본)          키 : GEMINI_API_KEY
@@ -56,16 +58,47 @@ SCHEMA = {
 }
 
 
-def _gemini(png_b64, model, timeout):
+#  탐색 부표 (④) — 색 부호는 부표 표 (1 빨강 2 초록 4 노랑, 표식 부호와 다름 — Simulink colorDir 와 같음)
+BUOY_COLORS = {'red': 1, 'green': 2, 'yellow': 4}
+
+BUOY_PROMPT = (
+    "This is a camera image from an unmanned surface vessel on the water.\n"
+    "Find every round floating buoy (a colored ball on the water surface) that is red, green or yellow.\n"
+    "Ignore the dock, white placard boards and their symbols, walls, the shore, the sky and reflections.\n"
+    "For each buoy report:\n"
+    "  color: one of red, green, yellow\n"
+    "  box_2d: [ymin, xmin, ymax, xmax] of the buoy, normalized to 0-1000\n"
+    "List the buoys from left to right. Report an empty list if there is no buoy.")
+
+BUOY_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "buoys": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "color": {"type": "STRING", "enum": list(BUOY_COLORS)},
+                    "box_2d": {"type": "ARRAY", "items": {"type": "INTEGER"}},
+                },
+                "required": ["color", "box_2d"],
+            },
+        }
+    },
+    "required": ["buoys"],
+}
+
+
+def _gemini(png_b64, model, timeout, prompt=PROMPT, schema=SCHEMA):
     key = os.environ.get('GEMINI_API_KEY', '')
     if not key:
         raise RuntimeError('GEMINI_API_KEY 가 없음 — WSL ~/.bashrc 에 export 할 것')
     url = 'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model
     body = {
         "contents": [{"parts": [{"inline_data": {"mime_type": "image/png", "data": png_b64}},
-                                {"text": PROMPT}]}],
+                                {"text": prompt}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                             "responseSchema": SCHEMA},
+                             "responseSchema": schema},
     }
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
@@ -79,7 +112,7 @@ BACKENDS = {'gemini': (_gemini, 'gemini-3.5-flash-lite')}
 RETRY_CODES = (429, 500, 503)
 
 
-def ask_vlm(bgr, backend=None, model=None, timeout=20.0, retries=2):
+def _ask(bgr, key_name, prompt, schema, parse, backend, model, timeout, retries):
     backend = backend or os.environ.get('VLM_BACKEND', 'gemini')
     if backend not in BACKENDS:
         raise ValueError('VLM_BACKEND 는 %s 중 하나' % ', '.join(BACKENDS))
@@ -88,26 +121,20 @@ def ask_vlm(bgr, backend=None, model=None, timeout=20.0, retries=2):
     w = bgr.shape[1]
     ok, png = cv2.imencode('.png', bgr)
     t0 = time.time()
-    out = {'ok': False, 'placards': [], 'latency': 0.0, 'model': '%s/%s' % (backend, model), 'raw': ''}
+    out = {'ok': False, key_name: [], 'latency': 0.0, 'model': '%s/%s' % (backend, model), 'raw': ''}
     b64 = base64.b64encode(png.tobytes()).decode()
     try:
         for k in range(retries + 1):                   # 과부하(503) · 한도(429) 는 잠깐 쉬고 다시
             try:
-                raw = fn(b64, model, timeout)
+                raw = fn(b64, model, timeout, prompt, schema)
                 break
             except urllib.error.HTTPError as e:
                 if e.code not in RETRY_CODES or k == retries:
                     raise
                 time.sleep(1.5 * (k + 1))
         out['raw'] = raw
-        items = json.loads(raw).get('placards', [])
-        pl = []
-        for it in items:
-            c, s, b = COLORS.get(it.get('color')), SHAPES.get(it.get('shape')), it.get('box_2d', [])
-            if c is None or s is None or len(b) != 4:
-                continue
-            pl.append({'color': c, 'shape': s, 'u': (b[1] + b[3]) / 2000.0 * w})
-        out['placards'] = sorted(pl, key=lambda p: p['u'])
+        items = json.loads(raw).get(key_name, [])
+        out[key_name] = sorted([p for p in (parse(it, w) for it in items) if p], key=lambda p: p['u'])
         out['ok'] = True
     except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, RuntimeError) as e:
         out['raw'] = 'ERROR %s: %s' % (type(e).__name__, str(e)[:300])
@@ -115,8 +142,32 @@ def ask_vlm(bgr, backend=None, model=None, timeout=20.0, retries=2):
     return out
 
 
+def _placard(it, w):
+    c, s, b = COLORS.get(it.get('color')), SHAPES.get(it.get('shape')), it.get('box_2d', [])
+    if c is None or s is None or len(b) != 4:
+        return None
+    return {'color': c, 'shape': s, 'u': (b[1] + b[3]) / 2000.0 * w}
+
+
+def _buoy(it, w):
+    c, b = BUOY_COLORS.get(it.get('color')), it.get('box_2d', [])
+    if c is None or len(b) != 4:
+        return None
+    return {'color': c, 'u': (b[1] + b[3]) / 2000.0 * w, 'w': (b[3] - b[1]) / 1000.0 * w}
+
+
+def ask_vlm(bgr, backend=None, model=None, timeout=20.0, retries=2):
+    """도킹 표식 → {'ok', 'placards': [{'color', 'shape', 'u'}], 'latency', 'model', 'raw'}"""
+    return _ask(bgr, 'placards', PROMPT, SCHEMA, _placard, backend, model, timeout, retries)
+
+
+def ask_vlm_buoy(bgr, backend=None, model=None, timeout=20.0, retries=2):
+    """탐색 부표 → {'ok', 'buoys': [{'color' (1 빨강 2 초록 4 노랑), 'u', 'w' (가로 픽셀 폭)}], ...}"""
+    return _ask(bgr, 'buoys', BUOY_PROMPT, BUOY_SCHEMA, _buoy, backend, model, timeout, retries)
+
+
 if __name__ == '__main__':
     import sys
     img = cv2.imread(sys.argv[1])
-    r = ask_vlm(img)
+    r = ask_vlm_buoy(img) if len(sys.argv) > 2 and sys.argv[2] == 'buoy' else ask_vlm(img)
     print(json.dumps(r, ensure_ascii=False, indent=1))

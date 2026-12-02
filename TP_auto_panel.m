@@ -28,6 +28,9 @@ switch act
         if v.v_orbit > 2.0
             warning('TP_auto:panel', '선회 속도 %.1f — 2.0 을 넘기면 선회할 추력이 모자라 원이 부풀 수 있음', v.v_orbit);
         end
+        if has(blk, 'search_mode')                         % 탐색 방식 칸 (tools/patch_search 가 더함)
+            v.search_mode = num('search_mode');  v.buoy_tgt = num('buoy_tgt');
+        end
         for f = fieldnames(v)', assignin('base', f{1}, v.(f{1})); end
         evalin('base', 'prm_g(15) = avoid_mode; prm_g(16) = u_max; prm_f(8) = percep_mode;');   % 묶음 벡터 안의 값도 맞춤
         cn = {'파랑', '초록', '빨강', '노랑', '주황'};  sn = {'네모', '원', '세모'};
@@ -37,6 +40,10 @@ switch act
                 ifelse(v.percep_mode == 0, 'OpenCV', ifelse(v.percep_mode == 1, 'VLM', '융합')), ...
                 ifelse(v.dock_skip > 0.5, ' · 도킹 건너뜀', ''), ifelse(v.wait_cmd > 0.5, ' · 명령 대기(가산점용)', ''), ...
                 v.v_gate, v.v_transit, v.v_orbit, v.v_obs, v.u_max);
+        if isfield(v, 'search_mode') && v.search_mode > 0.5
+            bn = {'빨강', '초록', '', '노랑'};
+            fprintf('            탐색 — %s 부표 하나만 찾아 선회 (가산 · 시연)\n', bn{min(max(v.buoy_tgt, 1), 4)});
+        end
     case 'load'
         if ~evalin('base', 'exist(''prm_g'', ''var'')'), evalin('base', 'TP_auto_setup'); end
         dt = B('dock_tgt');
@@ -45,6 +52,10 @@ switch act
         po('gate_mode', B('gate_mode') + 1);  po('avoid_mode', B('avoid_mode') + 1);  po('percep_mode', B('percep_mode') + 1);
         set_param(blk, 'dock_skip', onoff(B('dock_skip')), 'wait_cmd', onoff(B('wait_cmd')));
         for f = {'v_gate', 'v_transit', 'v_orbit', 'v_obs', 'u_max'}, set_param(blk, f{1}, num2str(B(f{1}))); end
+        if has(blk, 'search_mode') && evalin('base', 'exist(''search_mode'', ''var'')')
+            po('search_mode', B('search_mode') + 1);
+            po('buoy_tgt', find([1 2 4] == B('buoy_tgt'), 1));
+        end
         fprintf('[%s] 설정판에 setup 값을 불러옴\n', mdl);
 end
 end
@@ -54,4 +65,5 @@ m = Simulink.Mask.get(blk);  q = m.getParameter(p);
 s = q.TypeOptions{min(max(round(k), 1), numel(q.TypeOptions))};
 end
 function s = onoff(b), if b > 0.5, s = 'on'; else, s = 'off'; end, end
+function r = has(blk, p), r = ~isempty(Simulink.Mask.get(blk).getParameter(p)); end
 function s = ifelse(c, a, b), if c, s = a; else, s = b; end, end

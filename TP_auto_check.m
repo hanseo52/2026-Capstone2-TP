@@ -82,6 +82,8 @@ end
 cr = sm == 8 | sm == 9;
 if skip
     fprintf('  A4 · B3 도킹 — 건너뜀 (dock_skip = 1)\n');
+elseif ~any(sm >= 6 & sm <= 10)
+    fprintf('  A4 · B3 도킹 — 도킹 상태(6~10)에 들어가지 않음 (설정판 도킹 건너뜀이었거나 그 전에 끝남)  ** 실패 **\n');
 else
 tgt = B('dock_tgt');  bays = B('dock_bays');
 if size(D, 2) >= 30 && D(end, 29) >= 1, tgt = D(end, 29:30); end    % 명령으로 바뀌었으면 그 표식이 정답
@@ -100,14 +102,16 @@ end
 %% A5 탐색
 bp = B('buoy_pts');  bn = {'빨강','초록','노랑'};  want = [1 1 -1];  code = [1 2 4];
 ob = find(diff([0; sm == 13; 0]) == 1);  oe = find(diff([0; sm == 13; 0]) == -1) - 1;
-for k = 1:min(3, numel(ob))
-    s = ob(k):oe(k);
+for n = 1:min(3, numel(ob))
+    s = ob(n):oe(n);
+    [~, k] = min(hypot(mean(x(s)) - bp(:,1), mean(y(s)) - bp(:,2)));   % 선회한 부표 = 선회 중심에 가장 가까운 것 (탐색 방식 1 은 하나만 돎)
     a = unwrap(atan2(y(s) - bp(k,2), x(s) - bp(k,1)));
     turn = (a(end) - a(1))*180/pi;
     good = sign(turn) == want(k) && abs(turn) >= 360;
     fprintf('  A5 %s  읽은 색 %d (정답 %d)  %+5.0f°  최소거리 %.1f m  %s\n', bn{k}, D(s(1), 27), code(k), ...
             turn, min(hypot(x(s) - bp(k,1), y(s) - bp(k,2))), tf(good && D(s(1), 27) == code(k)));
 end
+if numel(ob) < 3, fprintf('  A5 선회한 부표 %d 개 (채점은 셋 — 탐색 방식 1 이면 하나가 정상)\n', numel(ob)); end
 
 %% A6 장애물 — 경계선 · 장애물까지의 최소 거리
 av = sm == 16 | sm == 17;
