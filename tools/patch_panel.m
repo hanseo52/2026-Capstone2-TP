@@ -21,8 +21,9 @@ k.addParameter('Type', 'popup', 'Name', 'dock_col', 'Prompt', '색', 'TypeOption
 k.addParameter('Type', 'popup', 'Name', 'dock_shp', 'Prompt', '모양', 'TypeOptions', {'1 네모', '2 원', '3 세모'}, 'Container', 'gDock', 'Evaluate', 'off');
 k.addParameter('Type', 'checkbox', 'Name', 'dock_skip', 'Prompt', '도킹 건너뜀', 'Container', 'gDock', 'Evaluate', 'off');
 k.addDialogControl('Type', 'group', 'Name', 'gMode', 'Prompt', '구간 방식');
-k.addParameter('Type', 'popup', 'Name', 'gate_mode', 'Prompt', '① 게이트', 'TypeOptions', {'0 좌표 (gate_pts)', '1 카메라 통과 방위 (교수님 see_gate)', '2 카메라 + 라이다 가운데점'}, 'Container', 'gMode', 'Evaluate', 'off');
-k.addParameter('Type', 'popup', 'Name', 'avoid_mode', 'Prompt', '⑥ 장애물', 'TypeOptions', {'0 통로점 + VFH', '1 목표점만 + VFH'}, 'Container', 'gMode', 'Evaluate', 'off');
+k.addParameter('Type', 'popup', 'Name', 'gate_mode', 'Prompt', '① 게이트', 'TypeOptions', {'0 좌표 (gate_pts)', '1 카메라 통과 방위', '2 카메라 + 라이다 가운데점'}, 'Container', 'gMode', 'Evaluate', 'off');
+k.addParameter('Type', 'popup', 'Name', 'avoid_mode', 'Prompt', '⑥ 장애물 목표', 'TypeOptions', {'0 통로점 따라', '1 목표점만 (종료 게이트)'}, 'Container', 'gMode', 'Evaluate', 'off');
+k.addParameter('Type', 'popup', 'Name', 'avoid_alg', 'Prompt', '⑥ 회피 방식', 'TypeOptions', {'0 VFH (직선 방향)', '1 호 다발 (선회율 · 3 초)'}, 'Container', 'gMode', 'Evaluate', 'off');
 k.addParameter('Type', 'popup', 'Name', 'percep_mode', 'Prompt', '③ 표식 인지', 'TypeOptions', {'0 OpenCV', '1 VLM (가산점)', '2 OpenCV + VLM'}, 'Container', 'gMode', 'Evaluate', 'off');
 k.addParameter('Type', 'checkbox', 'Name', 'wait_cmd', 'Prompt', '도킹 명령 대기 (가산점용 — 채점 주행은 끔)', 'Container', 'gMode', 'Evaluate', 'off');
 k.addParameter('Type', 'popup', 'Name', 'search_mode', 'Prompt', '④ 탐색', ...

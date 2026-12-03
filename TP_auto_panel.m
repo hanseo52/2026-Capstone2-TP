@@ -31,12 +31,17 @@ switch act
         if has(blk, 'search_mode')                         % 탐색 방식 칸 (tools/patch_search 가 더함)
             v.search_mode = num('search_mode');  v.buoy_tgt = num('buoy_tgt');
         end
+        if has(blk, 'avoid_alg')                           % 회피 방식 칸 (tools/patch_avoidalg 가 더함)
+            v.avoid_alg = num('avoid_alg');
+        end
         for f = fieldnames(v)', assignin('base', f{1}, v.(f{1})); end
         evalin('base', 'prm_g(15) = avoid_mode; prm_g(16) = u_max; prm_f(8) = percep_mode;');   % 묶음 벡터 안의 값도 맞춤
+        if isfield(v, 'avoid_alg'), evalin('base', 'prm_g(17) = avoid_alg;'); end
         cn = {'파랑', '초록', '빨강', '노랑', '주황'};  sn = {'네모', '원', '세모'};
         fprintf(['[%s] 설정판 — 도킹 %s %s · 게이트 %s · 장애물 %s · 인지 %s%s%s\n' ...
                  '            속도 게이트 %.1f · 이동 %.1f · 선회 %.1f · 장애물 %.1f · 지령 상한 %.1f m/s\n'], mdl, cn{dt(1)}, sn{dt(2)}, ...
-                ifelse(v.gate_mode == 1, '카메라 방위(교수님)', ifelse(v.gate_mode == 2, '카메라+라이다', '좌표')), ifelse(v.avoid_mode > 0.5, '목표점', '통로점'), ...
+                ifelse(v.gate_mode == 1, '카메라 방위', ifelse(v.gate_mode == 2, '카메라+라이다', '좌표')), ...
+                [ifelse(v.avoid_mode > 0.5, '목표점', '통로점') ifelse(isfield(v, 'avoid_alg') && v.avoid_alg > 0.5, ' + 호 다발', ' + VFH')], ...
                 ifelse(v.percep_mode == 0, 'OpenCV', ifelse(v.percep_mode == 1, 'VLM', '융합')), ...
                 ifelse(v.dock_skip > 0.5, ' · 도킹 건너뜀', ''), ifelse(v.wait_cmd > 0.5, ' · 명령 대기(가산점용)', ''), ...
                 v.v_gate, v.v_transit, v.v_orbit, v.v_obs, v.u_max);
@@ -52,6 +57,9 @@ switch act
         po('gate_mode', B('gate_mode') + 1);  po('avoid_mode', B('avoid_mode') + 1);  po('percep_mode', B('percep_mode') + 1);
         set_param(blk, 'dock_skip', onoff(B('dock_skip')), 'wait_cmd', onoff(B('wait_cmd')));
         for f = {'v_gate', 'v_transit', 'v_orbit', 'v_obs', 'u_max'}, set_param(blk, f{1}, num2str(B(f{1}))); end
+        if has(blk, 'avoid_alg') && evalin('base', 'exist(''avoid_alg'', ''var'')')
+            po('avoid_alg', B('avoid_alg') + 1);
+        end
         if has(blk, 'search_mode') && evalin('base', 'exist(''search_mode'', ''var'')')
             po('search_mode', B('search_mode') + 1);
             po('buoy_tgt', find([1 2 4] == B('buoy_tgt'), 1));

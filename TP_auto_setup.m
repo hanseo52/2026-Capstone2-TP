@@ -155,7 +155,9 @@ prm_gate   = [gate_tmo; 0.4; Ts_tp];   % [만료 s, 새 값을 섞는 비율, Ts
 avoid_mode = 1;                  % 장애물 구간 
                                  % 0 = 통로점(obs_pts) 따라 VFH (기본) · 
                                  % 1 = 목표점(종료 게이트)만 주고 VFH
-prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode; u_max];
+avoid_alg  = 0;                  % 장애물 회피 방식 — 0 = VFH (직선 방향 37 개 · 띠 반폭 R_keep) · 1 = 호 다발 (선회율 21 개 · 3 초 · 직사각형 선체)
+arc_margin = 2.0;                % 호 다발 : 선체 가장자리에서 장애물까지 이만큼 떨어져야 그 호를 씀 [m]
+prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode; u_max; avoid_alg; arc_margin];
 
 %% 5. 제어 — 5·6주차와 같은 게인
 Kp_psi = 400;   Kd_psi = 200;
