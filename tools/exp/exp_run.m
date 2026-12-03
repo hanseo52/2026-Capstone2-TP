@@ -58,6 +58,7 @@ P.panel = cell2struct(cellfun(@(p) get_param(pb, p), [names {'v_gate','v_transit
 %% 4. 주행
 R.stage = '주행';
 evalin('base', 'TP_auto_setup; animate = 0;');
+if isfield(opts, 'setcode') && ~isempty(opts.setcode), evalin('base', opts.setcode); P.setcode = opts.setcode; end   % 이번 회차만 바꾸는 설정 (시험용)
 P.sim_start = posixtime(datetime('now', 'TimeZone', 'local'));
 gz_out = [];  tic;
 try

@@ -63,6 +63,11 @@ BUOY_CALM_RATE = 3.0  # [deg/s]
 BUOY_CALM_S = 0.5
 BUOY_CALM_FALLBACK = 3.0
 IMU_TOPIC = '/wamv/sensors/imu/imu/data'
+#  도킹 표식 VLM 촬영 시점 — DockLook 에 들어오고 DOCK_MIN_S 초 뒤, 선수가 북쪽 ±DOCK_FACE_DEG 안이고 선회율이 잦아든 사진만 보냄
+#    (들어오자마자 찍으면 배가 아직 북쪽을 다 보지 않아 서쪽 표식 하나만 보이고, 그 한 장(= vlm_weight 표)으로 판정이 끝남 — 12-03 ③ 도킹 오선택)
+#    IMU 자세가 안 들어오면 들어오고 BUOY_CALM_FALLBACK 초 뒤
+DOCK_MIN_S = 1.0
+DOCK_FACE_DEG = 10.0
 
 CODE = {'파랑': 1, '초록': 2, '빨강': 3, '노랑': 4, '주황': 5}      # 표식 색
 SHAPE = {'네모': 1, '원형': 2, '삼각형': 3}                         # 표식 모양
@@ -328,6 +333,7 @@ class Percep(Node):
         self.vlm_busy, self.vlm_t = False, 0.0
         self.vlm_note = ''
         self.vb_shot = (None, None)
+        self.dl_t0, self.dl_shot, self.psi_ned, self.psi_t = 0.0, (None, None, None), 0.0, 0.0   # 도킹 표식 촬영 시점용
         self.vb, self.vb_t0, self.vb_visit = None, 0.0, 0                 # 탐색 부표 VLM 답 (색 부호, 방위deg) · 이 부표 시작 시각 · 몇 번째 부표
         self.create_subscription(Float64, '/tp/sf_mode', self.on_sf, 10)
         self.create_subscription(Float64, '/tp/percep_mode', self.on_pm, 10)
@@ -353,6 +359,8 @@ class Percep(Node):
         s = int(round(m.data))
         if s == VLM_BUOY_STATE and self.sf_mode != VLM_BUOY_STATE:
             self.vb, self.vb_t0, self.vb_visit = None, time.time(), self.vb_visit + 1   # 새 부표 — 지난 부표의 VLM 답은 버림
+        if s == VLM_STATE and self.sf_mode != VLM_STATE:
+            self.dl_t0 = time.time()                                   # DockLook 에 들어온 때 — 표식 촬영 시점용
         self.sf_mode = s
 
     def on_pm(self, m):
@@ -361,6 +369,11 @@ class Percep(Node):
     def on_imu(self, m):
         now = time.time()
         self.imu_t, self.yaw_rate = now, abs(math.degrees(m.angular_velocity.z))
+        q = m.orientation
+        if abs(q.x) + abs(q.y) + abs(q.z) + abs(q.w) > 0.5:          # 자세가 들어오는 IMU — 선수각(NED, 북 0 · 동 +)
+            yaw_enu = math.degrees(math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2)))
+            self.psi_ned = (90.0 - yaw_enu + 180.0) % 360.0 - 180.0
+            self.psi_t = now
         if self.yaw_rate < BUOY_CALM_RATE:
             self.calm_t0 = self.calm_t0 or now
         else:
@@ -375,11 +388,22 @@ class Percep(Node):
             return self.calm_t0 is not None and now - self.calm_t0 >= BUOY_CALM_S
         return now - self.vb_t0 >= BUOY_CALM_FALLBACK
 
+    def dock_ready(self):
+        """DockLook 에서 표식 사진을 VLM 에 보내도 되는가 — 배가 북쪽(±DOCK_FACE_DEG)을 보고 선회가 잦아들었는가 (위 DOCK_* 설명)"""
+        now = time.time()
+        if now - self.dl_t0 < DOCK_MIN_S:
+            return False
+        if now - self.psi_t < 1.0:
+            return (abs(self.psi_ned) < DOCK_FACE_DEG and self.calm_t0 is not None
+                    and now - self.calm_t0 >= BUOY_CALM_S)
+        return now - self.dl_t0 >= BUOY_CALM_FALLBACK
+
     def vlm_tick(self):
         if (self.percep_mode > 0 and not self.vlm_busy and self.frame is not None and self.fx is not None
                 and time.time() - self.vlm_t >= VLM_PERIOD):
-            if self.sf_mode == VLM_STATE:
+            if self.sf_mode == VLM_STATE and self.dock_ready():
                 self.vlm_busy, self.vlm_t = True, time.time()
+                self.dl_shot = (round(time.time() - self.dl_t0, 2), round(self.psi_ned, 1), round(self.yaw_rate, 2))
                 threading.Thread(target=self.vlm_call, args=(self.frame.copy(),), daemon=True).start()
             elif self.sf_mode == VLM_BUOY_STATE and self.vb is None and self.buoy_ready():
                 self.vlm_busy, self.vlm_t = True, time.time()
@@ -431,7 +455,7 @@ class Percep(Node):
             self.vlm_note = 'VLM 실패 %.1fs %s' % (r['latency'], r['raw'][:60])
         try:
             with open(VLM_LOG, 'a', encoding='utf-8') as f:
-                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'model': r['model'],
+                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'shot_after_s': self.dl_shot[0], 'shot_psi': self.dl_shot[1], 'shot_yaw_rate': self.dl_shot[2], 'model': r['model'],
                                     'ok': r['ok'], 'latency': r['latency'], 'placards': r['placards'],
                                     'raw': r['raw']}, ensure_ascii=False) + '\n')
         except OSError:
