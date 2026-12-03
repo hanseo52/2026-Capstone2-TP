@@ -63,7 +63,8 @@ BUOY_COLORS = {'red': 1, 'green': 2, 'yellow': 4}
 
 BUOY_PROMPT = (
     "This is a camera image from an unmanned surface vessel on the water.\n"
-    "Find every round floating buoy (a colored ball on the water surface) that is red, green or yellow.\n"
+    "Find every floating buoy that is red, green or yellow. Buoys may be colored balls OR upright colored cylinders "
+    "(drums) standing on the water.\n"
     "Ignore the dock, white placard boards and their symbols, walls, the shore, the sky and reflections.\n"
     "For each buoy report:\n"
     "  color: one of red, green, yellow\n"

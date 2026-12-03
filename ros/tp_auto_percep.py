@@ -31,7 +31,7 @@ import time
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64, Float64MultiArray
-from sensor_msgs.msg import Image, CameraInfo, PointCloud2
+from sensor_msgs.msg import Image, CameraInfo, PointCloud2, Imu
 from sensor_msgs_py import point_cloud2 as pc2
 from cv_bridge import CvBridge
 from visualization_msgs.msg import Marker, MarkerArray
@@ -50,11 +50,19 @@ VLM_STATE = 5         # DockLook
 VLM_PERIOD = 3.0      # 같은 상태에서 다시 부르기까지 최소 간격 [s] — 한 번에 하나만 돎
 VLM_LOG = '/tmp/tp_vlm_log.jsonl'
 #  탐색 부표 VLM — 상태가 SearchLook(12) 일 때. 부표마다(상태에 들어올 때마다) 새로 물음
+#    촬영 시점 : 배가 부표 쪽으로 다 돈 뒤 — 상태에 들어오고 BUOY_MIN_S 초가 지났고, IMU 선회율이 BUOY_CALM_RATE °/s 아래로
+#                BUOY_CALM_S 초 이어질 때 그 순간의 사진을 보냄 (IMU 가 안 들어오면 들어오고 BUOY_CALM_FALLBACK 초 뒤)
+#                — 들어오자마자 찍으면 배가 아직 돌고 있어 목표 부표가 화면 옆에 있고, 가운데에 가까운 다른 부표를 고름 (12-03 노랑 실패)
 #    percep_mode 1 : VLM 답이 오면 /tp/buoy 를 VLM 색으로 냄. 답이 오기 전 VLM_BUOY_WAIT 초는 /tp/buoy = 없음(0) — 차트가 기다림
 #                    그 뒤에도 답이 없으면 OpenCV 로 (차트 SearchLook 은 10 초면 넘어감)
 #    percep_mode 2 : VLM 답이 있으면 VLM, 없으면 OpenCV (기다리지 않음)
 VLM_BUOY_STATE = 12   # SearchLook
-VLM_BUOY_WAIT = 7.0
+VLM_BUOY_WAIT = 9.0
+BUOY_MIN_S = 1.0
+BUOY_CALM_RATE = 3.0  # [deg/s]
+BUOY_CALM_S = 0.5
+BUOY_CALM_FALLBACK = 3.0
+IMU_TOPIC = '/wamv/sensors/imu/imu/data'
 
 CODE = {'파랑': 1, '초록': 2, '빨강': 3, '노랑': 4, '주황': 5}      # 표식 색
 SHAPE = {'네모': 1, '원형': 2, '삼각형': 3}                         # 표식 모양
@@ -319,9 +327,12 @@ class Percep(Node):
         self.frame = None
         self.vlm_busy, self.vlm_t = False, 0.0
         self.vlm_note = ''
+        self.vb_shot = (None, None)
         self.vb, self.vb_t0, self.vb_visit = None, 0.0, 0                 # 탐색 부표 VLM 답 (색 부호, 방위deg) · 이 부표 시작 시각 · 몇 번째 부표
         self.create_subscription(Float64, '/tp/sf_mode', self.on_sf, 10)
         self.create_subscription(Float64, '/tp/percep_mode', self.on_pm, 10)
+        self.imu_t, self.yaw_rate, self.calm_t0 = 0.0, 0.0, None           # 부표 촬영 시점용 — 마지막 IMU 시각 · 선회율 deg/s · 잔잔해진 시각
+        self.create_subscription(Imu, IMU_TOPIC, self.on_imu, tp.SENSOR_QOS)
         self.p_vl = self.create_publisher(Float64MultiArray, '/tp/placard_vlm', 10)
         self.create_timer(0.5, self.vlm_tick)
         #  게이트 방식 1 (교수님 see_gate.py) — 통과 방위
@@ -347,14 +358,32 @@ class Percep(Node):
     def on_pm(self, m):
         self.percep_mode = int(round(m.data))
 
+    def on_imu(self, m):
+        now = time.time()
+        self.imu_t, self.yaw_rate = now, abs(math.degrees(m.angular_velocity.z))
+        if self.yaw_rate < BUOY_CALM_RATE:
+            self.calm_t0 = self.calm_t0 or now
+        else:
+            self.calm_t0 = None
+
+    def buoy_ready(self):
+        """SearchLook 에서 부표 사진을 VLM 에 보내도 되는가 — 배가 부표 쪽으로 다 돌았는가 (위 BUOY_* 설명)"""
+        now = time.time()
+        if now - self.vb_t0 < BUOY_MIN_S:
+            return False
+        if now - self.imu_t < 1.0:
+            return self.calm_t0 is not None and now - self.calm_t0 >= BUOY_CALM_S
+        return now - self.vb_t0 >= BUOY_CALM_FALLBACK
+
     def vlm_tick(self):
         if (self.percep_mode > 0 and not self.vlm_busy and self.frame is not None and self.fx is not None
                 and time.time() - self.vlm_t >= VLM_PERIOD):
             if self.sf_mode == VLM_STATE:
                 self.vlm_busy, self.vlm_t = True, time.time()
                 threading.Thread(target=self.vlm_call, args=(self.frame.copy(),), daemon=True).start()
-            elif self.sf_mode == VLM_BUOY_STATE and self.vb is None:
+            elif self.sf_mode == VLM_BUOY_STATE and self.vb is None and self.buoy_ready():
                 self.vlm_busy, self.vlm_t = True, time.time()
+                self.vb_shot = (round(time.time() - self.vb_t0, 2), round(self.yaw_rate, 2))   # 찍은 때 · 그때 선회율 (로그용)
                 threading.Thread(target=self.vlm_buoy_call, args=(self.frame.copy(), self.vb_visit),
                                  daemon=True).start()
 
@@ -376,7 +405,7 @@ class Percep(Node):
             self.vlm_note = 'VLM 부표 실패 %.1fs %s' % (r['latency'], r['raw'][:60])
         try:
             with open(VLM_LOG, 'a', encoding='utf-8') as f:
-                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'kind': 'buoy', 'model': r['model'],
+                f.write(json.dumps({'time': time.time(), 'sf_mode': self.sf_mode, 'kind': 'buoy', 'shot_after_s': self.vb_shot[0], 'shot_yaw_rate': self.vb_shot[1], 'model': r['model'],
                                     'ok': r['ok'], 'latency': r['latency'], 'buoys': r['buoys'],
                                     'raw': r['raw']}, ensure_ascii=False) + '\n')
         except OSError:

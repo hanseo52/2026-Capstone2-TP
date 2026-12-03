@@ -44,11 +44,14 @@ if opts.record, R.rec = rec_start(out, WTP); note('녹화 시작'); end
 %% 3. 설정판 (이번 회차만)
 mdl = 'TP_auto_vrx';  load_system(mdl);  pb = [mdl '/설정판'];
 names = {'gate_mode', 'avoid_mode', 'percep_mode', 'search_mode', 'buoy_tgt', 'dock_col', 'dock_shp', 'dock_skip', 'wait_cmd', 'use_panel'};
+hasAlg = ~isempty(Simulink.Mask.get(pb).getParameter('avoid_alg'));   % 회피 방식 칸 (patch_avoidalg) — 실험은 VFH(0) 로 고정
+if hasAlg, names{end+1} = 'avoid_alg'; end
 keep = cellfun(@(p) get_param(pb, p), names, 'uni', 0);
 setopt(pb, 'gate_mode', P.gate_mode);  setopt(pb, 'avoid_mode', P.avoid_mode);  setopt(pb, 'percep_mode', P.percep_mode);
 setopt(pb, 'search_mode', P.search_mode);  setopt(pb, 'buoy_tgt', max(buoy, 1));
 setopt(pb, 'dock_col', bay(1));  setopt(pb, 'dock_shp', bay(2));
 set_param(pb, 'dock_skip', 'off', 'wait_cmd', 'off', 'use_panel', 'on');
+if hasAlg, setopt(pb, 'avoid_alg', 0); end
 P.panel = cell2struct(cellfun(@(p) get_param(pb, p), [names {'v_gate','v_transit','v_orbit','v_obs','u_max'}], 'uni', 0), ...
                       [names {'v_gate','v_transit','v_orbit','v_obs','u_max'}], 2);
 
