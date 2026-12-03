@@ -22,3 +22,4 @@ exp_runs/*/
 exp_runs/summary.mat
 run_gz.mat
 *.slx.original
+bonus/vlm/data_buoy/

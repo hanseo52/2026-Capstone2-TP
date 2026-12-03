@@ -1,0 +1,8951 @@
+{
+ "prompt": "This is a camera image from an unmanned surface vessel on the water.\nFind every round floating buoy (a colored ball on the water surface) that is red, green or yellow.\nIgnore the dock, white placard boards and their symbols, walls, the shore, the sky and reflections.\nFor each buoy report:\n  color: one of red, green, yellow\n  box_2d: [ymin, xmin, ymax, xmax] of the buoy, normalized to 0-1000\nList the buoys from left to right. Report an empty list if there is no buoy.",
+ "frames": [
+  {
+   "file": "red_a000_d06_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.2,
+   "cv": [
+    1,
+    -0.2
+   ],
+   "vlm_center": [
+    4,
+    11.0
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 3.25,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 10, 514, 32]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 26, 535, 60]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [482, 59, 511, 81]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 95, 526, 122]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [485, 118, 519, 137]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [482, 126, 514, 145]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 162, 511, 181]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [482, 220, 509, 237]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 351, 519, 363]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [516, 611, 532, 621]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [514, 878, 526, 888]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [485, 836, 494, 850]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 13.440000000000001,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 27.519999999999996,
+     "w": 21.76
+    },
+    {
+     "color": 1,
+     "u": 44.800000000000004,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 69.44,
+     "w": 17.28
+    },
+    {
+     "color": 2,
+     "u": 81.6,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 86.72,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 109.76,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 146.24,
+     "w": 10.88
+    },
+    {
+     "color": 4,
+     "u": 228.48,
+     "w": 7.68
+    },
+    {
+     "color": 4,
+     "u": 394.24,
+     "w": 6.4
+    },
+    {
+     "color": 1,
+     "u": 539.52,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 565.12,
+     "w": 6.4
+    }
+   ],
+   "n_truth": 5
+  },
+  {
+   "file": "red_a000_d06_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -21.1,
+   "cv": [
+    0,
+    -25.1
+   ],
+   "vlm_center": [
+    0,
+    -33.6
+   ],
+   "vlm_largest": [
+    0,
+    -33.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.41,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [496, 95, 523, 114]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 66.88,
+     "w": 12.16
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a000_d06_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.3,
+   "cv": [
+    0,
+    23.4
+   ],
+   "vlm_center": [
+    2,
+    -3.6
+   ],
+   "vlm_largest": [
+    2,
+    -16.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 3.25,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [511, 103, 545, 124]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [496, 200, 532, 225]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [494, 258, 528, 280]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [494, 281, 524, 301]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [494, 300, 521, 312]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 309, 534, 335]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [494, 333, 520, 347]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [494, 359, 529, 381]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [496, 372, 526, 388]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 380, 520, 396]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 408, 519, 423]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 455, 517, 469]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [500, 570, 523, 584]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 72.64,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 136.0,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 172.16000000000003,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 186.23999999999998,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 195.84,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 206.08,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 217.60000000000002,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 236.8,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 243.2,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 248.32,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 265.91999999999996,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 295.68,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 369.28,
+     "w": 8.96
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "red_a000_d06_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    4,
+    -13.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.12,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [296, 0, 893, 86]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [441, 343, 521, 372]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [426, 871, 518, 910]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 27.519999999999996,
+     "w": 55.03999999999999
+    },
+    {
+     "color": 4,
+     "u": 228.79999999999998,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 2,
+     "u": 569.92,
+     "w": 24.96
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "red_a000_d06_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.0,
+   "cv": [
+    0,
+    36.8
+   ],
+   "vlm_center": [
+    1,
+    -0.0
+   ],
+   "vlm_largest": [
+    1,
+    -10.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 2.62,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [507, 300, 536, 317]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 377, 526, 398]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 427, 522, 445]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 446, 517, 461]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 461, 512, 475]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 475, 529, 496]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 493, 510, 506]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 518, 522, 537]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 531, 517, 542]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 538, 512, 552]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 565, 510, 580]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 611, 510, 626]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [493, 739, 517, 754]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [478, 892, 519, 912]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 197.44,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 248.0,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 279.04,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 290.24,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 299.52000000000004,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 310.71999999999997,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 319.68,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 337.59999999999997,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 343.36,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 348.8,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 366.4,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 395.84000000000003,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 477.76000000000005,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 577.28,
+     "w": 12.8
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "red_a090_d06_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    1,
+    -0.1
+   ],
+   "vlm_center": [
+    1,
+    -0.0
+   ],
+   "vlm_largest": [
+    1,
+    -0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.07,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [525, 0, 542, 22]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 391, 555, 417]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [400, 427, 879, 572]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 7.039999999999999,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 258.56,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 319.68,
+     "w": 92.8
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a090_d06_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -24.4
+   ],
+   "vlm_center": [
+    0,
+    -24.4
+   ],
+   "vlm_largest": [
+    0,
+    -24.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.79,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        330,\n        142,\n        858,\n        317\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 146.88,
+     "w": 112.0
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a090_d06_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    24.3
+   ],
+   "vlm_center": [
+    2,
+    11.5
+   ],
+   "vlm_largest": [
+    0,
+    24.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    5
+   ],
+   "vlm_ok": true,
+   "latency": 2.41,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 16, 502, 38]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 79, 497, 95]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [447, 105, 549, 145]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [449, 256, 509, 275]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [451, 609, 526, 633]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [330, 683, 843, 856]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 17.28,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 55.67999999999999,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 80.0,
+     "w": 25.6
+    },
+    {
+     "color": 4,
+     "u": 169.92000000000002,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 397.44,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 492.47999999999996,
+     "w": 110.72
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a090_d06_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    0,
+    -37.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.8,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        312,\n        0,\n        891,\n        89\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 28.479999999999997,
+     "w": 56.959999999999994
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a090_d06_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    4,
+    -16.7
+   ],
+   "vlm_largest": [
+    4,
+    -16.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "vlm_ok": true,
+   "latency": 2.48,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [484, 237, 503, 250]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 287, 488, 296]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [459, 306, 547, 337]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 155.84,
+     "w": 8.32
+    },
+    {
+     "color": 1,
+     "u": 186.56,
+     "w": 5.76
+    },
+    {
+     "color": 4,
+     "u": 205.76,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a090_d10_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.1,
+   "cv": [
+    1,
+    -0.2
+   ],
+   "vlm_center": [
+    1,
+    -0.1
+   ],
+   "vlm_largest": [
+    1,
+    -0.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.67,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [483, 2, 545, 27]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 403, 558, 425]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 458, 688, 539]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 9.280000000000001,
+     "w": 16.0
+    },
+    {
+     "color": 2,
+     "u": 264.96,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 319.04,
+     "w": 51.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a090_d10_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.1,
+   "cv": [
+    0,
+    -22.3
+   ],
+   "vlm_center": [
+    0,
+    -22.3
+   ],
+   "vlm_largest": [
+    0,
+    -22.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 1.73,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [447, 160, 516, 186]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [363, 208, 617, 302]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 110.72,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 163.2,
+     "w": 60.16
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a090_d10_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.7,
+   "cv": [
+    0,
+    21.9
+   ],
+   "vlm_center": [
+    2,
+    12.3
+   ],
+   "vlm_largest": [
+    0,
+    21.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    5
+   ],
+   "vlm_ok": true,
+   "latency": 2.46,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [448, 54, 477, 71]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [448, 120, 458, 131]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [426, 192, 511, 224]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [421, 286, 474, 304]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [415, 618, 472, 641]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [358, 693, 633, 786]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 40.0,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 80.32,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 133.12,
+     "w": 20.48
+    },
+    {
+     "color": 4,
+     "u": 188.79999999999998,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 402.88,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 473.28000000000003,
+     "w": 59.519999999999996
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a090_d10_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.3,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    0,
+    -37.6
+   ],
+   "vlm_largest": [
+    0,
+    -37.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.5,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [499,\n      0,\n      826,\n      82\n    ]\n  }\n]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 26.240000000000002,
+     "w": 52.480000000000004
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a090_d10_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.4,
+   "cv": [
+    0,
+    37.7
+   ],
+   "vlm_center": [
+    4,
+    -10.4
+   ],
+   "vlm_largest": [
+    4,
+    -10.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.42,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [477, 377, 554, 404]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 802, 560, 828]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 249.92000000000002,
+     "w": 17.28
+    },
+    {
+     "color": 2,
+     "u": 521.5999999999999,
+     "w": 16.64
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a180_d06_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.0,
+   "cv": [
+    1,
+    -0.2
+   ],
+   "vlm_center": [
+    1,
+    -0.2
+   ],
+   "vlm_largest": [
+    1,
+    -0.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 7.4,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [287, 423, 776, 572]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 318.4,
+     "w": 95.36
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d06_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.8,
+   "cv": [
+    0,
+    -23.9
+   ],
+   "vlm_center": [
+    0,
+    -23.9
+   ],
+   "vlm_largest": [
+    0,
+    -23.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.89,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        353,\n        150,\n        860,\n        323\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 151.35999999999999,
+     "w": 110.72
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d06_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.1,
+   "cv": [
+    0,
+    24.6
+   ],
+   "vlm_center": [
+    0,
+    24.5
+   ],
+   "vlm_largest": [
+    0,
+    24.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.59,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        354,\n        683,\n        881,\n        861\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 494.08000000000004,
+     "w": 113.91999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d06_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.9,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    0,
+    -37.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.7,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [343, 0, 922, 89]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 28.479999999999997,
+     "w": 56.959999999999994
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d06_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.1,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    0,
+    37.4
+   ],
+   "vlm_largest": [
+    0,
+    37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.11,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        299,\n        910,\n        882,\n        1000\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 611.1999999999999,
+     "w": 57.599999999999994
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d10_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.1,
+   "cv": [
+    1,
+    0.2
+   ],
+   "vlm_center": [
+    1,
+    0.0
+   ],
+   "vlm_largest": [
+    1,
+    0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.5,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        402,\n        459,\n        654,\n        541\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 320.0,
+     "w": 52.480000000000004
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d10_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -22.2
+   ],
+   "vlm_center": [
+    0,
+    -22.2
+   ],
+   "vlm_largest": [
+    0,
+    -22.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.81,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        428,\n        210,\n        699,\n        304\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 164.48000000000002,
+     "w": 60.16
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d10_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    22.4
+   ],
+   "vlm_center": [
+    0,
+    22.3
+   ],
+   "vlm_largest": [
+    0,
+    22.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.85,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [404, 696, 678, 792]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 476.15999999999997,
+     "w": 61.44
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d10_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.9,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    0,
+    -37.5
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.72,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [389, 0, 691, 86]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 27.519999999999996,
+     "w": 55.03999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d10_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.1,
+   "cv": [
+    0,
+    37.6
+   ],
+   "vlm_center": [
+    0,
+    37.6
+   ],
+   "vlm_largest": [
+    0,
+    37.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.47,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [376, 917, 696, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 613.44,
+     "w": 53.120000000000005
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d14_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.3,
+   "cv": [
+    1,
+    0.6
+   ],
+   "vlm_center": [
+    1,
+    0.6
+   ],
+   "vlm_largest": [
+    1,
+    0.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.13,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        450,\n        476,\n        622,\n        536\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 323.84000000000003,
+     "w": 38.4
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d14_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.2,
+   "cv": [
+    0,
+    -20.9
+   ],
+   "vlm_center": [
+    0,
+    -20.9
+   ],
+   "vlm_largest": [
+    0,
+    -20.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.68,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 239, 621, 305]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 174.08,
+     "w": 42.24
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d14_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.3,
+   "cv": [
+    0,
+    21.8
+   ],
+   "vlm_center": [
+    0,
+    21.8
+   ],
+   "vlm_largest": [
+    0,
+    21.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.86,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        396,\n        706,\n        580,\n        771\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 472.64000000000004,
+     "w": 41.6
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d14_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.5,
+   "cv": [
+    0,
+    -36.9
+   ],
+   "vlm_center": [
+    0,
+    -36.8
+   ],
+   "vlm_largest": [
+    0,
+    -36.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.27,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [426, 11, 642, 98]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 34.88,
+     "w": 55.67999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a180_d14_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.4,
+   "cv": [
+    0,
+    37.7
+   ],
+   "vlm_center": [
+    0,
+    -36.8
+   ],
+   "vlm_largest": [
+    0,
+    37.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.58,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [478, 33, 581, 76]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 921, 678, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 34.88,
+     "w": 27.519999999999996
+    },
+    {
+     "color": 1,
+     "u": 614.72,
+     "w": 50.56
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a270_d06_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.3,
+   "cv": [
+    1,
+    0.5
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 5.98,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d06_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.6,
+   "cv": [
+    0,
+    -23.6
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 6.04,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a270_d06_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    23.9
+   ],
+   "vlm_center": [
+    0,
+    23.9
+   ],
+   "vlm_largest": [
+    0,
+    23.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 3.86,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [392, 679, 907, 850]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 489.28,
+     "w": 109.44000000000001
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d06_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.9,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    1,
+    -0.8
+   ],
+   "vlm_largest": [
+    2,
+    6.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 8.2,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [492, 395, 521, 412]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 482, 516, 502]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [481, 538, 514, 558]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 559, 521, 582]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [481, 591, 508, 606]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 617, 519, 640]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 643, 514, 663]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 663, 512, 681]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [481, 682, 508, 698]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 701, 510, 719]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 760, 510, 779]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [492, 887, 525, 907]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 258.24,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 314.88,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 350.72,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 365.12,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 383.04,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 402.23999999999995,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 2,
+     "u": 417.92,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 430.08000000000004,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 441.59999999999997,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 454.4,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 492.47999999999996,
+     "w": 12.16
+    },
+    {
+     "color": 4,
+     "u": 574.08,
+     "w": 12.8
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a270_d06_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.8,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.73,
+   "vlm_raw": "{\n  \"buoys\": []\n}",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d10_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    1,
+    0.0
+   ],
+   "vlm_center": [
+    0,
+    24.2
+   ],
+   "vlm_largest": [
+    0,
+    38.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    4
+   ],
+   "vlm_ok": true,
+   "latency": 1.93,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [476, 759, 503, 777]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 865, 503, 891]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [467, 940, 503, 968]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 963, 514, 999]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 491.52,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 561.92,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 610.56,
+     "w": 17.92
+    },
+    {
+     "color": 2,
+     "u": 627.84,
+     "w": 23.04
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a270_d10_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -22.2
+   ],
+   "vlm_center": [
+    1,
+    12.0
+   ],
+   "vlm_largest": [
+    2,
+    18.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 2.42,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 616, 521, 638]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 673, 519, 690]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 687, 526, 710]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 709, 516, 725]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 735, 514, 751]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [484, 753, 523, 775]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 778, 511, 788]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 784, 521, 805]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 809, 516, 829]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 839, 514, 857]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 857, 516, 878]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [484, 930, 519, 952]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 401.28,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 436.15999999999997,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 447.04,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 458.88,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 475.52,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 488.96000000000004,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 501.12,
+     "w": 6.4
+    },
+    {
+     "color": 2,
+     "u": 508.48,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 524.16,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 542.72,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 555.2,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 602.24,
+     "w": 14.079999999999998
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a270_d10_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    22.2
+   ],
+   "vlm_center": [
+    0,
+    22.1
+   ],
+   "vlm_largest": [
+    0,
+    22.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.07,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [429, 696, 701, 789]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 475.20000000000005,
+     "w": 59.519999999999996
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d10_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    1,
+    1.6
+   ],
+   "vlm_largest": [
+    0,
+    39.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    16
+   ],
+   "vlm_ok": true,
+   "latency": 2.97,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [499, 368, 520, 387]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 455, 517, 474]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 508, 517, 525]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 521, 525, 542]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [485, 540, 514, 555]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [485, 563, 514, 579]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 578, 522, 599]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 600, 511, 613]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 608, 520, 624]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 627, 517, 646]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 654, 511, 668]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 666, 517, 684]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [485, 723, 514, 740]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [501, 821, 528, 839]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 976, 528, 1000]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [525, 975, 542, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 241.6,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 297.28000000000003,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 330.55999999999995,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 340.15999999999997,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 350.4,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 365.43999999999994,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 376.64,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 388.16,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 394.24,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 407.35999999999996,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 423.04,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 432.0,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 468.16,
+     "w": 10.88
+    },
+    {
+     "color": 4,
+     "u": 531.1999999999999,
+     "w": 11.52
+    },
+    {
+     "color": 4,
+     "u": 632.0,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 632.3199999999999,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "red_a270_d10_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    0,
+    37.4
+   ],
+   "vlm_largest": [
+    0,
+    37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.66,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [372, 911, 686, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 611.52,
+     "w": 56.959999999999994
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d14_o+00.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    1,
+    -0.1
+   ],
+   "vlm_center": [
+    0,
+    22.3
+   ],
+   "vlm_largest": [
+    0,
+    35.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    6
+   ],
+   "vlm_ok": true,
+   "latency": 2.9,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [447, 735, 477, 755]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [440, 831, 477, 856]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [440, 903, 473, 922]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [440, 913, 483, 946]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [440, 949, 473, 973]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [440, 990, 473, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 476.8,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 539.84,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 584.0,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 594.88,
+     "w": 21.12
+    },
+    {
+     "color": 1,
+     "u": 615.04,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 636.8,
+     "w": 6.4
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d14_o-20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -21.5
+   ],
+   "vlm_center": [
+    4,
+    1.6
+   ],
+   "vlm_largest": [
+    2,
+    15.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 2.63,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [530, 508, 554, 525]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [515, 589, 549, 610]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [521, 644, 540, 654]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [512, 651, 551, 674]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [512, 678, 543, 696]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [512, 705, 537, 715]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [512, 712, 549, 734]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [512, 744, 543, 765]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [509, 770, 543, 792]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [509, 804, 537, 822]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [509, 818, 540, 836]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [506, 884, 537, 905]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [515, 987, 546, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 330.55999999999995,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 383.68,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 415.36,
+     "w": 6.4
+    },
+    {
+     "color": 2,
+     "u": 424.0,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 439.68000000000006,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 454.4,
+     "w": 6.4
+    },
+    {
+     "color": 2,
+     "u": 462.71999999999997,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 482.88,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 499.84000000000003,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 520.3199999999999,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 529.28,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 572.48,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 4,
+     "u": 635.84,
+     "w": 8.32
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d14_o+20.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    21.3
+   ],
+   "vlm_center": [
+    0,
+    21.2
+   ],
+   "vlm_largest": [
+    0,
+    21.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.21,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [479, 699, 649, 764]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 468.16,
+     "w": 41.6
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "red_a270_d14_o-35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.1,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    2,
+    0.0
+   ],
+   "vlm_largest": [
+    0,
+    34.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 3.0,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [431, 350, 451, 364]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [425, 432, 451, 450]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [425, 491, 459, 509]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [427, 515, 453, 530]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [427, 547, 461, 564]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [431, 574, 459, 592]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [431, 598, 459, 614]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [431, 627, 455, 639]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [433, 637, 461, 652]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [439, 690, 463, 706]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [455, 767, 477, 782]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 888, 489, 922]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [449, 955, 491, 982]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 228.48,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 282.24,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 320.0,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 334.4,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 355.52,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 373.12,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 387.84,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 405.12,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 412.47999999999996,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 446.71999999999997,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 495.67999999999995,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 579.2,
+     "w": 21.76
+    },
+    {
+     "color": 2,
+     "u": 619.84,
+     "w": 17.28
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "red_a270_d14_o+35.png",
+   "target": "search_red",
+   "target_color": 1,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.3,
+   "cv": [
+    0,
+    36.9
+   ],
+   "vlm_center": [
+    0,
+    36.8
+   ],
+   "vlm_largest": [
+    0,
+    36.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.13,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 903, 651, 989]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 605.4399999999999,
+     "w": 55.03999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a000_d06_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.4,
+   "cv": [
+    2,
+    -0.5
+   ],
+   "vlm_center": [
+    2,
+    10.8
+   ],
+   "vlm_largest": [
+    0,
+    -29.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "vlm_ok": true,
+   "latency": 1.94,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [493, 161, 529, 178]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [496, 606, 523, 622]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [495, 617, 522, 634]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 108.48,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 392.96,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 400.31999999999994,
+     "w": 10.88
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a000_d06_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.1,
+   "cv": [
+    0,
+    -24.6
+   ],
+   "vlm_center": [
+    1,
+    -8.5
+   ],
+   "vlm_largest": [
+    2,
+    -10.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 7.25,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [468, 383, 497, 401]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 403, 498, 419]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 250.88,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 263.03999999999996,
+     "w": 10.24
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a000_d06_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    24.1
+   ],
+   "vlm_center": [
+    2,
+    -8.7
+   ],
+   "vlm_largest": [
+    0,
+    -37.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    11
+   ],
+   "vlm_ok": true,
+   "latency": 7.87,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 16, 506, 38]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [475, 38, 510, 62]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 58, 501, 78]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 83, 506, 105]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 108, 501, 124]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 120, 503, 140]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 168, 501, 186]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 227, 498, 243]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [486, 264, 506, 278]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [480, 403, 504, 414]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 864, 496, 885]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 17.28,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 32.0,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 43.52,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 60.16,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 74.24000000000001,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 83.2,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 113.28,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 150.39999999999998,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 173.44,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 261.44,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 1,
+     "u": 559.6800000000001,
+     "w": 13.440000000000001
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a000_d06_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    0,
+    -23.7
+   ],
+   "vlm_largest": [
+    0,
+    -23.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 7.69,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [496, 214, 520, 230]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [493, 229, 520, 248]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 142.08,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 152.64,
+     "w": 12.16
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a000_d06_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    2,
+    -8.7
+   ],
+   "vlm_largest": [
+    0,
+    -30.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    11
+   ],
+   "vlm_ok": true,
+   "latency": 2.57,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [468, 191, 497, 210]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [466, 140, 495, 160]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [468, 206, 491, 216]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [468, 237, 489, 251]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [468, 253, 497, 269]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [468, 267, 491, 281]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [469, 287, 495, 303]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [470, 305, 493, 318]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [470, 315, 494, 329]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 353, 494, 367]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 402, 495, 415]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 96.0,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 128.32,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 135.04,
+     "w": 6.4
+    },
+    {
+     "color": 1,
+     "u": 156.16,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 167.04000000000002,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 175.36,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 188.79999999999998,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 199.36,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 206.08,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 230.39999999999998,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 261.44,
+     "w": 8.32
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a000_d10_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    2,
+    -0.2
+   ],
+   "vlm_center": [
+    2,
+    10.0
+   ],
+   "vlm_largest": [
+    0,
+    -32.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    4
+   ],
+   "vlm_ok": true,
+   "latency": 2.01,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [484, 104, 521, 126]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 187, 520, 203]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 597, 509, 613]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [474, 610, 502, 624]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 73.60000000000001,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 124.80000000000001,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 387.2,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 394.88,
+     "w": 8.96
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a000_d10_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -22.4
+   ],
+   "vlm_center": [
+    1,
+    -9.2
+   ],
+   "vlm_largest": [
+    1,
+    -9.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.52,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 386, 493, 396]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 395, 498, 411]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 250.24,
+     "w": 6.4
+    },
+    {
+     "color": 1,
+     "u": 257.92,
+     "w": 10.24
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a000_d10_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.9,
+   "cv": [
+    0,
+    22.1
+   ],
+   "vlm_center": [
+    4,
+    -1.2
+   ],
+   "vlm_largest": [
+    4,
+    -10.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    0,
+    41
+   ],
+   "vlm_ok": true,
+   "latency": 5.2,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 15, 519, 40]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [486, 61, 510, 80]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [484, 87, 513, 107]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [484, 126, 510, 143]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [484, 142, 504, 156]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 156, 504, 172]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 195, 500, 203]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 199, 501, 214]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [478, 252, 501, 267]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [492, 295, 507, 305]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 349, 513, 355]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 354, 512, 360]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 358, 510, 377]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [457, 377, 534, 404]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [474, 421, 506, 439]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [506, 417, 513, 424]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [506, 442, 512, 448]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 461, 510, 467]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 484, 509, 490]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 510, 508, 516]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 538, 509, 544]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 567, 509, 574]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 608, 509, 614]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 638, 510, 644]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 663, 509, 670]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [500, 679, 510, 686]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [468, 854, 497, 873]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 840, 484, 851]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [499, 819, 508, 825]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [501, 796, 510, 802]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 773, 510, 779]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 755, 510, 761]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 735, 510, 741]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 715, 510, 721]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [500, 843, 510, 849]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [500, 868, 509, 874]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [501, 893, 509, 899]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 915, 511, 921]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 942, 511, 948]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 966, 512, 971]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 974, 512, 980]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 986, 511, 992]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 17.6,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 45.12,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 62.08,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 86.08000000000001,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 95.36,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 104.96000000000001,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 127.36000000000001,
+     "w": 5.12
+    },
+    {
+     "color": 2,
+     "u": 132.16,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 166.08,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 192.0,
+     "w": 6.4
+    },
+    {
+     "color": 4,
+     "u": 225.27999999999997,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 228.48,
+     "w": 3.84
+    },
+    {
+     "color": 1,
+     "u": 235.2,
+     "w": 12.16
+    },
+    {
+     "color": 4,
+     "u": 249.92000000000002,
+     "w": 17.28
+    },
+    {
+     "color": 4,
+     "u": 269.12,
+     "w": 4.48
+    },
+    {
+     "color": 2,
+     "u": 275.2,
+     "w": 11.52
+    },
+    {
+     "color": 4,
+     "u": 284.8,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 296.96000000000004,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 311.68,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 328.32,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 346.24,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 365.12,
+     "w": 4.48
+    },
+    {
+     "color": 4,
+     "u": 391.03999999999996,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 410.24,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 426.56,
+     "w": 4.48
+    },
+    {
+     "color": 4,
+     "u": 436.8,
+     "w": 4.48
+    },
+    {
+     "color": 4,
+     "u": 459.52,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 472.32,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 485.12,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 496.64,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 511.36,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 526.0799999999999,
+     "w": 3.84
+    },
+    {
+     "color": 2,
+     "u": 541.12,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 541.4399999999999,
+     "w": 3.84
+    },
+    {
+     "color": 1,
+     "u": 552.64,
+     "w": 12.16
+    },
+    {
+     "color": 4,
+     "u": 557.44,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 573.44,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 587.52,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 604.8,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 619.84,
+     "w": 3.2
+    },
+    {
+     "color": 4,
+     "u": 625.28,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 632.96,
+     "w": 3.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a000_d10_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    0,
+    -24.4
+   ],
+   "vlm_largest": [
+    0,
+    -24.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.17,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [499, 210, 516, 221]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [499, 222, 524, 237]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 137.92,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 1,
+     "u": 146.88,
+     "w": 9.6
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a000_d10_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    1,
+    2.9
+   ],
+   "vlm_largest": [
+    2,
+    7.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 3.17,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [461, 184, 486, 201]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 237, 492, 255]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 268, 486, 283]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 290, 492, 305]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 320, 490, 332]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 332, 486, 343]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [467, 343, 490, 357]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 374, 486, 381]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [467, 379, 492, 391]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 424, 492, 435]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [473, 519, 508, 541]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [482, 567, 518, 591]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 123.2,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 157.44,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 176.32000000000002,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 190.39999999999998,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 208.64000000000001,
+     "w": 7.68
+    },
+    {
+     "color": 1,
+     "u": 216.0,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 224.0,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 241.6,
+     "w": 4.48
+    },
+    {
+     "color": 2,
+     "u": 246.4,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 274.88,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 1,
+     "u": 339.20000000000005,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 370.55999999999995,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a090_d06_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.2,
+   "cv": [
+    2,
+    -0.1
+   ],
+   "vlm_center": [
+    2,
+    -0.0
+   ],
+   "vlm_largest": [
+    2,
+    -0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.0,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [235, 425, 727, 574]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 319.68,
+     "w": 95.36
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d06_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -24.1
+   ],
+   "vlm_center": [
+    0,
+    -24.1
+   ],
+   "vlm_largest": [
+    0,
+    -24.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.8,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [372, 146, 895, 321]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 149.44,
+     "w": 112.0
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d06_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.3,
+   "cv": [
+    0,
+    24.8
+   ],
+   "vlm_center": [
+    0,
+    24.8
+   ],
+   "vlm_largest": [
+    0,
+    24.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.93,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        555,\n        0,\n        597,\n        9\n      ]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        452,\n        684,\n        919,\n        866\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 2.88,
+     "w": 5.76
+    },
+    {
+     "color": 2,
+     "u": 496.0,
+     "w": 116.47999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d06_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.5,
+   "cv": [
+    0,
+    -37.8
+   ],
+   "vlm_center": [
+    0,
+    -37.8
+   ],
+   "vlm_largest": [
+    0,
+    -37.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.68,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        224,\n        0,\n        838,\n        77\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 24.64,
+     "w": 49.28
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d06_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.96,
+   "vlm_raw": "{\n  \"buoys\": []\n}",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d10_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.1,
+   "cv": [
+    2,
+    -0.2
+   ],
+   "vlm_center": [
+    2,
+    -0.0
+   ],
+   "vlm_largest": [
+    2,
+    -0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.45,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        438,\n        457,\n        685,\n        542\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 319.68,
+     "w": 54.400000000000006
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d10_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.1,
+   "cv": [
+    0,
+    -22.5
+   ],
+   "vlm_center": [
+    0,
+    -22.6
+   ],
+   "vlm_largest": [
+    0,
+    -22.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.15,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [396, 203, 674, 302]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 161.6,
+     "w": 63.36
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d10_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    22.3
+   ],
+   "vlm_center": [
+    0,
+    22.3
+   ],
+   "vlm_largest": [
+    0,
+    22.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.57,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [510, 29, 532, 43]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [512, 85, 530, 100]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [418, 696, 680, 792]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 23.04,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 59.2,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 476.15999999999997,
+     "w": 61.44
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d10_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    2,
+    -14.7
+   ],
+   "vlm_largest": [
+    2,
+    -14.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 3.81,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [366,\n        0,\n        0,\n        688\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 220.15999999999997,
+     "w": 440.31999999999994
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d10_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 6.11,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d14_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    2,
+    -0.1
+   ],
+   "vlm_center": [
+    2,
+    -0.0
+   ],
+   "vlm_largest": [
+    2,
+    -0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.05,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 471, 638, 528]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 319.68,
+     "w": 36.480000000000004
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d14_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -21.6
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 6.21,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d14_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    21.7
+   ],
+   "vlm_center": [
+    0,
+    21.7
+   ],
+   "vlm_largest": [
+    0,
+    21.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 3.77,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [410, 86, 501, 121]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [403, 703, 591, 772]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 66.24,
+     "w": 22.400000000000002
+    },
+    {
+     "color": 2,
+     "u": 472.0,
+     "w": 44.160000000000004
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a090_d14_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    0,
+    -37.5
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.31,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [375, 0, 592, 87]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 27.839999999999996,
+     "w": 55.67999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d06_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.3,
+   "cv": [
+    2,
+    0.6
+   ],
+   "vlm_center": [
+    2,
+    0.6
+   ],
+   "vlm_largest": [
+    2,
+    0.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.81,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        441,\n        433,\n        852,\n        579\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 323.84000000000003,
+     "w": 93.44
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d06_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -18.6,
+   "cv": [
+    0,
+    -23.5
+   ],
+   "vlm_center": [
+    0,
+    -23.5
+   ],
+   "vlm_largest": [
+    0,
+    -23.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.34,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [337, 147, 866, 335]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 154.24,
+     "w": 120.32
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d06_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 21.1,
+   "cv": [
+    0,
+    26.0
+   ],
+   "vlm_center": [
+    0,
+    25.8
+   ],
+   "vlm_largest": [
+    0,
+    25.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.9,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        268,\n        697,\n        791,\n        880\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 504.64,
+     "w": 117.12
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d06_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.4,
+   "cv": [
+    0,
+    -37.0
+   ],
+   "vlm_center": [
+    0,
+    33.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 1.8,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        411,\n        0,\n        940,\n        100\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        494,\n        873,\n        591,\n        913\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 32.0,
+     "w": 64.0
+    },
+    {
+     "color": 1,
+     "u": 571.52,
+     "w": 25.6
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a180_d06_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.3,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    0,
+    37.5
+   ],
+   "vlm_largest": [
+    0,
+    37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.53,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [313, 915, 908, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 612.8,
+     "w": 54.400000000000006
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d10_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.1,
+   "cv": [
+    2,
+    0.2
+   ],
+   "vlm_center": [
+    2,
+    0.2
+   ],
+   "vlm_largest": [
+    2,
+    0.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.65,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [411, 461, 665, 543]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 321.28,
+     "w": 52.480000000000004
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d10_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -22.4
+   ],
+   "vlm_center": [
+    0,
+    -22.4
+   ],
+   "vlm_largest": [
+    0,
+    -22.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.73,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [408, 206, 674, 303]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 162.88,
+     "w": 62.08
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d10_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.1,
+   "cv": [
+    0,
+    22.6
+   ],
+   "vlm_center": [
+    0,
+    22.5
+   ],
+   "vlm_largest": [
+    0,
+    22.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.62,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [394, 698, 668, 796]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 478.08,
+     "w": 62.72
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d10_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.8,
+   "cv": [
+    0,
+    -37.3
+   ],
+   "vlm_center": [
+    0,
+    25.8
+   ],
+   "vlm_largest": [
+    0,
+    -37.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.94,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [429, 0, 729, 91]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [492, 773, 577, 804]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 29.119999999999997,
+     "w": 58.239999999999995
+    },
+    {
+     "color": 1,
+     "u": 504.64,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a180_d10_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.2,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    0,
+    37.5
+   ],
+   "vlm_largest": [
+    0,
+    37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 5.67,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        387,\n        915,\n        707,\n        1000\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 612.8,
+     "w": 54.400000000000006
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d14_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.2,
+   "cv": [
+    2,
+    0.0
+   ],
+   "vlm_center": [
+    2,
+    0.0
+   ],
+   "vlm_largest": [
+    2,
+    0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 2.28,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        418,\n        471,\n        593,\n        530\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 320.31999999999994,
+     "w": 37.76
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d14_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -21.4
+   ],
+   "vlm_center": [
+    0,
+    -21.4
+   ],
+   "vlm_largest": [
+    0,
+    -21.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.03,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [431, 233, 613, 299]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [476, 896, 563, 931]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 170.24,
+     "w": 42.24
+    },
+    {
+     "color": 1,
+     "u": 584.64,
+     "w": 22.400000000000002
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a180_d14_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    21.8
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 7.15,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a180_d14_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.7,
+   "cv": [
+    0,
+    -37.4
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 6.22,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a180_d14_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 14.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.3,
+   "cv": [
+    0,
+    37.6
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 6.05,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 1
+  },
+  {
+   "file": "green_a270_d06_o+00.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.4,
+   "cv": [
+    2,
+    0.5
+   ],
+   "vlm_center": [
+    1,
+    18.6
+   ],
+   "vlm_largest": [
+    0,
+    26.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    9
+   ],
+   "vlm_ok": true,
+   "latency": 4.26,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [521, 693, 545, 708]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [521, 723, 545, 742]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [521, 743, 545, 759]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [517, 782, 549, 803]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [519, 819, 543, 831]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [519, 828, 547, 845]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [521, 866, 545, 885]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [517, 921, 543, 938]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [517, 936, 541, 948]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 448.32,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 468.8,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 480.64,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 507.2,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 528.0,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 535.36,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 560.3199999999999,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 594.88,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 602.88,
+     "w": 7.68
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "green_a270_d06_o-20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.6,
+   "cv": [
+    0,
+    -23.6
+   ],
+   "vlm_center": [
+    2,
+    1.0
+   ],
+   "vlm_largest": [
+    0,
+    25.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    10
+   ],
+   "vlm_ok": true,
+   "latency": 4.88,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [538, 474, 555, 487]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [536, 503, 560, 517]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [534, 519, 555, 532]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [534, 551, 558, 567]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [528, 581, 550, 592]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [532, 588, 555, 602]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [532, 619, 553, 631]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [530, 658, 551, 670]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [526, 711, 550, 723]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [526, 769, 568, 794]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 307.52,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 326.4,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 336.32,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 357.76000000000005,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 375.36,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 380.79999999999995,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 400.0,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 424.96000000000004,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 458.88,
+     "w": 7.68
+    },
+    {
+     "color": 1,
+     "u": 500.15999999999997,
+     "w": 16.0
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "green_a270_d06_o+20.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.4,
+   "cv": [
+    0,
+    23.3
+   ],
+   "vlm_center": [
+    0,
+    32.1
+   ],
+   "vlm_largest": [
+    0,
+    38.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.88,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [507, 868, 529, 881]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [501, 968, 529, 991]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 559.6800000000001,
+     "w": 8.32
+    },
+    {
+     "color": 1,
+     "u": 626.88,
+     "w": 14.719999999999999
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a270_d06_o-35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.8,
+   "cv": [
+    0,
+    -37.3
+   ],
+   "vlm_center": [
+    2,
+    0.4
+   ],
+   "vlm_largest": [
+    1,
+    10.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    10
+   ],
+   "vlm_ok": true,
+   "latency": 2.63,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 311, 474, 326]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [449, 340, 477, 357]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [449, 360, 474, 374]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [451, 394, 477, 410]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [449, 424, 470, 432]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [451, 430, 474, 444]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [453, 461, 472, 474]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [453, 499, 472, 510]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [456, 546, 472, 558]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [451, 597, 484, 617]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 203.84,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 223.04,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 234.88,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 257.28000000000003,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 273.92,
+     "w": 5.12
+    },
+    {
+     "color": 2,
+     "u": 279.68,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 299.20000000000005,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 322.88,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 353.28000000000003,
+     "w": 7.68
+    },
+    {
+     "color": 1,
+     "u": 388.48,
+     "w": 12.8
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "green_a270_d06_o+35.png",
+   "target": "search_green",
+   "target_color": 2,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.4,
+   "cv": [
+    0,
+    37.2
+   ],
+   "vlm_center": [
+    0,
+    27.0
+   ],
+   "vlm_largest": [
+    0,
+    37.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 1.87,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [463, 788, 542, 818]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [303, 903, 893, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 513.9200000000001,
+     "w": 19.2
+    },
+    {
+     "color": 2,
+     "u": 608.96,
+     "w": 62.08
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a000_d06_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.0,
+   "cv": [
+    4,
+    -0.8
+   ],
+   "vlm_center": [
+    4,
+    -0.1
+   ],
+   "vlm_largest": [
+    4,
+    -0.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "vlm_ok": true,
+   "latency": 2.57,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 153, 563, 199]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 262, 532, 285]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [337, 426, 818, 571]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 789, 502, 804]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [476, 856, 485, 874]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 112.63999999999999,
+     "w": 29.439999999999998
+    },
+    {
+     "color": 2,
+     "u": 175.04000000000002,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 4,
+     "u": 319.04,
+     "w": 92.8
+    },
+    {
+     "color": 2,
+     "u": 509.76,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 553.6,
+     "w": 11.52
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a000_d06_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -24.3
+   ],
+   "vlm_center": [
+    0,
+    -24.4
+   ],
+   "vlm_largest": [
+    0,
+    -24.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_ok": true,
+   "latency": 1.95,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [403, 143, 903, 316]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 146.88,
+     "w": 110.72
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a000_d06_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.6,
+   "cv": [
+    0,
+    24.5
+   ],
+   "vlm_center": [
+    2,
+    0.0
+   ],
+   "vlm_largest": [
+    1,
+    -7.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    7
+   ],
+   "vlm_ok": true,
+   "latency": 2.79,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [435, 0, 484, 21]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [438, 50, 473, 67]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [443, 58, 481, 85]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [445, 134, 481, 159]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [449, 221, 484, 241]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [458, 400, 513, 437]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [464, 487, 509, 513]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 6.720000000000001,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 37.440000000000005,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 45.76,
+     "w": 17.28
+    },
+    {
+     "color": 2,
+     "u": 93.75999999999999,
+     "w": 16.0
+    },
+    {
+     "color": 2,
+     "u": 147.84,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 267.84,
+     "w": 23.68
+    },
+    {
+     "color": 2,
+     "u": 320.0,
+     "w": 16.64
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a000_d06_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.3,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    4,
+    1.6
+   ],
+   "vlm_largest": [
+    0,
+    -37.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    9
+   ],
+   "vlm_ok": true,
+   "latency": 2.32,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [262, 0, 856, 82]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [516, 182, 552, 203]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [507, 287, 540, 305]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [500, 374, 532, 389]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [498, 448, 523, 463]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [493, 510, 516, 524]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [484, 563, 513, 577]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [486, 608, 509, 619]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [478, 658, 502, 670]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [477, 694, 500, 705]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 26.240000000000002,
+     "w": 52.480000000000004
+    },
+    {
+     "color": 4,
+     "u": 123.2,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 4,
+     "u": 189.44,
+     "w": 11.52
+    },
+    {
+     "color": 4,
+     "u": 244.16,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 291.52,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 330.88,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 364.79999999999995,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 392.64000000000004,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 424.96000000000004,
+     "w": 7.68
+    },
+    {
+     "color": 4,
+     "u": 447.68,
+     "w": 7.039999999999999
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a000_d06_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.6,
+   "cv": [
+    0,
+    37.1
+   ],
+   "vlm_center": [
+    1,
+    7.5
+   ],
+   "vlm_largest": [
+    0,
+    37.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    11
+   ],
+   "vlm_ok": true,
+   "latency": 3.79,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [516, 17, 579, 58]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [516, 72, 558, 103]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [516, 140, 563, 173]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [511, 200, 545, 219]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [511, 214, 553, 239]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [511, 259, 534, 270]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [508, 264, 545, 287]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [503, 324, 537, 345]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [503, 394, 532, 413]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [497, 559, 574, 598]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [497, 647, 542, 676]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [392, 903, 937, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 24.0,
+     "w": 26.240000000000002
+    },
+    {
+     "color": 1,
+     "u": 56.0,
+     "w": 19.84
+    },
+    {
+     "color": 2,
+     "u": 100.16,
+     "w": 21.12
+    },
+    {
+     "color": 1,
+     "u": 134.07999999999998,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 144.96,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 169.28,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 176.32000000000002,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 2,
+     "u": 214.08,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 258.24,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 370.24,
+     "w": 24.96
+    },
+    {
+     "color": 2,
+     "u": 423.36,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 4,
+     "u": 608.96,
+     "w": 62.08
+    }
+   ],
+   "n_truth": 6
+  },
+  {
+   "file": "yellow_a000_d10_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.5,
+   "cv": [
+    4,
+    -0.3
+   ],
+   "vlm_center": [
+    2,
+    -18.6
+   ],
+   "vlm_largest": [
+    0,
+    -24.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.72,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 203, 526, 243]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [478, 287, 522, 312]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 142.72,
+     "w": 25.6
+    },
+    {
+     "color": 2,
+     "u": 191.68,
+     "w": 16.0
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a000_d10_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.4,
+   "cv": [
+    0,
+    -22.6
+   ],
+   "vlm_center": [
+    2,
+    4.4
+   ],
+   "vlm_largest": [
+    0,
+    -22.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "vlm_ok": true,
+   "latency": 2.4,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 0, 537, 33]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [403, 206, 675, 300]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [504, 542, 513, 550]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [502, 588, 513, 597]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 10.56,
+     "w": 21.12
+    },
+    {
+     "color": 4,
+     "u": 161.92000000000002,
+     "w": 60.16
+    },
+    {
+     "color": 2,
+     "u": 349.44000000000005,
+     "w": 5.12
+    },
+    {
+     "color": 1,
+     "u": 379.20000000000005,
+     "w": 5.76
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a000_d10_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    21.8
+   ],
+   "vlm_center": [
+    2,
+    2.0
+   ],
+   "vlm_largest": [
+    1,
+    -4.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    10
+   ],
+   "vlm_ok": true,
+   "latency": 3.32,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [499, 0, 555, 23]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [501, 31, 536, 57]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [501, 61, 542, 91]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [499, 101, 520, 118]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [495, 117, 532, 140]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [499, 178, 516, 186]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [493, 181, 526, 202]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [491, 256, 520, 276]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 439, 532, 473]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 509, 518, 533]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 7.359999999999999,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 28.159999999999997,
+     "w": 16.64
+    },
+    {
+     "color": 2,
+     "u": 48.64,
+     "w": 19.2
+    },
+    {
+     "color": 1,
+     "u": 70.08,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 82.24000000000001,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 116.47999999999999,
+     "w": 5.12
+    },
+    {
+     "color": 2,
+     "u": 122.56,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 170.24,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 291.84000000000003,
+     "w": 21.76
+    },
+    {
+     "color": 2,
+     "u": 333.44,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "yellow_a000_d10_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.2,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    1,
+    -6.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 4.95,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [412, 0, 725, 78]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [471, 381, 483, 394]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [471, 427, 488, 440]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 24.96,
+     "w": 49.92
+    },
+    {
+     "color": 2,
+     "u": 248.0,
+     "w": 8.32
+    },
+    {
+     "color": 1,
+     "u": 277.44,
+     "w": 8.32
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a000_d10_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.7,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    4,
+    -0.4
+   ],
+   "vlm_largest": [
+    1,
+    11.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    15
+   ],
+   "vlm_ok": true,
+   "latency": 2.89,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [441, 46, 488, 77]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [449, 112, 501, 145]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [449, 142, 488, 169]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 201, 488, 220]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [454, 214, 501, 241]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 245, 486, 266]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [457, 269, 496, 292]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [459, 299, 486, 314]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [462, 309, 493, 331]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 360, 483, 368]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [462, 363, 493, 381]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [467, 427, 496, 444]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [483, 487, 517, 505]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 603, 535, 637]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 674, 533, 701]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 39.36,
+     "w": 19.84
+    },
+    {
+     "color": 2,
+     "u": 82.24000000000001,
+     "w": 21.12
+    },
+    {
+     "color": 1,
+     "u": 99.52,
+     "w": 17.28
+    },
+    {
+     "color": 1,
+     "u": 134.72,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 145.6,
+     "w": 17.28
+    },
+    {
+     "color": 1,
+     "u": 163.52,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 179.52,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 196.16,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 204.8,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 232.95999999999998,
+     "w": 5.12
+    },
+    {
+     "color": 2,
+     "u": 238.07999999999998,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 278.72,
+     "w": 10.88
+    },
+    {
+     "color": 4,
+     "u": 317.44,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 396.8,
+     "w": 21.76
+    },
+    {
+     "color": 2,
+     "u": 440.0,
+     "w": 17.28
+    }
+   ],
+   "n_truth": 5
+  },
+  {
+   "file": "yellow_a000_d14_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 0.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.3,
+   "cv": [
+    4,
+    -0.4
+   ],
+   "vlm_center": [
+    0,
+    null
+   ],
+   "vlm_largest": [
+    0,
+    null
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "vlm_ok": false,
+   "latency": 7.5,
+   "vlm_raw": "ERROR HTTPError: HTTP Error 429: Too Many Requests",
+   "vlm_buoys": [],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a000_d14_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 0.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.2,
+   "cv": [
+    0,
+    -22.1
+   ],
+   "vlm_center": [
+    2,
+    2.7
+   ],
+   "vlm_largest": [
+    0,
+    -22.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "vlm_ok": true,
+   "latency": 7.9,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [503, 29, 555, 63]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [447, 224, 620, 293]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 567, 473, 578]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [464, 521, 477, 535]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 29.439999999999998,
+     "w": 21.76
+    },
+    {
+     "color": 4,
+     "u": 165.44,
+     "w": 44.160000000000004
+    },
+    {
+     "color": 2,
+     "u": 337.92,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 366.4,
+     "w": 7.039999999999999
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a000_d14_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 0.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.5,
+   "cv": [
+    0,
+    21.1
+   ],
+   "vlm_center": [
+    1,
+    -1.4
+   ],
+   "vlm_largest": [
+    0,
+    -35.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 3.98,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [450, 30, 487, 56]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [454, 61, 499, 93]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 86, 480, 103]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [456, 120, 495, 145]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [456, 143, 482, 161]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [459, 163, 491, 184]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [463, 211, 482, 222]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [461, 218, 491, 237]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [463, 286, 491, 304]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [482, 359, 508, 374]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 471, 517, 499]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [479, 527, 517, 550]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 27.519999999999996,
+     "w": 16.64
+    },
+    {
+     "color": 2,
+     "u": 49.28,
+     "w": 20.48
+    },
+    {
+     "color": 1,
+     "u": 60.480000000000004,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 84.80000000000001,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 97.28,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 111.03999999999999,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 138.56,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 145.6,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 188.79999999999998,
+     "w": 11.52
+    },
+    {
+     "color": 4,
+     "u": 234.56,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 310.4,
+     "w": 17.92
+    },
+    {
+     "color": 2,
+     "u": 344.64,
+     "w": 14.719999999999999
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "yellow_a000_d14_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 0.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.2,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    4,
+    -2.1
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    11
+   ],
+   "vlm_ok": true,
+   "latency": 2.91,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [396, 0, 617, 86]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [486, 363, 539, 377]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [515, 307, 540, 319]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [521, 237, 543, 250]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [525, 158, 544, 171]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [529, 93, 532, 97]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [512, 424, 536, 433]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [519, 474, 535, 483]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [520, 520, 535, 526]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [519, 555, 532, 563]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [521, 584, 532, 591]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [521, 594, 530, 600]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 27.519999999999996,
+     "w": 55.03999999999999
+    },
+    {
+     "color": 4,
+     "u": 60.8,
+     "w": 2.56
+    },
+    {
+     "color": 4,
+     "u": 105.28,
+     "w": 8.32
+    },
+    {
+     "color": 4,
+     "u": 155.84,
+     "w": 8.32
+    },
+    {
+     "color": 4,
+     "u": 200.32,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 236.8,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 274.24,
+     "w": 5.76
+    },
+    {
+     "color": 4,
+     "u": 306.24,
+     "w": 5.76
+    },
+    {
+     "color": 4,
+     "u": 334.72,
+     "w": 3.84
+    },
+    {
+     "color": 4,
+     "u": 357.76000000000005,
+     "w": 5.12
+    },
+    {
+     "color": 4,
+     "u": 376.0,
+     "w": 4.48
+    },
+    {
+     "color": 4,
+     "u": 382.08,
+     "w": 3.84
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a000_d14_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 0.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.8,
+   "cv": [
+    0,
+    37.3
+   ],
+   "vlm_center": [
+    4,
+    2.9
+   ],
+   "vlm_largest": [
+    1,
+    14.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 2.72,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [525, 121, 563, 148]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [525, 190, 566, 219]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [519, 250, 548, 270]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [520, 275, 558, 299]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [516, 318, 551, 338]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [516, 335, 542, 350]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [516, 352, 543, 370]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [516, 391, 538, 400]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [513, 397, 539, 414]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 456, 538, 471]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [522, 523, 548, 538]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [507, 637, 555, 668]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [503, 696, 543, 720]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 86.08000000000001,
+     "w": 17.28
+    },
+    {
+     "color": 2,
+     "u": 130.88,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 1,
+     "u": 166.4,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 183.67999999999998,
+     "w": 15.36
+    },
+    {
+     "color": 2,
+     "u": 209.92000000000002,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 219.20000000000002,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 231.04,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 253.12,
+     "w": 5.76
+    },
+    {
+     "color": 2,
+     "u": 259.52000000000004,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 296.64,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 339.52,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 417.59999999999997,
+     "w": 19.84
+    },
+    {
+     "color": 2,
+     "u": 453.12,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 5
+  },
+  {
+   "file": "yellow_a090_d06_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.6,
+   "cv": [
+    4,
+    -0.5
+   ],
+   "vlm_center": [
+    4,
+    -0.5
+   ],
+   "vlm_largest": [
+    4,
+    -0.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 3.13,
+   "vlm_raw": "{\"buoys\": [{\"color\": \"red\", \"box_2d\": [432, 174, 515, 206]}, {\"color\": \"yellow\", \"box_2d\": [320, 421, 800, 568]}, {\"color\": \"green\", \"box_2d\": [458, 953, 568, 1000]}]}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 121.6,
+     "w": 20.48
+    },
+    {
+     "color": 4,
+     "u": 316.48,
+     "w": 94.08
+    },
+    {
+     "color": 2,
+     "u": 624.96,
+     "w": 30.08
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d06_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.2,
+   "cv": [
+    0,
+    -24.8
+   ],
+   "vlm_center": [
+    2,
+    18.0
+   ],
+   "vlm_largest": [
+    0,
+    -24.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.18,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [332, 137, 858, 313]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [431, 678, 521, 709]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 144.0,
+     "w": 112.63999999999999
+    },
+    {
+     "color": 2,
+     "u": 443.84000000000003,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d06_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.0,
+   "cv": [
+    0,
+    24.3
+   ],
+   "vlm_center": [
+    0,
+    -31.1
+   ],
+   "vlm_largest": [
+    0,
+    -37.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.11,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [514, 40, 551, 62]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [517, 131, 529, 150]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 32.64,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 89.92000000000002,
+     "w": 12.16
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a090_d06_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.4,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    2,
+    2.5
+   ],
+   "vlm_largest": [
+    4,
+    -6.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.05,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [257,\n        0,\n        83,\n        865]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [458,\n        510,\n        536,\n        541]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 276.8,
+     "w": 553.6
+    },
+    {
+     "color": 2,
+     "u": 336.32,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d06_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.8,
+   "cv": [
+    0,
+    37.3
+   ],
+   "vlm_center": [
+    1,
+    -15.7
+   ],
+   "vlm_largest": [
+    0,
+    -21.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.67,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [454, 252, 484, 271]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [451, 323, 462, 342]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 167.36,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 212.8,
+     "w": 12.16
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a090_d10_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.3,
+   "cv": [
+    4,
+    -0.4
+   ],
+   "vlm_center": [
+    4,
+    -0.3
+   ],
+   "vlm_largest": [
+    4,
+    -0.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.81,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [492, 211, 576, 239]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [471, 456, 712, 538]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [499, 881, 592, 917]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 144.0,
+     "w": 17.92
+    },
+    {
+     "color": 4,
+     "u": 318.08,
+     "w": 52.480000000000004
+    },
+    {
+     "color": 2,
+     "u": 575.36,
+     "w": 23.04
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d10_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -22.5
+   ],
+   "vlm_center": [
+    2,
+    13.2
+   ],
+   "vlm_largest": [
+    0,
+    -22.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.02,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        400,\n        205,\n        677,\n        303\n      ]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        459,\n        626,\n        531,\n        654\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 162.56,
+     "w": 62.72
+    },
+    {
+     "color": 2,
+     "u": 409.6,
+     "w": 17.92
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d10_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.2,
+   "cv": [
+    0,
+    22.6
+   ],
+   "vlm_center": [
+    4,
+    -1.4
+   ],
+   "vlm_largest": [
+    0,
+    -37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    11
+   ],
+   "vlm_ok": true,
+   "latency": 3.82,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [447, 91, 461, 107]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [445, 159, 452, 175]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [516, 30, 555, 59]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [507, 150, 537, 173]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [502, 233, 523, 253]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [495, 296, 511, 310]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [489, 344, 502, 356]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [484, 381, 495, 393]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [477, 411, 491, 422]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [475, 439, 489, 450]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [475, 481, 486, 489]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 28.479999999999997,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 2,
+     "u": 63.36,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 103.36,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 106.88000000000001,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 155.51999999999998,
+     "w": 12.8
+    },
+    {
+     "color": 4,
+     "u": 193.92,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 224.0,
+     "w": 7.68
+    },
+    {
+     "color": 4,
+     "u": 247.68,
+     "w": 7.68
+    },
+    {
+     "color": 4,
+     "u": 266.56,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 284.48,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 310.4,
+     "w": 5.12
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a090_d10_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    2,
+    -2.3
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.2,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [396,\n      0,\n      713,\n      86\n    ]\n  },\n  {\n    \"color\": \"green\",\n    \"box_2d\": [457,\n    463,\n    534,\n    489\n    ]\n  }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 27.519999999999996,
+     "w": 55.03999999999999
+    },
+    {
+     "color": 2,
+     "u": 304.64,
+     "w": 16.64
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d10_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.1,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    1,
+    -12.4
+   ],
+   "vlm_largest": [
+    0,
+    37.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.58,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        513, 290, 525, 303]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        517, 362, 532, 375]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        463, 917, 770, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 189.76,
+     "w": 8.32
+    },
+    {
+     "color": 1,
+     "u": 235.84,
+     "w": 8.32
+    },
+    {
+     "color": 4,
+     "u": 613.44,
+     "w": 53.120000000000005
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a090_d14_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.0,
+   "cv": [
+    4,
+    0.0
+   ],
+   "vlm_center": [
+    4,
+    0.0
+   ],
+   "vlm_largest": [
+    4,
+    0.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.5,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 240, 520, 269]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [421, 471, 591, 529]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [454, 826, 532, 858]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 162.88,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 4,
+     "u": 320.0,
+     "w": 37.120000000000005
+    },
+    {
+     "color": 2,
+     "u": 538.88,
+     "w": 20.48
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d14_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -21.4
+   ],
+   "vlm_center": [
+    2,
+    9.3
+   ],
+   "vlm_largest": [
+    0,
+    -21.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.28,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [396, 234, 584, 298]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [437, 585, 499, 610]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 170.24,
+     "w": 40.96
+    },
+    {
+     "color": 2,
+     "u": 382.40000000000003,
+     "w": 16.0
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d14_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.1,
+   "cv": [
+    0,
+    21.7
+   ],
+   "vlm_center": [
+    0,
+    21.7
+   ],
+   "vlm_largest": [
+    0,
+    21.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.49,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 137, 503, 149]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [492, 219, 502, 233]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [465, 706, 644, 769]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 91.52,
+     "w": 7.68
+    },
+    {
+     "color": 1,
+     "u": 144.64000000000001,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 472.0,
+     "w": 40.32
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a090_d14_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.6
+   ],
+   "vlm_center": [
+    2,
+    -6.3
+   ],
+   "vlm_largest": [
+    0,
+    -37.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 8.06,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [424, 0, 638, 83]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 421, 534, 447]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 26.560000000000002,
+     "w": 53.120000000000005
+    },
+    {
+     "color": 2,
+     "u": 277.76,
+     "w": 16.64
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a090_d14_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 90.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.0,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    4,
+    0.4
+   ],
+   "vlm_largest": [
+    0,
+    -38.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    16
+   ],
+   "vlm_ok": true,
+   "latency": 5.24,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [586, 6, 634, 42]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [569, 169, 606, 198]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [556, 290, 584, 301]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [550, 366, 569, 381]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [546, 429, 560, 440]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 327, 495, 342]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [538, 479, 550, 492]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 394, 492, 406]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [525, 499, 545, 510]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [524, 521, 538, 532]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [522, 555, 535, 565]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [516, 592, 531, 600]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [512, 607, 524, 614]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [511, 630, 522, 638]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 650, 516, 658]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [503, 663, 513, 670]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 15.36,
+     "w": 23.04
+    },
+    {
+     "color": 4,
+     "u": 117.44,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 4,
+     "u": 189.12,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 2,
+     "u": 214.08,
+     "w": 9.6
+    },
+    {
+     "color": 4,
+     "u": 239.04,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 256.0,
+     "w": 7.68
+    },
+    {
+     "color": 4,
+     "u": 278.08,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 310.71999999999997,
+     "w": 8.32
+    },
+    {
+     "color": 4,
+     "u": 322.88,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 336.96,
+     "w": 7.039999999999999
+    },
+    {
+     "color": 4,
+     "u": 358.40000000000003,
+     "w": 6.4
+    },
+    {
+     "color": 4,
+     "u": 381.44,
+     "w": 5.12
+    },
+    {
+     "color": 4,
+     "u": 390.72,
+     "w": 4.48
+    },
+    {
+     "color": 4,
+     "u": 405.76,
+     "w": 5.12
+    },
+    {
+     "color": 4,
+     "u": 418.56,
+     "w": 5.12
+    },
+    {
+     "color": 4,
+     "u": 426.56,
+     "w": 4.48
+    }
+   ],
+   "n_truth": 1
+  },
+  {
+   "file": "yellow_a180_d06_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": -0.0,
+   "cv": [
+    4,
+    0.4
+   ],
+   "vlm_center": [
+    4,
+    0.3
+   ],
+   "vlm_largest": [
+    4,
+    0.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.67,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [435, 56, 541, 99]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [398, 428, 864, 579]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [474, 739, 557, 770]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 49.6,
+     "w": 27.519999999999996
+    },
+    {
+     "color": 4,
+     "u": 322.23999999999995,
+     "w": 96.64
+    },
+    {
+     "color": 1,
+     "u": 482.88,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a180_d06_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.1,
+   "cv": [
+    0,
+    -24.0
+   ],
+   "vlm_center": [
+    1,
+    2.2
+   ],
+   "vlm_largest": [
+    0,
+    -24.0
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.16,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        363,\n        141,\n        891,\n        328\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        438,\n        508,\n        519,\n        537\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 150.07999999999998,
+     "w": 119.68
+    },
+    {
+     "color": 1,
+     "u": 334.4,
+     "w": 18.560000000000002
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d06_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 21.3,
+   "cv": [
+    0,
+    25.4
+   ],
+   "vlm_center": [
+    2,
+    -14.6
+   ],
+   "vlm_largest": [
+    0,
+    25.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 6.0,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [451, 330, 532, 360]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [249, 695, 772, 870]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 220.79999999999998,
+     "w": 19.2
+    },
+    {
+     "color": 4,
+     "u": 500.79999999999995,
+     "w": 112.0
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d06_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -33.7,
+   "cv": [
+    0,
+    -36.3
+   ],
+   "vlm_center": [
+    1,
+    -13.2
+   ],
+   "vlm_largest": [
+    0,
+    -36.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.11,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        342,\n        0,\n        909,\n        122\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        493,\n        345,\n        569,\n        376\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 39.04,
+     "w": 78.08
+    },
+    {
+     "color": 1,
+     "u": 230.72,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d06_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.7,
+   "cv": [
+    0,
+    37.8
+   ],
+   "vlm_center": [
+    2,
+    1.2
+   ],
+   "vlm_largest": [
+    0,
+    37.8
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 1.97,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [477, 497, 564, 527]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [399, 925, 959, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 327.68,
+     "w": 19.2
+    },
+    {
+     "color": 4,
+     "u": 616.0,
+     "w": 48.0
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d10_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.4,
+   "cv": [
+    4,
+    0.2
+   ],
+   "vlm_center": [
+    4,
+    0.2
+   ],
+   "vlm_largest": [
+    4,
+    0.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.2,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        461,\n        125,\n        539,\n        158\n      ]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        405,\n        462,\n        658,\n        543\n      ]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        443,\n        706,\n        515,\n        730\n      ]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 90.55999999999999,
+     "w": 21.12
+    },
+    {
+     "color": 4,
+     "u": 321.59999999999997,
+     "w": 51.84
+    },
+    {
+     "color": 1,
+     "u": 459.52,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a180_d10_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.8,
+   "cv": [
+    0,
+    -22.2
+   ],
+   "vlm_center": [
+    1,
+    -0.5
+   ],
+   "vlm_largest": [
+    0,
+    -22.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.5,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [390, 209, 656, 305]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [448, 483, 516, 507]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 164.48000000000002,
+     "w": 61.44
+    },
+    {
+     "color": 1,
+     "u": 316.8,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d10_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 20.0,
+   "target_bearing": 20.1,
+   "cv": [
+    0,
+    22.6
+   ],
+   "vlm_center": [
+    2,
+    -10.2
+   ],
+   "vlm_largest": [
+    0,
+    22.6
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 2.1,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [451, 379, 529, 406]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [403, 699, 666, 796]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [474, 992, 557, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 251.20000000000002,
+     "w": 17.28
+    },
+    {
+     "color": 4,
+     "u": 478.40000000000003,
+     "w": 62.08
+    },
+    {
+     "color": 1,
+     "u": 637.44,
+     "w": 5.12
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d10_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.8,
+   "cv": [
+    0,
+    -37.3
+   ],
+   "vlm_center": [
+    1,
+    -15.8
+   ],
+   "vlm_largest": [
+    0,
+    -37.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.48,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [430, 0, 747, 91]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [477, 319, 547, 343]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 29.119999999999997,
+     "w": 58.239999999999995
+    },
+    {
+     "color": 1,
+     "u": 211.84,
+     "w": 15.36
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a180_d10_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 180.0,
+   "off_cmd": 35.0,
+   "target_bearing": 35.2,
+   "cv": [
+    0,
+    37.5
+   ],
+   "vlm_center": [
+    2,
+    5.2
+   ],
+   "vlm_largest": [
+    0,
+    37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 2.22,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [476, 540, 550, 569]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [399, 915, 719, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 354.88,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 4,
+     "u": 612.8,
+     "w": 54.400000000000006
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d06_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.2,
+   "cv": [
+    4,
+    0.5
+   ],
+   "vlm_center": [
+    4,
+    0.4
+   ],
+   "vlm_largest": [
+    4,
+    0.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    12
+   ],
+   "vlm_ok": true,
+   "latency": 3.27,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [458, 576, 497, 593]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [461, 624, 493, 644]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [457, 654, 497, 677]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [458, 682, 491, 701]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [458, 720, 496, 743]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [461, 740, 488, 755]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [458, 780, 496, 803]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [461, 800, 489, 812]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [460, 853, 496, 876]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [461, 873, 492, 893]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [285, 431, 770, 577]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [461, 951, 493, 984]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [477, 951, 515, 978]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 322.56,
+     "w": 93.44
+    },
+    {
+     "color": 2,
+     "u": 374.08000000000004,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 405.76,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 425.91999999999996,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 442.56,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 468.16,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 478.40000000000003,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 506.56,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 515.84,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 553.28,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 565.12,
+     "w": 12.8
+    },
+    {
+     "color": 4,
+     "u": 617.28,
+     "w": 17.28
+    },
+    {
+     "color": 2,
+     "u": 619.2,
+     "w": 21.12
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a270_d06_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.8,
+   "cv": [
+    0,
+    -24.0
+   ],
+   "vlm_center": [
+    2,
+    0.8
+   ],
+   "vlm_largest": [
+    0,
+    37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    15
+   ],
+   "vlm_ok": true,
+   "latency": 3.38,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [515, 343, 545, 360]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [512, 356, 552, 380]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [512, 411, 545, 429]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 437, 552, 459]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 465, 542, 482]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [512, 499, 548, 518]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 516, 538, 526]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 550, 542, 569]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [515, 566, 538, 578]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 607, 535, 615]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 612, 540, 626]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 625, 538, 639]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [507, 680, 528, 699]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [512, 747, 582, 793]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [507, 932, 572, 979]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 224.95999999999998,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 235.51999999999998,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 268.8,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 286.72,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 303.03999999999996,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 325.43999999999994,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 333.44,
+     "w": 6.4
+    },
+    {
+     "color": 2,
+     "u": 358.08,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 366.08,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 391.03999999999996,
+     "w": 5.12
+    },
+    {
+     "color": 2,
+     "u": 396.15999999999997,
+     "w": 8.96
+    },
+    {
+     "color": 1,
+     "u": 404.48,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 441.28,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 492.8,
+     "w": 29.439999999999998
+    },
+    {
+     "color": 2,
+     "u": 611.52,
+     "w": 30.08
+    }
+   ],
+   "n_truth": 5
+  },
+  {
+   "file": "yellow_a270_d06_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    23.9
+   ],
+   "vlm_center": [
+    0,
+    23.9
+   ],
+   "vlm_largest": [
+    0,
+    23.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "vlm_ok": true,
+   "latency": 8.33,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [468, 106, 568, 146]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [347, 678, 871, 850]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [469, 875, 508, 901]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [468, 914, 516, 948]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [465, 954, 506, 981]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 80.64,
+     "w": 25.6
+    },
+    {
+     "color": 4,
+     "u": 488.96000000000004,
+     "w": 110.07999999999998
+    },
+    {
+     "color": 1,
+     "u": 568.32,
+     "w": 16.64
+    },
+    {
+     "color": 2,
+     "u": 595.84,
+     "w": 21.76
+    },
+    {
+     "color": 1,
+     "u": 619.2,
+     "w": 17.28
+    }
+   ],
+   "n_truth": 4
+  },
+  {
+   "file": "yellow_a270_d06_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.8,
+   "cv": [
+    0,
+    -37.3
+   ],
+   "vlm_center": [
+    4,
+    1.9
+   ],
+   "vlm_largest": [
+    1,
+    8.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    15
+   ],
+   "vlm_ok": true,
+   "latency": 4.87,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [492, 154, 529, 175]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [489, 169, 534, 198]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 236, 526, 258]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [489, 267, 532, 291]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 298, 523, 317]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [489, 335, 527, 357]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [489, 353, 517, 365]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [490, 388, 523, 407]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 404, 517, 417]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [490, 447, 522, 465]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 463, 515, 477]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [492, 515, 517, 531]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [504, 511, 538, 529]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [489, 572, 549, 611]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [489, 725, 540, 756]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 105.28,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 2,
+     "u": 117.44,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 1,
+     "u": 158.07999999999998,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 178.56,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 196.8,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 221.44,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 229.76,
+     "w": 7.68
+    },
+    {
+     "color": 2,
+     "u": 254.4,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 262.71999999999997,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 291.84000000000003,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 300.79999999999995,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 332.8,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 334.72,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 378.56,
+     "w": 24.96
+    },
+    {
+     "color": 2,
+     "u": 473.92,
+     "w": 19.84
+    }
+   ],
+   "n_truth": 5
+  },
+  {
+   "file": "yellow_a270_d06_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 6.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.9,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    1,
+    -16.6
+   ],
+   "vlm_largest": [
+    0,
+    37.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 3.72,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 307, 532, 338]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [362, 909, 933, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 206.4,
+     "w": 19.84
+    },
+    {
+     "color": 4,
+     "u": 610.88,
+     "w": 58.239999999999995
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d10_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.0,
+   "cv": [
+    4,
+    -0.2
+   ],
+   "vlm_center": [
+    1,
+    5.6
+   ],
+   "vlm_largest": [
+    0,
+    38.7
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    14
+   ],
+   "vlm_ok": true,
+   "latency": 8.47,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [438, 552, 465, 565]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [438, 564, 473, 584]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [438, 615, 467, 631]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [438, 638, 473, 659]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [435, 668, 465, 686]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [435, 701, 471, 720]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [435, 719, 464, 733]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [435, 756, 467, 776]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [435, 776, 463, 790]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [435, 823, 467, 843]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [435, 845, 463, 863]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [447, 891, 479, 915]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [433, 911, 468, 934]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [429, 955, 497, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 357.44,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 367.35999999999996,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 398.72,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 415.03999999999996,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 433.28000000000003,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 454.72,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 464.64,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 490.24,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 501.12,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 533.12,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 546.56,
+     "w": 11.52
+    },
+    {
+     "color": 4,
+     "u": 577.9200000000001,
+     "w": 15.36
+    },
+    {
+     "color": 2,
+     "u": 590.4,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 1,
+     "u": 625.6,
+     "w": 28.799999999999997
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d10_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -19.9,
+   "cv": [
+    0,
+    -22.2
+   ],
+   "vlm_center": [
+    1,
+    0.3
+   ],
+   "vlm_largest": [
+    1,
+    18.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    14
+   ],
+   "vlm_ok": true,
+   "latency": 2.65,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [515, 337, 542, 350]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 348, 549, 369]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 400, 539, 418]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 422, 545, 442]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 452, 536, 467]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [507, 481, 541, 499]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 496, 534, 510]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [507, 530, 536, 547]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [507, 545, 531, 558]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [507, 584, 531, 601]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [507, 602, 531, 616]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [518, 636, 544, 652]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [504, 650, 531, 667]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [496, 677, 551, 714]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 2,
+     "u": 219.84000000000003,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 229.44,
+     "w": 13.440000000000001
+    },
+    {
+     "color": 1,
+     "u": 261.76,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 276.48,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 294.08000000000004,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 313.6,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 321.92,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 344.64,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 352.96,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 379.20000000000005,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 389.76,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 412.16,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 421.44,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 445.12,
+     "w": 23.68
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a270_d10_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    22.0
+   ],
+   "vlm_center": [
+    0,
+    22.1
+   ],
+   "vlm_largest": [
+    0,
+    22.1
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    7
+   ],
+   "vlm_ok": true,
+   "latency": 3.41,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        513, 196, 599, 229]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [\n        499, 696, 760, 787]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        539, 786, 573, 799]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        542, 799, 581, 825]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        545, 861, 573, 885]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        545, 893, 584, 922]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [\n        545, 934, 576, 959]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [\n        545, 981, 584, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 136.0,
+     "w": 21.12
+    },
+    {
+     "color": 4,
+     "u": 474.56000000000006,
+     "w": 58.239999999999995
+    },
+    {
+     "color": 1,
+     "u": 507.2,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 519.6800000000001,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 558.72,
+     "w": 15.36
+    },
+    {
+     "color": 2,
+     "u": 580.8,
+     "w": 18.560000000000002
+    },
+    {
+     "color": 1,
+     "u": 605.76,
+     "w": 16.0
+    },
+    {
+     "color": 2,
+     "u": 633.9200000000001,
+     "w": 12.16
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d10_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -34.7,
+   "cv": [
+    0,
+    -37.3
+   ],
+   "vlm_center": [
+    2,
+    -0.2
+   ],
+   "vlm_largest": [
+    1,
+    2.9
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    14
+   ],
+   "vlm_ok": true,
+   "latency": 3.57,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [423, 149, 458, 169]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [425, 163, 467, 188]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [429, 226, 460, 248]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [431, 252, 469, 276]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [431, 286, 460, 305]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [436, 318, 469, 338]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [434, 334, 460, 351]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [436, 370, 467, 389]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [438, 386, 462, 400]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [438, 427, 469, 444]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [438, 442, 467, 458]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [458, 473, 482, 489]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [442, 490, 473, 506]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 513, 502, 547]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 101.76,
+     "w": 12.8
+    },
+    {
+     "color": 2,
+     "u": 112.32,
+     "w": 16.0
+    },
+    {
+     "color": 1,
+     "u": 151.68,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 2,
+     "u": 168.96,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 189.12,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 209.92000000000002,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 219.20000000000002,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 242.88,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 251.52,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 278.72,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 288.0,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 307.84,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 318.72,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 339.20000000000005,
+     "w": 21.76
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a270_d10_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 10.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.5,
+   "cv": [
+    0,
+    37.2
+   ],
+   "vlm_center": [
+    1,
+    -10.4
+   ],
+   "vlm_largest": [
+    0,
+    37.2
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_ok": true,
+   "latency": 1.83,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [421, 377, 495, 404]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [319, 907, 627, 999]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 249.92000000000002,
+     "w": 17.28
+    },
+    {
+     "color": 4,
+     "u": 609.92,
+     "w": 58.879999999999995
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d14_o+00.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 0.0,
+   "target_bearing": 0.1,
+   "cv": [
+    4,
+    0.2
+   ],
+   "vlm_center": [
+    1,
+    5.5
+   ],
+   "vlm_largest": [
+    0,
+    34.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    13
+   ],
+   "vlm_ok": true,
+   "latency": 3.1,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 560, 517, 579]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [488, 550, 513, 564]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [490, 608, 516, 624]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 627, 521, 649]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 658, 516, 674]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 686, 520, 706]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 704, 516, 719]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 737, 520, 756]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 756, 518, 773]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [488, 800, 521, 820]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [490, 822, 518, 839]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [487, 878, 518, 896]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [487, 885, 545, 928]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 356.48,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 364.48,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 394.24,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 408.32,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 426.24,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 445.43999999999994,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 455.36,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 477.76000000000005,
+     "w": 12.16
+    },
+    {
+     "color": 1,
+     "u": 489.28,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 518.4000000000001,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 531.52,
+     "w": 10.88
+    },
+    {
+     "color": 2,
+     "u": 567.6800000000001,
+     "w": 11.52
+    },
+    {
+     "color": 1,
+     "u": 580.16,
+     "w": 27.519999999999996
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d14_o-20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": -20.0,
+   "target_bearing": -20.0,
+   "cv": [
+    0,
+    -21.6
+   ],
+   "vlm_center": [
+    1,
+    -0.8
+   ],
+   "vlm_largest": [
+    0,
+    -21.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    14
+   ],
+   "vlm_ok": true,
+   "latency": 6.4,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [471, 233, 656, 298]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [510, 357, 534, 369]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [510, 343, 545, 363]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [507, 393, 536, 411]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [509, 412, 541, 432]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [506, 442, 532, 458]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [506, 468, 536, 485]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [505, 485, 528, 499]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [505, 514, 531, 529]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [505, 531, 526, 544]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [504, 555, 528, 570]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [501, 574, 524, 590]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [517, 603, 544, 618]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [499, 627, 554, 663]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [494, 786, 541, 816]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 169.92000000000002,
+     "w": 41.6
+    },
+    {
+     "color": 2,
+     "u": 225.92,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 232.32,
+     "w": 7.68
+    },
+    {
+     "color": 1,
+     "u": 257.28000000000003,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 270.08,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 288.0,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 304.96,
+     "w": 10.88
+    },
+    {
+     "color": 1,
+     "u": 314.88,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 333.76,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 344.0,
+     "w": 8.32
+    },
+    {
+     "color": 2,
+     "u": 360.0,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 372.47999999999996,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 390.72,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 412.8,
+     "w": 23.04
+    },
+    {
+     "color": 2,
+     "u": 512.64,
+     "w": 19.2
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a270_d14_o+20.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 20.0,
+   "target_bearing": 19.8,
+   "cv": [
+    0,
+    21.4
+   ],
+   "vlm_center": [
+    0,
+    25.6
+   ],
+   "vlm_largest": [
+    0,
+    33.3
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    0,
+    0,
+    7
+   ],
+   "vlm_ok": true,
+   "latency": 2.29,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 778, 513, 794]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 792, 518, 814]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [483, 851, 515, 874]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [481, 878, 520, 905]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [481, 918, 513, 942]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [483, 959, 520, 985]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [481, 986, 513, 1000]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 503.04,
+     "w": 10.24
+    },
+    {
+     "color": 2,
+     "u": 513.9200000000001,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 552.0,
+     "w": 14.719999999999999
+    },
+    {
+     "color": 2,
+     "u": 570.56,
+     "w": 17.28
+    },
+    {
+     "color": 1,
+     "u": 595.2,
+     "w": 15.36
+    },
+    {
+     "color": 2,
+     "u": 622.0799999999999,
+     "w": 16.64
+    },
+    {
+     "color": 1,
+     "u": 635.52,
+     "w": 8.96
+    }
+   ],
+   "n_truth": 2
+  },
+  {
+   "file": "yellow_a270_d14_o-35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": -35.0,
+   "target_bearing": -35.0,
+   "cv": [
+    0,
+    -37.5
+   ],
+   "vlm_center": [
+    1,
+    -1.9
+   ],
+   "vlm_largest": [
+    0,
+    -37.5
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    14
+   ],
+   "vlm_ok": true,
+   "latency": 2.58,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [380, 0, 590, 85]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [447, 144, 477, 158]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [448, 156, 484, 180]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [453, 217, 479, 236]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [454, 239, 485, 261]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 274, 480, 292]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [455, 301, 484, 321]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [454, 322, 479, 337]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [457, 354, 484, 370]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [458, 370, 481, 385]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [458, 406, 482, 422]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [458, 426, 481, 440]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [471, 443, 494, 458]\n    },\n    {\n      \"color\": \"red\",\n      \"box_2d\": [458, 465, 504, 496]\n    },\n    {\n      \"color\": \"green\",\n      \"box_2d\": [465, 608, 509, 633]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 4,
+     "u": 27.200000000000003,
+     "w": 54.400000000000006
+    },
+    {
+     "color": 1,
+     "u": 96.64,
+     "w": 8.96
+    },
+    {
+     "color": 2,
+     "u": 107.52000000000001,
+     "w": 15.36
+    },
+    {
+     "color": 1,
+     "u": 144.96,
+     "w": 12.16
+    },
+    {
+     "color": 2,
+     "u": 160.0,
+     "w": 14.079999999999998
+    },
+    {
+     "color": 1,
+     "u": 181.11999999999998,
+     "w": 11.52
+    },
+    {
+     "color": 2,
+     "u": 199.04,
+     "w": 12.8
+    },
+    {
+     "color": 1,
+     "u": 210.88,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 231.68,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 241.6,
+     "w": 9.6
+    },
+    {
+     "color": 2,
+     "u": 264.96,
+     "w": 10.24
+    },
+    {
+     "color": 1,
+     "u": 277.12,
+     "w": 8.96
+    },
+    {
+     "color": 4,
+     "u": 288.32,
+     "w": 9.6
+    },
+    {
+     "color": 1,
+     "u": 307.52,
+     "w": 19.84
+    },
+    {
+     "color": 2,
+     "u": 397.12,
+     "w": 16.0
+    }
+   ],
+   "n_truth": 3
+  },
+  {
+   "file": "yellow_a270_d14_o+35.png",
+   "target": "search_yellow",
+   "target_color": 4,
+   "dist": 14.0,
+   "az": 270.0,
+   "off_cmd": 35.0,
+   "target_bearing": 34.8,
+   "cv": [
+    0,
+    37.4
+   ],
+   "vlm_center": [
+    1,
+    -5.2
+   ],
+   "vlm_largest": [
+    0,
+    37.4
+   ],
+   "cv_det": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vlm_det": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "vlm_ok": true,
+   "latency": 1.88,
+   "vlm_raw": "{\n  \"buoys\": [\n    {\n      \"color\": \"red\",\n      \"box_2d\": [474, 434, 542, 458]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [510, 871, 536, 887]\n    },\n    {\n      \"color\": \"yellow\",\n      \"box_2d\": [435, 912, 647, 999]\n    }\n  ]\n}",
+   "vlm_buoys": [
+    {
+     "color": 1,
+     "u": 285.44,
+     "w": 15.36
+    },
+    {
+     "color": 4,
+     "u": 562.56,
+     "w": 10.24
+    },
+    {
+     "color": 4,
+     "u": 611.52,
+     "w": 55.67999999999999
+    }
+   ],
+   "n_truth": 2
+  }
+ ]
+}
