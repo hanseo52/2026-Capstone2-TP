@@ -6,18 +6,21 @@ function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(
 %   gmode  0 PASS   p0 → p1 선분을 LOS 로 따라감 (5주차)
 %          1 HOLD   p1 에 선수각 psi_h 로 섬. 위치 오차 → 선체 속도 지령 (6주차)
 %          2 ORBIT  oc 를 중심으로 반경 R 선회. odir +1 시계(우현선회) · -1 반시계 (7주차 벡터필드)
+%                   진입하는 동안(배가 원의 접선 ±25° 로 돌아서기 전)만 원 쪽으로 꺾는 각을 prm(19) 도로 제한
+%                   — 원 밖에서 부표를 거의 정면으로 겨누고 들어가다 안쪽으로 파고드는 것을 막음 (가제보 : 선체–부표 0.5 → 3.0 m)
 %          3 AVOID  p0 → p1 LOS 방향을 라이다 거리 72 칸으로 고쳐 냄 + 가상경계선 울타리
 %                   avoid_alg 0 = VFH   : 직선 방향 37 개 (−90 ~ +90°) 가운데 띠가 빈 것
 %                   avoid_alg 1 = 호 다발 : 선회율 21 개 (−12 ~ +12 °/s) 를 3 초 굴려 직사각형 선체가 안 닿는 호
 %                   횡속도는 0 으로 붙잡음 (ctl_mode 1 — 선수추진기)
 %          4 STOP   힘 0
-%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode  u_max  avoid_alg  arc_margin]
+%   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode  u_max  avoid_alg  arc_margin  orbit_amax]
 %   gh  = [쓸 수 있음, 목표 선수각 rad] — GateHdg (gate_mode = 1, Gate 상태에서만 1)
 %         avoid_mode 1 — AVOID 에서 선분 LOS 대신 목표점(p1)을 곧장 겨눔 (통로점 없이 라이다로만 길을 찾음)
 %   출력 ctl_mode  0 = 횡추력 없음 · 1 = HOLD (선수추진기 씀) · 2 = 힘 0
 %        oa        AVOID 에서 VFH 가 LOS 방향을 몇 도 고쳤는가 [deg] (그래프·로그용)
-persistent th_prev w_prev
-if isempty(th_prev), th_prev = 0;  w_prev = 0; end
+persistent th_prev w_prev orb_on
+if isempty(th_prev), th_prev = 0;  w_prev = 0;  orb_on = false; end
+if gmode < 1.5 || gmode > 2.5, orb_on = false; end            % ORBIT 밖이면 다음 선회는 다시 진입부터
 Delta = prm(2);  Kpos = prm(3);  eg0 = prm(4)*pi/180;  eg1 = prm(5)*pi/180;
 R = prm(6);  kf = prm(7);  Dl = prm(8);  Rk = prm(9);
 fN0 = prm(10);  fN1 = prm(11);  fE0 = prm(12);  fE1 = prm(13);  fm = prm(14);
@@ -85,7 +88,12 @@ elseif gmode < 2.5
     dx = x - oc(1);  dy = y - oc(2);
     r  = max(hypot(dx, dy), 1e-3);
     th = atan2(dy, dx);
-    psi_cmd = wrapA(th + odir*(pi/2 + atan(kf*(r - R))));
+    ang = atan(kf*(r - R));                         % 원 쪽으로 꺾는 각 (밖 +, 안 −)
+    if ~orb_on && abs(wrapA(psi - (th + odir*pi/2))) < 25*pi/180
+        orb_on = true;                              % 배가 원의 접선 방향으로 돌아섬 — 진입 끝
+    end
+    if ~orb_on && numel(prm) >= 19, ang = min(ang, prm(19)*pi/180); end   % 진입하는 동안만 각 상한
+    psi_cmd = wrapA(th + odir*(pi/2 + ang));
     u_cmd = spd*max(0, cos(wrapA(psi_cmd - psi)));
     x_cmd = oc(1);  y_cmd = oc(2);
     th_prev = psi_cmd;

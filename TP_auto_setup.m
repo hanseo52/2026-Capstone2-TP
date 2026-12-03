@@ -68,7 +68,8 @@ percep_mode = 0;    % 0 = OpenCV 만 (기본) · 1 = VLM (가산 F2) · 2 = Open
                     %   1 · 2 는 VRX 에서 인지 노드가 DockLook 때만 VLM 을 부름 (WSL 에 GEMINI_API_KEY 필요)
                     %   VLM 이 vlm_wait 초 안에 답하지 않으면 OpenCV 표로 판정 — 본 임무는 멈추지 않음
 vlm_weight = 6;     % VLM 응답 한 번을 표 몇 장으로 칠지 (융합 때 OpenCV 표와 섞는 비율)
-vlm_wait   = 8;     % DockLook 에서 VLM 응답을 기다리는 최대 시간 [s]
+vlm_wait   = 12;    % DockLook 에서 첫 VLM 응답을 기다리는 최대 시간 [s] — 사진을 선수 북쪽 · 선회 잦아든 뒤(약 6.5 s) 찍어 답이 9~10 s 에 옴 (전 8)
+                    %   두 번째 답은 min(vlm_wait + 6, 14) s 까지 (DockLook 은 15 s 에 강제로 넘어감 — 그때 보류 중이면 가운데 베이로 감)
 
 %  도킹 명령 대기 — WP1 위치유지가 끝난 뒤 그 자리에 서서 도킹 표식 명령(/tp/cmd)을 기다림
 %    WSL 에서 :  bash cmd.sh 빨강 삼각      (또는  bash cmd.sh 1 1)
@@ -101,7 +102,7 @@ look_D    = 10.0;                        % 부표 몇 m 앞에서 색을 볼 것
 search_mode = 0;                         % ④ 탐색 — 0 = 부표 셋 모두 (채점, 기본) · 1 = buoy_tgt 색 부표 하나만 찾아 선회 (가산 · 시연)
 buoy_tgt    = 1;                         %   찾을 부표 색 (search_mode 1) — 1 빨강 · 2 초록 · 4 노랑
                                          %   색 판정은 percep_mode 를 따름 (1 · 2 면 SearchLook 에서 VLM 에 물음)
-orbit_R   = 5.5;   % 선회 반경 [m]
+orbit_R   = 4.5;   % 선회 반경 지령 [m] — 4.5 + 진입각 상한 30° + 당김 1.0 : 가제보 실제 반경 6.8 m · 선체–부표 최소 3.0 m (12-03, 전 5.5 · 0.5 : 7.8 m · 0.5 m)
 
 wp2_pts   = [-2.0 -28.0; -9.0 -22.5];    % 장애물 경계 북동 모서리(-8,-30)를 피해 들어감
 wp2_pt    = [-11.5 -22.5];       % WP2 위치유지점 (부표 (-14,-20) 에서 3.5 m)
@@ -139,7 +140,8 @@ Delta_tp  = 3.5;                 % LOS 전방주시거리 [m]
 K_pos     = 0.4;                 % HOLD 위치 오차 → 속도 지령 [1/s] (6주차)
 head_gate = [3 12];              % HOLD : 선수각 오차가 3° 안이면 그대로, 12° 넘으면 위치 지령 0
 
-orbit_k   = 0.5;                 % 선회 벡터필드 — 반경 오차에 얼마나 세게 끌어당길지 [1/m]
+orbit_k   = 1.0;                 % 선회 벡터필드 — 반경 오차에 얼마나 세게 끌어당길지 [1/m] (전 0.5)
+orbit_amax = 30;                 % 선회 진입 각 상한 [deg] — 원의 접선으로 돌아서기 전까지 원 쪽으로 꺾는 각을 이만큼으로 제한 (90 = 제한 없음)
 
 D_look    = 8.0;                 % VFH : 이 거리 안의 점만 본다 [m]
 R_keep    = 2.9;                 % VFH : 진행선에서 이만큼 옆까지 비어 있어야 한다 (반폭 1.23 + 1.67)
@@ -157,7 +159,7 @@ avoid_mode = 1;                  % 장애물 구간
                                  % 1 = 목표점(종료 게이트)만 주고 VFH
 avoid_alg  = 0;                  % 장애물 회피 방식 — 0 = VFH (직선 방향 37 개 · 띠 반폭 R_keep) · 1 = 호 다발 (선회율 21 개 · 3 초 · 직사각형 선체)
 arc_margin = 2.0;                % 호 다발 : 선체 가장자리에서 장애물까지 이만큼 떨어져야 그 호를 씀 [m]
-prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode; u_max; avoid_alg; arc_margin];
+prm_g = [Ts_tp; Delta_tp; K_pos; head_gate(:); orbit_R; orbit_k; D_look; R_keep; fence(:); avoid_mode; u_max; avoid_alg; arc_margin; orbit_amax];
 
 %% 5. 제어 — 5·6주차와 같은 게인
 Kp_psi = 400;   Kd_psi = 200;

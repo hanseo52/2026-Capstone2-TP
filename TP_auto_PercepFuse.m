@@ -9,15 +9,19 @@ function [bay_col, bay_shp, bay_n, buoy_col, rg] = TP_auto_PercepFuse(x, y, psi,
 %            0 OpenCV 만 (기본 — VLM 표는 보지도 않음)
 %            1 VLM    — VLM 표가 있으면 그것만. DockLook 에 들어와 vlm_wait 초가 지나도 없으면 OpenCV
 %            2 융합   — OpenCV 표 + VLM 표 (VLM 한 번 = vlm_weight 표). VLM 을 vlm_wait 초까지 기다림
+%            1 · 2 모두 VLM 답이 하나 왔으면 두 번째 답을 min(vlm_wait + 6, 14) 초까지 더 기다린 뒤 판정 (아래 VLM_MIN)
 %   부표 : 정면 ±문턱 안의 것만 그 부표로 본다 (옆에 보이는 다른 부표를 거름)
 %   거리 : 오래된 라이다 값은 "안 보임"(40 m)으로 바꾼다
 %   sfm  : 한 스텝 늦춘 Stateflow 상태 번호 (5 = DockLook) — VLM 을 기다린 시간을 잰다
 %   prm = [placard_N, 베이 동 셋, 베이 판정 폭, 부표 방위 문턱 deg, 라이다 만료 s,
 %          percep_mode, vlm_weight, vlm_wait s, Ts]
-persistent Cc Cs Vc Vs t5
+%   VLM 은 답을 VLM_MIN(2) 개 모은 뒤에 판정 — 답 하나(= vlm_weight 표)로 판정이 끝나면 첫 사진의 오독 하나가 그대로 결과가 됨
+%   (12-03 가제보 : 첫 사진에서 동쪽 끝 빨강 세모를 3/3 잘못 읽고 두 번째부터 맞음). 두 번째 답은 min(vlm_wait + 6, 14) 초까지 기다림
+persistent Cc Cs Vc Vs t5 nV
 if isempty(Cc)
-    Cc = zeros(3, 5);  Cs = zeros(3, 3);  Vc = zeros(3, 5);  Vs = zeros(3, 3);  t5 = 0;
+    Cc = zeros(3, 5);  Cs = zeros(3, 3);  Vc = zeros(3, 5);  Vs = zeros(3, 3);  t5 = 0;  nV = 0;
 end
+VLM_MIN = 2;
 pN = prm(1);  bays = prm(2:4);  bw = prm(5);  bth = prm(6);  tmo = prm(7);
 pm = round(prm(8));  vw = prm(9);  vwait = prm(10);  Ts = prm(11);
 
@@ -28,20 +32,21 @@ if pl_new > 0.5 && facing
 end
 if pm > 0 && vl_new > 0.5 && facing
     [Vc, Vs] = vote(Vc, Vs, vlm, vw, x, y, psi, pN, bays, bw);
+    nV = nV + 1;
 end
 
 if round(sfm) == 5, t5 = t5 + Ts; else, t5 = 0; end
 haveV = sum(Vc(:)) > 0;
+waitV = (~haveV && t5 < vwait) || (haveV && nV < VLM_MIN && t5 < min(vwait + 6, 14));   % VLM 답을 기다리는 중 — DockLook 15 s 강제 종료 전에 판정
 Uc = Cc;  Us = Cs;  hold_off = false;
 if pm == 1
     if haveV
         Uc = Vc;  Us = Vs;
-    elseif t5 < vwait
-        hold_off = true;                             % VLM 응답을 기다림 — 판정을 미룸
     end
+    if waitV, hold_off = true; end                   % VLM 응답을 기다림 — 판정을 미룸
 elseif pm == 2
     Uc = Cc + Vc;  Us = Cs + Vs;
-    if ~haveV && t5 < vwait, hold_off = true; end
+    if waitV, hold_off = true; end
 end
 
 bay_col = zeros(3, 1);  bay_shp = zeros(3, 1);  bay_n = zeros(3, 1);
