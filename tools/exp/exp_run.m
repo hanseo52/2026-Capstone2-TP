@@ -58,6 +58,12 @@ P.panel = cell2struct(cellfun(@(p) get_param(pb, p), [names {'v_gate','v_transit
 %% 4. 주행
 R.stage = '주행';
 evalin('base', 'TP_auto_setup; animate = 0;');
+if opts.record                                                 % 녹화 회차 : GCS 를 켜서 화면 위 오른쪽 1280 x 930 에 엶 (MATLAB 좌표는 왼쪽 아래 원점)
+    s0 = get(0, 'ScreenSize');
+    assignin('base', 'animate', 1);  assignin('base', 'gcs_outer', [s0(3) - 1280 + 1, s0(4) - 930 + 1, 1280, 930]);
+else
+    evalin('base', 'clear gcs_outer');
+end
 if isfield(opts, 'setcode') && ~isempty(opts.setcode), evalin('base', opts.setcode); P.setcode = opts.setcode; end   % 이번 회차만 바꾸는 설정 (시험용)
 P.sim_start = posixtime(datetime('now', 'TimeZone', 'local'));
 gz_out = [];  tic;
@@ -156,13 +162,20 @@ exportgraphics(fg, f, 'Resolution', 110);  close(fg);
 end
 
 function r = rec_start(out, WTP)
-%  화면 녹화 — RViz · rqt(인식 그림) 를 띄우고 가제보 시점이 배를 따라가게 한 뒤(exp_rec_gui.sh),
-%  가장 큰 모니터를 검은 창으로 덮고(exp_rec_backdrop) 세 창을 그 위에 나란히 놓아(exp_rec_layout) 그 모니터 영역만 녹화
-[~, g] = system(['wsl.exe -e bash "' WTP '/tools/exp/exp_rec_gui.sh"']);
-r.gui = strtrim(g);
-pause(6);
+%  완주 녹화 (가장 큰 모니터) — 위 왼쪽 가제보 · 위 오른쪽 GCS · 가운데 아래 rqt(인식 그림 /tp/vision_image), 빈 곳은 검은 배경
+%   1) exp_rec_gui.sh norviz : rqt 를 띄우고 가제보 시점이 배를 따라가게 함 (RViz 는 녹화 안 함)
+%   2) exp_xresize.py : 가제보 · rqt 크기는 WSL(X) 쪽에서 맞춤 — Windows 쪽에서 바꾸면 창이 멈춤
+%   3) exp_xclick.py : 가제보 오른쪽 패널 셋(Component inspector · Entity tree · View Angle) 의 X 를 눌러 닫음
+%   4) 검은 배경(exp_rec_backdrop) → 가제보 · rqt 배치(exp_rec_layout2) → 주행 시작 때 뜨는 GCS 를 맨 위로(exp_rec_gcswatch)
+%   GCS 위치 · 크기는 MATLAB 이 base 의 gcs_outer 로 정함 (아래 주행 단계에서 넣음)
+XW = [WTP '/tools/exp'];
+[~, g] = system(['wsl.exe -e bash "' XW '/exp_rec_gui.sh" norviz']);
+pause(5);
+[~, z] = system(['wsl.exe -e bash -c "cd ''' XW ''' && python3 exp_xresize.py ''Gazebo Sim'' 1204 833; ' ...
+                 'python3 exp_xresize.py rqt_image_view__ImageView 984 365; sleep 2; python3 exp_xclick.py ''Gazebo Sim'' 1162 71 3"']);
+r.gui = strtrim([g newline z]);
 X = fullfile(fileparts(mfilename('fullpath')));
-for nm = {'exp_rec_backdrop.ps1', 'exp_rec_layout.ps1'}                 % PowerShell 5.1 용 BOM 붙은 사본 (경로의 [26-2] 도 피함)
+for nm = {'exp_rec_backdrop.ps1', 'exp_rec_layout2.ps1', 'exp_rec_gcswatch.ps1'}   % PowerShell 5.1 용 BOM 붙은 사본 (경로의 [26-2] 도 피함)
     fid = fopen(fullfile(X, nm{1}), 'r');  b = fread(fid, inf, '*uint8').';  fclose(fid);   % 바이트 그대로 (fileread 는 한글을 다시 인코딩해 깨뜨림)
     if numel(b) < 3 || ~isequal(b(1:3), uint8([239 187 191])), b = [uint8([239 187 191]) b]; end
     fid = fopen(fullfile(tempdir, nm{1}), 'w');  fwrite(fid, b, 'uint8');  fclose(fid);
@@ -170,8 +183,10 @@ end
 r.bstop = fullfile(tempdir, 'exp_rec_backdrop.stop');  if exist(r.bstop, 'file'), delete(r.bstop); end
 system(sprintf('start "" /B powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%s" -Stop "%s"', ...
        fullfile(tempdir, 'exp_rec_backdrop.ps1'), r.bstop));
+system(sprintf('start "" /B powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%s" -Stop "%s"', ...
+       fullfile(tempdir, 'exp_rec_gcswatch.ps1'), r.bstop));      % 같은 Stop 파일로 함께 끝남
 pause(3);
-[~, L] = system(sprintf('powershell -NoProfile -ExecutionPolicy Bypass -File "%s"', fullfile(tempdir, 'exp_rec_layout.ps1')));
+[~, L] = system(sprintf('powershell -NoProfile -ExecutionPolicy Bypass -File "%s"', fullfile(tempdir, 'exp_rec_layout2.ps1')));
 r.layout = strtrim(L);
 a = regexp(L, 'AREA (\d+) (\d+) (\d+) (\d+)', 'tokens', 'once');  a = str2double(a);
 ff = dir(fullfile(getenv('LOCALAPPDATA'), 'Microsoft', 'WinGet', 'Packages', 'Gyan.FFmpeg*', '**', 'ffmpeg.exe'));

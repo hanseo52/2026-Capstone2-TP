@@ -96,6 +96,8 @@ scr = get(0, 'ScreenSize');
 w = min(1500, scr(3) - 60);   h = min(880, scr(4) - 120);
 G.fig = figure('Name', '해양누리공원 GCS — 자율주행 (모니터링 전용)', 'NumberTitle', 'off', ...
                'Tag', 'TP_auto_gcs', 'Color', 'w', 'Position', [scr(3) - w - 20, 60, w, h]);
+go = B('gcs_outer', []);                          % 녹화용 — base 에 gcs_outer = [x y 폭 높이] (OuterPosition, 픽셀) 를 두면 그 자리 · 크기로 엶
+if numel(go) == 4, set(G.fig, 'Units', 'pixels', 'OuterPosition', go); end
 
 % --- 위성지도 ---
 G.gx = geoaxes(G.fig, 'Position', [0.06 0.30 0.45 0.65]);
