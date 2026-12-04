@@ -17,9 +17,8 @@ bonus/vlm/data/
 # 빌드할 때 덮어쓰기 전 모델 백업 (build_tp_auto)
 backup/
 
-# 가제보 반복 실험 — 회차 폴더(영상 · MAT · 로그, 1 GB 넘음)는 넣지 않음. 보고서 · 요약표(exp_runs/*.md · *.csv)는 넣음
-exp_runs/*/
-exp_runs/summary.mat
+# 가제보 반복 실험 결과(영상 · MAT · 로그 · 보고서 · 요약표)는 저장소에 넣지 않음
+exp_runs/
 run_gz.mat
 *.slx.original
 bonus/vlm/data_buoy/
