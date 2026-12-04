@@ -5,7 +5,7 @@ source /opt/ros/humble/setup.bash >/dev/null 2>&1
 export ROS_DOMAIN_ID=7 GZ_PARTITION="${GZ_PARTITION:-hy1}"
 export DISPLAY="${DISPLAY:-:0}"
 cd "$HERE"
-setsid rviz2 -d "$HERE/world/tp.rviz" > /tmp/exp_rviz.log 2>&1 < /dev/null &
+[ "$1" = "norviz" ] || setsid rviz2 -d "$HERE/world/tp.rviz" > /tmp/exp_rviz.log 2>&1 < /dev/null &
 setsid ros2 run rqt_image_view rqt_image_view /tp/vision_image > /tmp/exp_rqt.log 2>&1 < /dev/null &
 sleep 3
 F=$(gz service -l 2>/dev/null | grep -E '/gui/follow$' | head -1)

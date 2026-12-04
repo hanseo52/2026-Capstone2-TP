@@ -68,8 +68,8 @@ percep_mode = 0;    % 0 = OpenCV 만 (기본) · 1 = VLM (가산 F2) · 2 = Open
                     %   1 · 2 는 VRX 에서 인지 노드가 DockLook 때만 VLM 을 부름 (WSL 에 GEMINI_API_KEY 필요)
                     %   VLM 이 vlm_wait 초 안에 답하지 않으면 OpenCV 표로 판정 — 본 임무는 멈추지 않음
 vlm_weight = 6;     % VLM 응답 한 번을 표 몇 장으로 칠지 (융합 때 OpenCV 표와 섞는 비율)
-vlm_wait   = 12;    % DockLook 에서 첫 VLM 응답을 기다리는 최대 시간 [s] — 사진을 선수 북쪽 · 선회 잦아든 뒤(약 6.5 s) 찍어 답이 9~10 s 에 옴 (전 8)
-                    %   두 번째 답은 min(vlm_wait + 6, 14) s 까지 (DockLook 은 15 s 에 강제로 넘어감 — 그때 보류 중이면 가운데 베이로 감)
+vlm_wait   = 18;    % DockLook 에서 첫 VLM 응답을 기다리는 최대 시간 [s] — 사진을 선수 북쪽 · 선회 잦아든 뒤(약 7 s) 찍고 답이 2 ~ 8.5 s 걸림 (전 8 → 12 → 18)
+                    %   두 번째 답은 min(vlm_wait + 6, 24) s 까지 (DockLook 은 25 s 에 강제로 넘어감 — 그때 보류 중이면 가운데 베이로 감)
 
 %  도킹 명령 대기 — WP1 위치유지가 끝난 뒤 그 자리에 서서 도킹 표식 명령(/tp/cmd)을 기다림
 %    WSL 에서 :  bash cmd.sh 빨강 삼각      (또는  bash cmd.sh 1 1)

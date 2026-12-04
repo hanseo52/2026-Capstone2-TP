@@ -74,12 +74,16 @@ stairs(a(1), t, sm, 'Color', [.55 .1 .55], 'LineWidth', 1.4);
 if ~isempty(names), set(a(1), 'YTick', 0:numel(names)-1, 'YTickLabel', names, 'FontSize', 7); end
 ylim(a(1), [-0.5 18.5]);  title(a(1), 'Stateflow 상태 (C1)');
 wr = @(p) cut(atan2(sin(p), cos(p))*180/pi);
-plot(a(2), t, wr(D(:,18)), 'k--', t, wr(D(:,3)), 'r-');  title(a(2), 'D4 선수각 [deg] — 점선 지령');
+plot(a(2), t, wr(D(:,18)), 'k--', t, wr(D(:,3)), 'r-');  title(a(2), 'D4 선수각 [deg]   (wrap ±180°)');
+legend(a(2), {'\psi_{cmd} 지령', '\psi 실제'}, 'Location', 'northwest', 'FontSize', 7);
 plot(a(3), t, D(:,19), 'k--', t, D(:,4), 'r-');         title(a(3), 'D5 전진속도 u [m/s]');
-plot(a(4), t, D(:,20), 'k--', t, D(:,5), 'Color', [0 .6 .3]);  title(a(4), 'D6 횡속도 v [m/s]');
+legend(a(3), {'u_{cmd} 지령', 'u 실제'}, 'Location', 'northwest', 'FontSize', 7);
+plot(a(4), t, D(:,20), 'k--');  plot(a(4), t, D(:,5), '-', 'Color', [0 .6 .3]);  title(a(4), 'D6 횡속도 v [m/s]');
+legend(a(4), {'v_{cmd} 지령', 'v 실제'}, 'Location', 'northwest', 'FontSize', 7);
 plot(a(5), t, D(:,21), '--', 'Color', [.1 .3 .85]);  plot(a(5), t, D(:,1), '-', 'Color', [.1 .3 .85]);
 plot(a(5), t, D(:,22), '--', 'Color', [0 .55 .5]);   plot(a(5), t, D(:,2), '-', 'Color', [0 .55 .5]);
-title(a(5), 'D7 위치 [m] — 파랑 북 x · 청록 동 y');  xlabel(a(5), '시간 [s]');
+legend(a(5), {'x_{cmd} 지령', 'x 북', 'y_{cmd} 지령', 'y 동'}, 'Location', 'northwest', 'FontSize', 7, 'NumColumns', 2);
+title(a(5), 'D7 위치 [m] — 북 x · 동 y');  xlabel(a(5), '시간 [s]');
 set(a(2), 'YLim', [-200 200], 'YTick', -180:90:180);
 linkaxes(a, 'x');  xlim(a(1), [t(1) t(end)]);
 if nargin >= 2 && ~isempty(png), exportgraphics(f, png, 'Resolution', 110); end

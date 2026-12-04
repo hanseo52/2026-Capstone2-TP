@@ -151,7 +151,7 @@ title(G.gx, '노랑 항적 · 하늘색 선체 · 빨강 선수 방향 · 자홍
 G.skip = B('dock_skip', 0) > 0.5;
 
 % --- 오른쪽 그래프 넷 : 지령(점선) vs 실제(실선) ---
-ttl = {'D4 선수각 [deg] — \psi_{cmd} (점선) vs \psi', 'D5 전진속도 u [m/s] — u_{cmd} vs u', ...
+ttl = {'D4 선수각 [deg] — \psi_{cmd} (점선) vs \psi   (wrap ±180°)', 'D5 전진속도 u [m/s] — u_{cmd} vs u', ...
        'D6 횡속도 v [m/s] — v_{cmd} vs v', 'D7 위치 [m] — 북 x · 동 y,  지령 vs 실제'};
 yb = [0.775 0.545 0.315 0.075];
 for k = 1:4
@@ -170,6 +170,9 @@ G.hXc = plot(G.ax(4), NaN, NaN, '--', 'Color', [0.11 0.31 0.85], 'LineWidth', 1.
 G.hX  = plot(G.ax(4), NaN, NaN, '-',  'Color', [0.11 0.31 0.85], 'LineWidth', 1.5);
 G.hYc = plot(G.ax(4), NaN, NaN, '--', 'Color', [0.05 0.58 0.53], 'LineWidth', 1.1);
 G.hY  = plot(G.ax(4), NaN, NaN, '-',  'Color', [0.05 0.58 0.53], 'LineWidth', 1.5);
+legend(G.ax(1), [G.hPc G.hP], {'\psi_{cmd} 지령', '\psi 실제'}, 'Location', 'northwest', 'FontSize', 8);
+legend(G.ax(2), [G.hUc G.hU], {'u_{cmd} 지령', 'u 실제'}, 'Location', 'northwest', 'FontSize', 8);
+legend(G.ax(3), [G.hVc G.hV], {'v_{cmd} 지령', 'v 실제'}, 'Location', 'northwest', 'FontSize', 8);
 legend(G.ax(4), {'x_{cmd}', 'x 북', 'y_{cmd}', 'y 동'}, 'Location', 'northwest', 'FontSize', 8);
 set(G.ax(1), 'YLim', [-200 200], 'YTick', -180:90:180);
 
@@ -328,10 +331,18 @@ function a = wrapd(a), a = atan2(sin(a), cos(a))*180/pi; end
 function s = ifelse(c, a, b), if c, s = a; else, s = b; end, end
 
 function pad_y(ax, D, step)
-lo = min(D(:));  hi = max(D(:));
+%  y 축 = 지금 화면(x 범위) 안에 그려진 모든 선의 최솟값 ~ 최댓값 + 위아래 여유 10 % (최소 step/2) — 선이 잘리지 않게
+%  D 는 예비 (선이 아직 없을 때)
+xl = get(ax, 'XLim');  v = [];
+for h = findobj(ax, 'Type', 'line')'
+    x = get(h, 'XData');  y = get(h, 'YData');
+    v = [v, y(x >= xl(1) & x <= xl(2))]; %#ok<AGROW>
+end
+if isempty(v), v = D(:)'; end
+lo = min(v);  hi = max(v);
 if ~isfinite(lo) || ~isfinite(hi), return; end
-yl = [step*floor((lo - 0.05*step)/step), step*ceil((hi + 0.05*step)/step)];
-if yl(2) <= yl(1), yl(2) = yl(1) + step; end
+m = max(0.1*(hi - lo), step/2);
+yl = [lo - m, hi + m];
 if ~isequal(get(ax, 'YLim'), yl), set(ax, 'YLim', yl); end
 end
 

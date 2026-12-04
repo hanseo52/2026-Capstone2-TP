@@ -24,7 +24,7 @@ mkdata(ch, {'cv'}, 'Local', '3');
 mkdata(ch, {'Ts_tp','gate_pts','wp1_pt','dock_look_pre','dock_look','dock_tgt', ...
             'dock_bays','dock_N0','dock_N1','dock_exit','buoy_pts','buoy_def_dir','look_D', ...
             'wp2_pts','wp2_pt','obs_pts','goal_pt','hold_T','v_gate','v_transit','v_orbit','v_obs', ...
-            'dock_skip','start_at','wait_cmd','cmd_timeout','avoid_mode','search_mode','buoy_tgt'}, ...
+            'dock_skip','start_at','wait_cmd','cmd_timeout','avoid_mode','search_mode','buoy_tgt','percep_mode'}, ...
        'Parameter', '');
 
 H = @(R) sprintf('du: dwell = holdTick(dwell, p1, x, y, u, v, psi, psi_h, %g, Ts_tp);', R);
@@ -125,7 +125,8 @@ T = {
  'CmdWait','DOCK',         '[cw >= cmd_timeout]{p0 = p1;}', 4   % 명령이 안 오면 dock_tgt 그대로
  'DockLookGo','DockLook',  '[passedPt(p0, p1, x, y, 1.5)]{p0 = p1;}', 1
  'DockLook','DockGo',      '[dwell >= 2 && sum(bay_n) >= 6]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 1
- 'DockLook','DockGo',      '[after(15, sec)]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 2
+ 'DockLook','DockGo',      '[percep_mode < 0.5 && after(15, sec)]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 2   % OpenCV — 늘 이 시간 초과로 판정 (dwell 2 s 가 늦게 참)
+ 'DockLook','DockGo',      '[after(25, sec)]{dock_e = pickBay(bay_col, bay_shp, bay_n, tgt, dock_bays);}', 3   % VLM — 답 2 개 기다림 (12-03, tools/patch_docklook)
  'DockGo','DockAlign',     '[dwell >= 0.5]', 1
  'DockAlign','DockIn',     '[dwell >= 2]', 1
  'DockIn','DockOut',       '[dwell >= 5]', 1
