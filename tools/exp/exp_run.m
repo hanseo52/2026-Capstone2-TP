@@ -57,7 +57,7 @@ P.panel = cell2struct(cellfun(@(p) get_param(pb, p), [names {'v_gate','v_transit
 
 %% 4. 주행
 R.stage = '주행';
-evalin('base', 'TP_auto_setup; animate = 0;');
+evalin('base', 'setup; animate = 0;');
 if opts.record                                                 % 녹화 회차 : GCS 를 켜서 화면 위 오른쪽 1280 x 930 에 엶 (MATLAB 좌표는 왼쪽 아래 원점)
     s0 = get(0, 'ScreenSize');
     assignin('base', 'animate', 1);  assignin('base', 'gcs_outer', [s0(3) - 1280 + 1, s0(4) - 930 + 1, 1280, 930]);
@@ -172,7 +172,7 @@ XW = [WTP '/tools/exp'];
 [~, g] = system(['wsl.exe -e bash "' XW '/exp_rec_gui.sh" norviz']);
 pause(5);
 [~, z] = system(['wsl.exe -e bash -c "cd ''' XW ''' && python3 exp_xresize.py ''Gazebo Sim'' 1204 833; ' ...
-                 'python3 exp_xresize.py rqt_image_view__ImageView 984 365; sleep 2; python3 exp_xclick.py ''Gazebo Sim'' 1162 71 3"']);
+                 'python3 exp_xresize.py rqt_image_view__ImageView 984 365; sleep 2; python3 exp_xclick.py ''Gazebo Sim'' 1162 71 5"']);
 r.gui = strtrim([g newline z]);
 X = fullfile(fileparts(mfilename('fullpath')));
 for nm = {'exp_rec_backdrop.ps1', 'exp_rec_layout2.ps1', 'exp_rec_gcswatch.ps1'}   % PowerShell 5.1 용 BOM 붙은 사본 (경로의 [26-2] 도 피함)

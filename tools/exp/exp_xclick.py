@@ -16,5 +16,5 @@ d = ctypes.c_void_p(X.XOpenDisplay(None))
 for i in range(n):
     T.XTestFakeMotionEvent(d, -1, ax + cx, ay + cy, 0);  X.XFlush(d);  time.sleep(0.25)
     T.XTestFakeButtonEvent(d, 1, 1, 0);  X.XFlush(d);  time.sleep(0.08)
-    T.XTestFakeButtonEvent(d, 1, 0, 0);  X.XFlush(d);  time.sleep(0.9)
+    T.XTestFakeButtonEvent(d, 1, 0, 0);  X.XFlush(d);  time.sleep(1.6)
 print('OK', pat, ax + cx, ay + cy, n)

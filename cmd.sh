@@ -9,7 +9,7 @@
 #   모양 1 네모(사각) · 2 원(동그라미) · 3 삼각(세모)
 #   월드의 베이 : 서 파랑 네모 1 1 · 가운데 초록 원 2 2 · 동 빨강 세모 3 3
 #
-#   Simulink 는 TP_auto_setup.m 의 wait_cmd = 1 일 때만 이 명령을 기다린다 (CmdWait 상태).
+#   Simulink 는 setup.m 의 wait_cmd = 1 일 때만 이 명령을 기다린다 (CmdWait 상태).
 #   기다리는 동안 안 오면 cmd_timeout 초 뒤 dock_tgt 로 간다. 잘못된 값은 무시하고 계속 기다린다.
 #   나중에 음성·LLM 이 같은 토픽(/tp/cmd, std_msgs/Float64MultiArray [색 모양])을 내면 그대로 이어진다.
 

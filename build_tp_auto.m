@@ -14,7 +14,7 @@ function build_tp_auto()
 here = fileparts(mfilename('fullpath'));
 src  = fullfile(here, 'base');
 addpath(here);  addpath(fullfile(here, 'tools'));
-evalin('base', 'TP_auto_setup');
+evalin('base', 'setup');
 load_system('ros2lib');
 
 for kind = {'offline', 'vrx'}
@@ -77,7 +77,7 @@ nt = find_system(m, 'SearchDepth', 1, 'FindAll', 'on', 'Type', 'annotation');
 txt = ['텀프로젝트 — 자율 종합임무 (TP_auto)' newline newline ...
        'Perception → Mission(Stateflow) → Guidance → Control → Allocation → 추진기 셋' newline ...
        'Mission 의 차트 하나가 출발선부터 종료 게이트까지 전 구간을 돌린다. 끝나면 모델이 선다.' newline ...
-       '먼저 TP_auto_setup 을 한 번 실행해 둔다 (값을 고쳤으면 다시 한 번). Run 은 setup 을 다시 돌리지 않는다.'];
+       '먼저 setup 을 한 번 실행해 둔다 (값을 고쳤으면 다시 한 번). Run 은 setup 을 다시 돌리지 않는다.'];
 if is_vrx
     txt = [txt newline 'Run 전에 WSL 에서 ~/TP_auto/run_all.sh (가제보 + 인지 노드).'];
 end

@@ -8,7 +8,7 @@ function build_tp_auto_chart(sys)
 %   판단 둘이 차트 안에 있음
 %     pickBay   지정 표식 [색 모양] 과 같은 베이를 고름 (모양이 갈리지 않으면 색만으로)
 %     colorDir  부표 색 → 선회 방향 (빨강·초록 +1 우현선회 · 노랑 -1 좌현선회, 규정 5.2(6))
-%   상태 이름과 번호는 TP_auto_setup.m 의 sf_names 와 같은 순서임
+%   상태 이름과 번호는 setup.m 의 sf_names 와 같은 순서임
 
 ch = add_chart(sys);
 mkdata(ch, {'x','y','psi','u','v','valid'}, 'Input', '1');

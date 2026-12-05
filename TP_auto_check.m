@@ -17,7 +17,7 @@ is_vrx = strcmpi(what, 'vrx');
 if nargin < 2
     load_system(fullfile(here, [m '.slx']));
     if ~evalin('base', 'exist(''prm_g'', ''var'')')
-        evalin('base', 'TP_auto_setup');           % 한 번도 안 돌렸으면 한 번
+        evalin('base', 'setup');           % 한 번도 안 돌렸으면 한 번
     end
     si = Simulink.SimulationInput(m);
     if ~is_vrx                                     % 오프라인은 GCS 없이 빨리 — 끝나면 animate 를 되돌림

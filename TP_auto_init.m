@@ -2,7 +2,7 @@ function TP_auto_init(mdl)
 %TP_AUTO_INIT  자율주행 모델의 InitFcn — Run 만 누르면 되게 한다
 %
 %   1. 경로        이 폴더만
-%   2. 설정        **돌리지 않는다** — TP_auto_setup 을 한 번 실행해 둔 값을 그대로 씀.
+%   2. 설정        **돌리지 않는다** — setup 을 한 번 실행해 둔 값을 그대로 씀.
 %                  변수가 아예 없을 때(MATLAB 을 막 켰을 때)만 한 번 대신 돌려 준다
 %   3. VRX 준비    (`*_vrx` 만) ROS 2 서버 고장 검사 · Domain ID · 토픽 확인 · RTF → 페이싱 · 배 풀기
 %   4. GCS         TP_auto_gcs 창을 첫 스텝 전에 세움
@@ -12,8 +12,8 @@ here = fileparts(get_param(mdl, 'FileName'));
 addpath(here);
 
 if ~evalin('base', 'exist(''prm_g'', ''var'') && exist(''Ts_tp'', ''var'')')
-    fprintf('[%s] 설정 변수가 없어 TP_auto_setup 을 한 번 돌린다\n', mdl);
-    evalin('base', 'TP_auto_setup');
+    fprintf('[%s] 설정 변수가 없어 setup 을 한 번 돌린다\n', mdl);
+    evalin('base', 'setup');
 end
 TP_auto_panel(mdl, 'apply');                       % 맨 위 '설정판' 값을 setup 값 위에 씌움 (판이 없으면 아무것도 안 함)
 B = @(v) evalin('base', v);

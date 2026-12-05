@@ -5,7 +5,7 @@ function TP_auto_panel(mdl, act)
 %   TP_auto_panel(mdl, 'apply')   판의 값 → base 변수 (TP_auto_init 이 부름)
 %   TP_auto_panel(mdl, 'load')    base 변수(setup 값) → 판  ('setup 값 불러오기' 단추)
 %
-%   판에 없는 값은 그대로 TP_auto_setup.m 에서 온다. '이 판의 값 사용' 을 끄면 setup 값만 씀
+%   판에 없는 값은 그대로 setup.m 에서 온다. '이 판의 값 사용' 을 끄면 setup 값만 씀
 mdl = char(mdl);
 blk = [mdl '/설정판'];
 if getSimulinkBlockHandle(blk) <= 0, return; end
@@ -50,7 +50,7 @@ switch act
             fprintf('            탐색 — %s 부표 하나만 찾아 선회 (가산 · 시연)\n', bn{min(max(v.buoy_tgt, 1), 4)});
         end
     case 'load'
-        if ~evalin('base', 'exist(''prm_g'', ''var'')'), evalin('base', 'TP_auto_setup'); end
+        if ~evalin('base', 'exist(''prm_g'', ''var'')'), evalin('base', 'setup'); end
         dt = B('dock_tgt');
         po = @(p, k) set_param(blk, p, opt(blk, p, k));
         po('dock_col', dt(1));  po('dock_shp', dt(2));
