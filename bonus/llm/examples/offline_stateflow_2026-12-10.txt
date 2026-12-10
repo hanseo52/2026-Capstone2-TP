@@ -1,0 +1,19 @@
+== 1) 패치 전
+TP_auto_offline : LLM 패치 — Parameter 3 · 함수 새 3 / 고침 4 · 전이 글 4 · 새 전이 546>549#4@543
+TP_auto_offline : 설정판에 LLM 칸 더함
+== 1) 패치 뒤 (공식값)
+   default   log_tp 같음 1
+   search1   log_tp 같음 1
+   waitcmd   log_tp 같음 1
+   dockskip  log_tp 같음 1
+   gate2     log_tp 같음 1
+   vlm       log_tp 같음 1
+== 2) LLM 연결
+   L1_red_yellowCCW     PASS  도킹 8.6 (기대 8.6) · 선회 [0 0 -1] (기대 [0 0 -1]) · DockLook 15 s · 끝 18 · 364 s
+   L2_blueTri_none      PASS  도킹 NaN (기대 NaN) · 선회 [1 1 -1] (기대 [1 1 -1]) · DockLook 35 s · 끝 18 · 366 s
+   L4_dirs_mixed        PASS  도킹 0 (기대 0) · 선회 [1 -1 1] (기대 [1 -1 1]) · DockLook 15 s · 끝 18 · 411 s
+   L5_redTri            PASS  도킹 8.6 (기대 8.6) · 선회 [0 1 1] (기대 [0 1 1]) · DockLook 15 s · 끝 18 · 385 s
+   L6_skip_dock_none    PASS  도킹 NaN (기대 NaN) · 선회 [0 0 0] (기대 [0 0 0]) · DockLook 0 s · 끝 18 · 231 s
+   L3_red_two           PASS  도킹 NaN (기대 NaN) · 선회 [1 1 -1] (기대 [1 1 -1]) · DockLook 35 s · 끝 18 · 366 s
+   L3b_official         PASS  도킹 -8.6 (기대 -8.6) · 선회 [1 1 -1] (기대 [1 1 -1]) · DockLook 15 s · 끝 18 · 404 s
+== 끝 — 모델 저장 안 함 (닫음)

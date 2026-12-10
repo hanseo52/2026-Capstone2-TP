@@ -84,12 +84,15 @@ if skip
     fprintf('  A4 · B3 도킹 — 건너뜀 (dock_skip = 1)\n');
 elseif ~any(sm >= 6 & sm <= 10)
     fprintf('  A4 · B3 도킹 — 도킹 상태(6~10)에 들어가지 않음 (설정판 도킹 건너뜀이었거나 그 전에 끝남)  ** 실패 **\n');
+elseif evalin('base', 'exist(''llm_on'', ''var'') && llm_on > 0.5') && ~any(sm >= 6 & sm <= 9)
+    fprintf('  A4 · B3 도킹 — [LLM] 지정 표식 [%d %d] 후보를 하나로 못 정해 DockLook 에서 기다린 뒤 건너뜀 (안전 대기)\n', B('dock_tgt'));
 else
 tgt = B('dock_tgt');  bays = B('dock_bays');
 if size(D, 2) >= 30 && D(end, 29) >= 1, tgt = D(end, 29:30); end    % 명령으로 바뀌었으면 그 표식이 정답
 truth = [1 1; 2 2; 3 3];                                   % 월드 : 서 파랑 네모 · 가운데 초록 원 · 동 빨강 세모
 de = D(find(sm >= 6 & sm <= 10, 1), 24);              % 도킹 상태(6~10)에서 — 19(CmdWait) 는 판정 전
-want = bays(ismember(truth, tgt, 'rows'));
+want = bays(truth(:, 1) == tgt(1) & (tgt(2) < 0.5 | truth(:, 2) == tgt(2)));   % 모양 0 = 미지정 (LLM) → 색만
+if numel(want) ~= 1, want = NaN; end                      % 월드에 없거나 둘 이상 — 맞출 베이 없음
 fprintf('  A4 지정 표식 [색 %d 모양 %d] → 고른 베이 동 %+.1f (정답 %+.1f)  %s\n', tgt, de, want, tf(abs(de - want) < 0.1));
 inbay = x > 22.5 + 1.23 & abs(y - de) < 4 - 2.45;
 fprintf('  A4 베이 안 정지 최장 %.1f s  %s\n', longest(inbay & U <= 0.1, t), tf(longest(inbay & U <= 0.1, t) >= 2));
@@ -112,6 +115,18 @@ for n = 1:min(3, numel(ob))
             turn, min(hypot(x(s) - bp(k,1), y(s) - bp(k,2))), tf(good && D(s(1), 27) == code(k)));
 end
 if numel(ob) < 3, fprintf('  A5 선회한 부표 %d 개 (채점은 셋 — 탐색 방식 1 이면 하나가 정상)\n', numel(ob)); end
+if evalin('base', 'exist(''llm_on'', ''var'') && llm_on > 0.5')     % LLM 사용자 지정 미션 — 공식 채점과 따로 봄
+    on = B('orbit_on');  dr = B('orbit_dir');  got = zeros(1, 3);
+    for n = 1:numel(ob)
+        s = ob(n):oe(n);
+        [~, k] = min(hypot(mean(x(s)) - bp(:,1), mean(y(s)) - bp(:,2)));
+        a = unwrap(atan2(y(s) - bp(k,2), x(s) - bp(k,1)));  turn = (a(end) - a(1))*180/pi;
+        if abs(turn) >= 360, got(k) = sign(turn); end
+    end
+    cid = '';  if evalin('base', 'exist(''llm_cmd_id'', ''var'')'), cid = B('llm_cmd_id'); end
+    fprintf('  [LLM %s] 지시 : 부표 [빨 초 노] 돎 %s · 방향 %s → 실제 %s  %s\n', cid, mat2str(on), ...
+            mat2str(dr), mat2str(got), tf(isequal(got, on.*dr)));
+end
 
 %% A6 장애물 — 경계선 · 장애물까지의 최소 거리
 av = sm == 16 | sm == 17;

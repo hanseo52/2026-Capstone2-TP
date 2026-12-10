@@ -1,0 +1,101 @@
+TP_auto_offline : LLM 패치 — Parameter 3 · 함수 새 3 / 고침 4 · 전이 글 4 · 새 전이 130>133#4@127
+TP_auto_offline : 설정판에 LLM 칸 더함
+
+######## 지시 1 : 빨간색 표지판이 있는 베이에 도킹하고, 노란색 부표에서만 반시계 방향으로 한 바퀴 회전해.
+[TP_auto_offline] LLM 해석 중 … (WSL · 한 번만)
+[LLM 미션 설정]
+
+도킹
+- 목표 표지판 : 빨강 (모양 미지정)
+- 카메라(OpenCV / VLM) 후보 확인 뒤 실제 베이 선택. 후보 0 · 2 개 이상이면 멈춰 대기 (cmd.sh)
+
+부표 선회
+- 빨강 : 건너뜀
+- 초록 : 건너뜀
+- 노랑 : 반시계 방향 1 회
+
+모드
+- 사용자 지정 미션
+
+주의 — 공식 규칙과 다름
+- 빨강 부표 건너뜀 → A5 빨강 3 점 없음
+- 초록 부표 건너뜀 → A5 초록 3 점 없음
+- B2 (3 색 선회 전부) 4 점 없음
+[TP_auto_offline] LLM 설정 적용 (20261210_143153_856bc2) — 표식 [3 0] · 도킹 건너뜀 0 · 부표 [0 0 1] · 방향 [+1 +1 -1]
+   LLM ok · 0.84 s (WSL 포함 3.4 s) · 적용 1
+  Stateflow 상태 전이 :
+===== TP_auto_offline — 363.9 s 주행, 마지막 상태 Finish =====
+  상태 전이 22 번 : Wait Gate WP1Go WP1Hold DockLookGo DockLook DockGo DockAlign DockIn DockOut DockExit SearchGo SearchLook SearchGo SearchLook SearchGo SearchLook SearchOrbit WP2Go WP2Hold Avoid Goal Finish 
+  C1 전이가 임무 사슬 순서와 같음 ** 실패 **
+  A4 지정 표식 [색 3 모양 0] → 고른 베이 동 +8.6 (정답 +8.6)  OK
+  A4 베이 안 정지 최장 5.2 s  OK
+  A5 노랑  읽은 색 4 (정답 4)   -435°  최소거리 4.9 m  OK
+  A5 선회한 부표 1 개 (채점은 셋 — 탐색 방식 1 이면 하나가 정상)
+  [LLM 20261210_143153_856bc2] 지시 : 부표 [빨 초 노] 돎 [0 0 1] · 방향 [1 1 -1] → 실제 [0 0 -1]  OK
+
+######## 지시 2 : 파란색 표지판이 있는 베이에 도킹하고, 노란색과 초록색 부표를 시계 방향으로 각각 한 바퀴 돌아.
+[TP_auto_offline] LLM 해석 중 … (WSL · 한 번만)
+[LLM 미션 설정]
+
+도킹
+- 목표 표지판 : 파랑 (모양 미지정)
+- 카메라(OpenCV / VLM) 후보 확인 뒤 실제 베이 선택. 후보 0 · 2 개 이상이면 멈춰 대기 (cmd.sh)
+
+부표 선회
+- 빨강 : 건너뜀
+- 초록 : 시계 방향 1 회
+- 노랑 : 시계 방향 1 회
+
+모드
+- 사용자 지정 미션
+
+주의 — 공식 규칙과 다름
+- 빨강 부표 건너뜀 → A5 빨강 3 점 없음
+- 노랑 부표 시계 방향 (공식 반시계) → A5 노랑 방향 1 점 없음
+- B2 (3 색 선회 전부) 4 점 없음
+[TP_auto_offline] LLM 설정 적용 (20261210_143207_9f53b0) — 표식 [1 0] · 도킹 건너뜀 0 · 부표 [0 1 1] · 방향 [+1 +1 +1]
+   LLM ok · 0.82 s (WSL 포함 1.3 s) · 적용 1
+  Stateflow 상태 전이 :
+===== TP_auto_offline — 372.9 s 주행, 마지막 상태 Finish =====
+  상태 전이 23 번 : Wait Gate WP1Go WP1Hold DockLookGo DockLook DockGo DockAlign DockIn DockOut DockExit SearchGo SearchLook SearchGo SearchLook SearchOrbit SearchGo SearchLook SearchOrbit WP2Go WP2Hold Avoid Goal Finish 
+  C1 전이가 임무 사슬 순서와 같음 ** 실패 **
+  A4 지정 표식 [색 1 모양 0] → 고른 베이 동 -8.6 (정답 -8.6)  OK
+  A4 베이 안 정지 최장 5.2 s  OK
+  A5 초록  읽은 색 2 (정답 2)   +368°  최소거리 4.8 m  OK
+  A5 노랑  읽은 색 4 (정답 4)   +403°  최소거리 4.9 m  ** 실패 **
+  A5 선회한 부표 2 개 (채점은 셋 — 탐색 방식 1 이면 하나가 정상)
+  [LLM 20261210_143207_9f53b0] 지시 : 부표 [빨 초 노] 돎 [0 1 1] · 방향 [1 1 1] → 실제 [0 1 1]  OK
+
+######## 지시 3 : 빨간색 표지판으로 도킹하고 노란색은 시계 방향, 초록색은 반시계 방향으로 돌아.
+[TP_auto_offline] LLM 해석 중 … (WSL · 한 번만)
+[LLM 미션 설정]
+
+도킹
+- 목표 표지판 : 빨강 (모양 미지정)
+- 카메라(OpenCV / VLM) 후보 확인 뒤 실제 베이 선택. 후보 0 · 2 개 이상이면 멈춰 대기 (cmd.sh)
+
+부표 선회
+- 빨강 : 건너뜀
+- 초록 : 반시계 방향 1 회
+- 노랑 : 시계 방향 1 회
+
+모드
+- 사용자 지정 미션
+
+주의 — 공식 규칙과 다름
+- 빨강 부표 건너뜀 → A5 빨강 3 점 없음
+- 초록 부표 반시계 방향 (공식 시계) → A5 초록 방향 1 점 없음
+- 노랑 부표 시계 방향 (공식 반시계) → A5 노랑 방향 1 점 없음
+- B2 (3 색 선회 전부) 4 점 없음
+[TP_auto_offline] LLM 설정 적용 (20261210_143211_1457c1) — 표식 [3 0] · 도킹 건너뜀 0 · 부표 [0 1 1] · 방향 [+1 -1 +1]
+   LLM ok · 0.92 s (WSL 포함 1.3 s) · 적용 1
+  Stateflow 상태 전이 :
+===== TP_auto_offline — 403.5 s 주행, 마지막 상태 Finish =====
+  상태 전이 23 번 : Wait Gate WP1Go WP1Hold DockLookGo DockLook DockGo DockAlign DockIn DockOut DockExit SearchGo SearchLook SearchGo SearchLook SearchOrbit SearchGo SearchLook SearchOrbit WP2Go WP2Hold Avoid Goal Finish 
+  C1 전이가 임무 사슬 순서와 같음 ** 실패 **
+  A4 지정 표식 [색 3 모양 0] → 고른 베이 동 +8.6 (정답 +8.6)  OK
+  A4 베이 안 정지 최장 5.2 s  OK
+  A5 초록  읽은 색 2 (정답 2)   -556°  최소거리 4.8 m  ** 실패 **
+  A5 노랑  읽은 색 4 (정답 4)   +410°  최소거리 4.8 m  ** 실패 **
+  A5 선회한 부표 2 개 (채점은 셋 — 탐색 방식 1 이면 하나가 정상)
+  [LLM 20261210_143211_1457c1] 지시 : 부표 [빨 초 노] 돎 [0 1 1] · 방향 [1 -1 1] → 실제 [0 -1 1]  OK

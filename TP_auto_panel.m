@@ -4,6 +4,8 @@ function TP_auto_panel(mdl, act)
 %   설정판을 더블클릭 → 값을 고르고 OK → Run.  Run 할 때 InitFcn 이 이 판의 값을 base 에 씀
 %   TP_auto_panel(mdl, 'apply')   판의 값 → base 변수 (TP_auto_init 이 부름)
 %   TP_auto_panel(mdl, 'load')    base 변수(setup 값) → 판  ('setup 값 불러오기' 단추)
+%   TP_auto_panel(mdl, 'try')     LLM 지시를 해석만 해 미리보기 ('지시 해석해 보기' 단추 — tools/patch_llm 이 더함)
+%   LLM 이 켜져 있으면 apply 끝에 TP_auto_llm 이 한 번 해석 → 미리보기 · 확인 → 확인했을 때만 base 에 씀
 %
 %   판에 없는 값은 그대로 setup.m 에서 온다. '이 판의 값 사용' 을 끄면 setup 값만 씀
 mdl = char(mdl);
@@ -15,6 +17,7 @@ switch act
         if ~strcmp(get_param(blk, 'use_panel'), 'on')
             fprintf('[%s] 설정판 꺼짐 — setup 값으로 돎\n', mdl);  return
         end
+        evalin('base', 'llm_on = 0; orbit_on = [1 1 1]; orbit_dir = [1 1 -1];');   % 지난 LLM 설정이 남지 않게 — 공식값부터
         num = @(p) str2double(strtok(get_param(blk, p)));
         dt = [num('dock_col') num('dock_shp')];
         v = struct('dock_tgt', dt, 'gate_mode', num('gate_mode'), 'avoid_mode', num('avoid_mode'), ...
@@ -49,6 +52,20 @@ switch act
             bn = {'빨강', '초록', '', '노랑'};
             fprintf('            탐색 — %s 부표 하나만 찾아 선회 (가산 · 시연)\n', bn{min(max(v.buoy_tgt, 1), 4)});
         end
+        if has(blk, 'llm_mode')                            % LLM 칸 (tools/patch_llm 이 더함) — 위 판 값 위에 씌움
+            lm = num('llm_mode');  txt = strtrim(get_param(blk, 'llm_text'));
+            assignin('base', 'llm_mode', lm);  assignin('base', 'llm_text', txt);
+            if lm > 0.5 && isempty(txt)
+                fprintf(2, '[%s] LLM 켜짐인데 지시가 비어 있음 — 공식 설정으로 시작\n', mdl);
+            elseif lm > 0.5
+                TP_auto_llm(mdl, txt, lm);
+            end
+        end
+    case 'try'                                             % '지시 해석해 보기' 단추 — 해석 · 미리보기만, 아무것도 안 바꿈
+        txt = strtrim(get_param(blk, 'llm_text'));
+        if isempty(txt), msgbox('지시가 비어 있음', 'LLM 미션 설정 (F1)');  return, end
+        r = TP_auto_llm(mdl, txt, str2double(strtok(get_param(blk, 'llm_mode'))), 'parse');
+        msgbox(r.preview, 'LLM 해석 미리보기 (적용 안 됨 — Run 할 때 다시 해석)');
     case 'load'
         if ~evalin('base', 'exist(''prm_g'', ''var'')'), evalin('base', 'setup'); end
         dt = B('dock_tgt');
@@ -63,6 +80,9 @@ switch act
         if has(blk, 'search_mode') && evalin('base', 'exist(''search_mode'', ''var'')')
             po('search_mode', B('search_mode') + 1);
             po('buoy_tgt', find([1 2 4] == B('buoy_tgt'), 1));
+        end
+        if has(blk, 'llm_mode') && evalin('base', 'exist(''llm_mode'', ''var'')')
+            po('llm_mode', B('llm_mode') + 1);  set_param(blk, 'llm_text', B('llm_text'));
         end
         fprintf('[%s] 설정판에 setup 값을 불러옴\n', mdl);
 end
