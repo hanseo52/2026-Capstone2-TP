@@ -41,6 +41,7 @@ for kind = {'offline', 'vrx'}
     patch_gate(m, strcmp(kind{1}, 'vrx'));            % 카메라 게이트 방식 2 (카메라 + 라이다) — tools/patch_gate.m
     patch_gatebrg(m, strcmp(kind{1}, 'vrx'));         % 카메라 게이트 방식 1 (교수님 see_gate.py) — tools/patch_gatebrg.m
     patch_panel(m);                                   % 맨 위 '설정판' — tools/patch_panel.m
+    patch_compact(m, 0);                              % 미션 차트 간결화 (go · holdTick · 이름 있는 조건 함수) — tools/patch_compact.m
     save_system(m);
     close_system(m, 0);
     fprintf('  %s.slx 생성\n', m);
