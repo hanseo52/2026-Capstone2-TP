@@ -1,5 +1,5 @@
 function patch_gatebrg(m, is_vrx)
-%PATCH_GATEBRG  카메라 게이트 방식 1 (교수님 see_gate.py — 통과 방위) 을 모델에 붙인다. 다시 빌드하지 않음
+%PATCH_GATEBRG  카메라 게이트 방식 1 (제공 예제 see_gate.py — 통과 방위) 을 모델에 붙인다. 다시 빌드하지 않음
 %
 %   patch_gatebrg('TP_auto_vrx', true) · patch_gatebrg('TP_auto_offline', false)
 %
@@ -60,7 +60,7 @@ add_block('simulink/Signal Routing/Goto', [m '/Go_gate_hdg'], 'GotoTag', 'gate_h
           'Position', [x+520 y x+600 y+22]);
 add_line(m, 'GateHdg/1', 'Go_gate_hdg/1', 'autorouting', 'on');
 a = Simulink.Annotation([m '/카메라 게이트 방식 1']);
-a.Text = ['카메라 게이트 방식 1 (gate_mode = 1) — 교수님 see_gate.py' newline ...
+a.Text = ['카메라 게이트 방식 1 (gate_mode = 1) — 제공 예제 see_gate.py' newline ...
           '통과 방위 → 목표 선수각 = 선수각 + 통과 방위 (Guide 가 지도 방향과 30° 안일 때만)'];
 a.Position = [x y-45 x+430 y-10];
 %  Guide 입력 gh ← From gate_hdg (Guide 가 든 상자 안에)

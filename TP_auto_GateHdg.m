@@ -1,6 +1,6 @@
 function gh = TP_auto_GateHdg(psi, sfm, bn, bd, prm)
 %#codegen
-% 카메라 게이트 방식 1 (교수님 see_gate.py) — GateHdg 블록의 원본
+% 카메라 게이트 방식 1 (제공 예제 see_gate.py) — GateHdg 블록의 원본
 %   see_gate.py 가 남긴 "이 상대방위를 목표 선수각으로 바꿔 Simulink 로 보내는 한 줄" 을 하는 곳
 %   목표 선수각 = 잰 순간의 선수각 + 통과 방위 (/tp/gate_brg 의 2 번 칸, 우현 +)
 %   bd  = [찾음, 통과 방위 deg, 빨강 방위, 초록 방위, 화면 거리 px]   (오프라인은 TP_auto_FakeGateBrg)

@@ -39,7 +39,7 @@ for kind = {'offline', 'vrx'}
     save_system(a, fullfile(here, [m '.slx']));
     build_one(m, strcmp(kind{1}, 'vrx'));
     patch_gate(m, strcmp(kind{1}, 'vrx'));            % 카메라 게이트 방식 2 (카메라 + 라이다) — tools/patch_gate.m
-    patch_gatebrg(m, strcmp(kind{1}, 'vrx'));         % 카메라 게이트 방식 1 (교수님 see_gate.py) — tools/patch_gatebrg.m
+    patch_gatebrg(m, strcmp(kind{1}, 'vrx'));         % 카메라 게이트 방식 1 (제공 예제 see_gate.py) — tools/patch_gatebrg.m
     patch_panel(m);                                   % 맨 위 '설정판' — tools/patch_panel.m
     patch_compact(m, 0);                              % 미션 차트 간결화 (go · holdTick · 이름 있는 조건 함수) — tools/patch_compact.m
     patch_llm(m, 0);                                  % LLM 미션 판단 (가산 F1 — 설정판 칸 · orbit_on · orbit_dir · bayOK) — tools/patch_llm.m

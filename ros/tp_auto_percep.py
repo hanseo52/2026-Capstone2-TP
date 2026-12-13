@@ -177,7 +177,7 @@ def dock_measure(xc, yc):
     return [1.0 if ok else 0.0, d_bow, d_stern, d_stbd, d_port]
 
 
-#  게이트 (방식 1 · gate_mode = 1 , 교수님 TP_vrx_lite/see_gate.py 그대로) — /tp/gate_brg · /tp/gate_image
+#  게이트 (방식 1 · gate_mode = 1 , 제공 예제 TP_vrx_lite/see_gate.py 그대로) — /tp/gate_brg · /tp/gate_image
 #    see_gate.py 의 판정을 함수로 옮긴 것 : 색마다 가장 큰 덩어리 하나(red[0] · grn[0]) → 두 방위의 평균 = 통과 방위
 #    빨강 방위 > 초록 방위 일 때만 "바른 자세"(빨강 우현) 로 보고 씀. 그림은 tp.draw_blobs 그대로 (see_gate.py 와 같은 그림)
 #    see_gate.py 가 팀에 남긴 "이 상대방위를 목표 선수각으로 바꿔 Simulink 로 보내는 한 줄" 은 Simulink GateHdg · Guide 가 함
@@ -341,7 +341,7 @@ class Percep(Node):
         self.create_subscription(Imu, IMU_TOPIC, self.on_imu, tp.SENSOR_QOS)
         self.p_vl = self.create_publisher(Float64MultiArray, '/tp/placard_vlm', 10)
         self.create_timer(0.5, self.vlm_tick)
-        #  게이트 방식 1 (교수님 see_gate.py) — 통과 방위
+        #  게이트 방식 1 (제공 예제 see_gate.py) — 통과 방위
         self.p_gb = self.create_publisher(Float64MultiArray, '/tp/gate_brg', 10)
         self.p_gimg = self.create_publisher(Image, '/tp/gate_image', 2)          # RViz Image — see_gate.py 그림
         #  게이트 방식 2 — 카메라 부표 + 라이다 거리
@@ -480,7 +480,7 @@ class Percep(Node):
         self.p_pl.publish(Float64MultiArray(data=pl))
         by = self.buoy(bgr)
         self.p_by.publish(Float64MultiArray(data=by))
-        #  게이트 방식 1 — 교수님 see_gate.py (그림은 RViz 가 볼 때만 보냄)
+        #  게이트 방식 1 — 제공 예제 see_gate.py (그림은 RViz 가 볼 때만 보냄)
         gb, gimg = gate_bearing(bgr, self.fx, self.cx)
         self.p_gb.publish(Float64MultiArray(data=gb))
         if self.p_gimg.get_subscription_count() > 0:

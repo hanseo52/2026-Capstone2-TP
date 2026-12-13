@@ -1,6 +1,6 @@
 function [gate_w, gate_ok] = TP_auto_GateFuse(x, y, psi, gn, gd, prm)
 %#codegen
-% 카메라 게이트 — Perception/GateFuse 블록의 원본 (gate_mode = 1 일 때 Stateflow Gate 가 씀)
+% 카메라 게이트 방식 2 (카메라 + 라이다 가운데점) — Perception/GateFuse 블록의 원본 (gate_mode = 2 일 때 Stateflow Gate 가 씀)
 %   인지 노드(/tp/gate)가 낸 "선체 기준 게이트 가운데 [앞 f, 우현 s]" 를 월드 [북 동] 으로 바꾸고 부드럽게 함
 %   gd = [찾음, f, s, 빨강 f, 빨강 s, 초록 f, 초록 s, 간격]   (오프라인은 TP_auto_FakeGate 가 같은 꼴로 냄)
 %   gate_w  = 게이트 가운데 [북; 동] [m]
