@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>해양누리 · TP_auto</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2L29 28 16 22 3 28Z" fill="#54ecd0"/><path d="M16 2V22L3 28Z" fill="#239bb8"/></svg>해양누리 <small>TP_auto</small></div>
+  <div class="switch"><button id="replay" aria-pressed="true">REPLAY</button><button id="live" aria-pressed="false"><i></i>LIVE</button></div>
+  <button id="full" title="전체 화면 (F)" aria-label="전체 화면"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+</header>
+<section class="window">
+<nav aria-label="장면 이동">
+  <button data-jump="gate" title="경로 추종 (1)">LOS 경로 추종</button>
+  <button data-jump="dock" title="도킹 (2)">옆걸음 도킹</button>
+  <button data-jump="orbit" title="로이터링 (3)">로이터링</button>
+  <button data-jump="avoid" title="회피 (4)">VFH 회피</button>
+  <div id="state"></div><time>00:00.0</time>
+</nav>
+<div class="main">
+  <svg class="sea" viewBox="0 0 600 410" role="img" aria-label="선박과 유도 방향">
+    <defs>
+      <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7da6c7" stroke-opacity=".16"/></pattern>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="var(--mint)"/></marker>
+      <marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="var(--gold)"/></marker>
+      <path id="boat" d="M0 -30L21 23L0 14L-21 23Z" stroke-linejoin="round"/>
+      <g id="buoy"><circle r="21" fill="currentColor" opacity=".16"/><circle r="12" fill="currentColor" stroke="#e5f2fb" stroke-width="1.8"/></g>
+    </defs>
+    <rect width="600" height="410" fill="url(#grid)"/>
+    <g id="plot"></g>
+  </svg>
+  <aside>
+    <div id="camera">
+      <video muted playsinline preload="auto" hidden></video>
+      <img id="sensor" alt="카메라와 라이다 인지 결과" hidden>
+      <svg id="mini" viewBox="0 0 360 232" role="img" aria-label="전체 항적"></svg>
+      <span id="camLabel">항적</span>
+    </div>
+    <div id="metrics"></div>
+    <div id="source"></div><div id="detail"></div>
+  </aside>
+</div>
+<div id="legend"></div>
+</section>
+<div id="context"></div>
+<section id="controls">
+  <button id="home" title="처음으로 (Home)" aria-label="처음으로">|◀</button>
+  <button id="play" aria-label="재생" title="재생 / 일시정지 (Space)">▶</button>
+  <input type="range" id="seek" aria-label="주행 시각" min="0" step="0.05" max="387" value="24">
+  <span id="duration"></span>
+  <select id="speed" aria-label="재생 속도"><option>1×</option><option>2×</option><option>4×</option><option selected>8×</option></select>
+  <select id="runs" aria-label="주행 기록"></select>
+  <button id="open" title="log_tp.csv 열기">CSV 열기</button>
+  <input id="file" type="file" accept=".csv" hidden>
+</section>
+<section id="connection" hidden>
+  <span id="gcs"></span><span id="ros"></span><span id="lidar"></span><span id="cam"></span>
+  <button id="help">연결 방법</button>
+</section>
+<p id="notice" role="status"></p>
+<dialog>
+  <h2>LIVE 연결</h2>
+  <p>새 VRX 주행은 WSL에서 프로젝트로 이동한 뒤 아래 명령을 실행하세요.</p><pre>ROS_DOMAIN_ID=83 GZ_PARTITION=hsv83 bash run_all.sh</pre>
+  <p>준비가 끝나면 Windows에서 viewer의 live.cmd를 실행하세요. 전용 주소는 http://127.0.0.1:18783/#live 입니다. 설정 ②, 빨간 세모로 시작합니다.</p>
+  <p>기본 주소 18765는 도메인 7용입니다. 기존 MATLAB에서 tp_view_live를 이용하면 30열만 표시됩니다.</p>
+  <form method="dialog"><button>닫기</button></form>
+</dialog>
+</main>
+</body></html>
