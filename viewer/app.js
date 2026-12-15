@@ -177,7 +177,7 @@ function dock(r){
 function avoid(r){
   const real=live&&performance.now()-lastScan<950&&scan;
   const distances=live?real:mapScan(r);
-  const arc=params[16]>.5, vfh=distances&&!arc?candidates(r,distances,params):null;
+  const skip=r[22]===5, arc=!skip&&params[16]>.5, vfh=distances&&!arc?candidates(r,distances,params):null;
   const selected=wrap(r[17]-r[2]),desired=wrap(selected-r[27]*RAD);
   // Leave room below the boat if the reference direction is behind it.
   const back=Math.max(0,-Math.cos(desired),-Math.cos(selected));
@@ -207,9 +207,9 @@ function avoid(r){
     pic+=label(x+(d+25)*Math.sin(mid),y-(d+25)*Math.cos(mid)+5,Math.abs(r[27]).toFixed(1)+'°');
   }
   pic+=ray(x,y,selected,R-5,mint)+ship(x,y,0,.9);
-  stats(['선수 기준',signed(toDeg(selected),1),'°'],[params[14]===0?'기준선 대비':'출구 대비',signed(r[27]),'°']);
-  legend([...(vfh?[['stop','차단'],['open','통과 가능']]:[]),['exit',params[14]===0?'기준 방향':'출구 방향'],['arrow','선택 방향']]);
-  text('#source',arc?'호 다발 · 후보 판정 미표시':vfh?(live?'LiDAR 재계산':'지도 복원 · 추정')+'  ·  '+vfh.depth.toFixed(1)+' m  ·  '+vfh.mask.filter(Boolean).length+'/37 통과 가능':'LiDAR 수신 대기');
+  stats(['선수 기준',signed(toDeg(selected),1),'°'],[skip?'목표 대비':params[14]===0?'기준선 대비':'출구 대비',signed(r[27]),'°']);
+  legend([...(vfh?[['stop','차단'],['open','통과 가능']]:[]),['exit',skip?'목표 방향':params[14]===0?'기준 방향':'출구 방향'],['arrow','선택 방향']]);
+  text('#source',(skip?'선회 생략 · VFH  /  ':'')+(arc?'호 다발 · 후보 판정 미표시':vfh?(live?'LiDAR 재계산':'지도 복원 · 추정')+'  ·  '+vfh.depth.toFixed(1)+' m  ·  '+vfh.mask.filter(Boolean).length+'/37 통과 가능':'LiDAR 수신 대기'));
   return pic;
 }
 function track(r,mini){
@@ -236,6 +236,7 @@ function scene(r){
   const m=r[16];
   if(m===1)return 'gate';
   if(m>=4&&m<=10)return 'dock';
+  if(r[22]===5)return 'avoid';
   if(m>=11&&m<=13)return 'orbit';
   if(m===16)return 'avoid';
   return 'track';

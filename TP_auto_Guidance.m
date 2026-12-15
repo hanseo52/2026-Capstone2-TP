@@ -13,6 +13,7 @@ function [psi_cmd, u_cmd, v_cmd, x_cmd, y_cmd, ctl_mode, oa] = TP_auto_Guidance(
 %                   avoid_alg 1 = 호 다발 : 선회율 21 개 (−12 ~ +12 °/s) 를 3 초 굴려 직사각형 선체가 안 닿는 호
 %                   횡속도는 0 으로 붙잡음 (ctl_mode 1 — 선수추진기)
 %          4 STOP   힘 0
+%          5 SKIP   선회 생략 후 다음 목표까지 감속 VFH. 막히면 전진 0, 다음 주기 재검사
 %   prm = [Ts Delta Kpos eg0 eg1 R k Dlook Rkeep  Nmin Nmax Emin Emax margin  avoid_mode  u_max  avoid_alg  arc_margin  orbit_amax]
 %   gh  = [쓸 수 있음, 목표 선수각 rad] — GateHdg (gate_mode = 1, Gate 상태에서만 1)
 %         avoid_mode 1 — AVOID 에서 선분 LOS 대신 목표점(p1)을 곧장 겨눔 (통로점 없이 라이다로만 길을 찾음)
@@ -27,7 +28,8 @@ fN0 = prm(10);  fN1 = prm(11);  fE0 = prm(12);  fE1 = prm(13);  fm = prm(14);
 
 psi_cmd = psi;  u_cmd = 0;  v_cmd = 0;  x_cmd = p1(1);  y_cmd = p1(2);  ctl_mode = 0;  oa = 0;
 
-if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
+skip = (gmode == 5);
+if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5) || skip
     % ---- LOS ----
     ap = atan2(p1(2) - p0(2), p1(1) - p0(1));
     ye = -(x - p0(1))*sin(ap) + (y - p0(2))*cos(ap);
@@ -41,7 +43,7 @@ if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
     alg = 0;  am = 2.0;
     if numel(prm) >= 17, alg = prm(17); end
     if numel(prm) >= 18, am = prm(18); end
-    if gmode > 2.5 && alg > 0.5
+    if gmode > 2.5 && alg > 0.5 && ~skip
         % ---- 호 다발 : 낼 수 있는 선회율 21 개를 3 초 굴려 보고, 선체가 안 닿는 호 가운데 목표 쪽 ----
         [psi_cmd, sc, w_prev] = arcbank(ranges, psi_des, w_prev, spd, am, x, y, psi, fN0, fN1, fE0, fE1, fm);
         oa = wrapA(psi_cmd - psi_des)*180/pi;
@@ -60,7 +62,13 @@ if gmode < 0.5 || (gmode > 2.5 && gmode < 3.5)
         psi_cmd = wrapA(psi + th);
         oa = wrapA(psi_cmd - psi_des)*180/pi;
         sc = min(1, max(0.35, (dfront - 2.0)/4.0));   % 앞이 가까우면 천천히
-        if ~ok, sc = 0.25; end
+        if ~ok
+            if skip
+                sc = 0; psi_cmd = psi; oa = wrapA(psi_cmd - psi_des)*180/pi;
+            else
+                sc = 0.25;
+            end
+        end
         u_cmd = spd*sc*max(0, cos(wrapA(psi_cmd - psi)))^2;
         v_cmd = 0;  ctl_mode = 1;                % 횡속도 0 유지 — 선수추진기로 옆미끄럼을 잡음
                                                  %   안 잡으면 꺾을 때 배가 옆으로 0.5 m/s 넘게 미끄러져 선미가 벽에 닿음

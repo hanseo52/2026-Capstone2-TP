@@ -84,3 +84,11 @@ for (let n=1;n<=5;n++){
    }
  });
 }
+
+test('all search buoys are visible in the replay VFH scan',()=>{
+  for(const [n,e] of [[28,-31],[23,-57],[7,-42]]){
+    const row=[n-6,e,0],scan=mapScan(row);
+    assert.ok(Math.abs(scan[36]-5.4)<1e-6);
+    assert.equal(candidates(row,scan).mask[18],false);
+  }
+});
